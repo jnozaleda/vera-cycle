@@ -152,7 +152,7 @@ export async function handleSerie(env, body, deps) {
   if (upd) await save(env, upd);
   await deps.bump(env, `serie_alta:${etapa}`);
   const what = etapa === 'embarazo' ? `semana ${ref}` : etapa === 'bebe' ? `bebé de ${Math.max(0, Math.floor((now - anchor) / WEEK))} semanas` : `empieza por ${SERIE.menopausia.find((t) => t.key === ref)?.label || ref}`;
-  if (deps.notify) await deps.notify(env, `Alta gratis · ${ETAPAS[etapa].name} · ${what}`, `Alguien se ha apuntado al acompañamiento gratis por correo: ${ETAPAS[etapa].name} (${what})${src ? `. Origen: ${src}` : ''}.${enabled(env, etapa) ? ' Ya le ha llegado su primer correo.' : ' Esta etapa aún no envía: le ha llegado solo la bienvenida.'}\n\nEstá en el panel, en «Acompañamiento gratis».`);
+  if (deps.notify) await deps.notify(env, `Alta gratis · ${ETAPAS[etapa].name} · ${what} · ${norm}`, `Alguien se ha apuntado al acompañamiento gratis por correo: ${ETAPAS[etapa].name} (${what}).\n\nCorreo: ${norm}${src ? `\nOrigen: ${src}` : ''}\n\n${enabled(env, etapa) ? 'Ya le ha llegado su primer correo.' : 'Esta etapa aún no envía: le ha llegado solo la bienvenida.'}\n\nEstá en el panel, en «Acompañamiento gratis».`);
   return { status: 200, body: { ok: true } };
 }
 

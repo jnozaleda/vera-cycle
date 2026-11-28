@@ -22,7 +22,7 @@ const deps = {
   normalizeEmail: (e) => (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(e || '').trim()) ? String(e).trim().toLowerCase() : null),
   hmac: async (k, t) => [...new TextEncoder().encode(k + t)].map((b) => b.toString(16)).join('').padEnd(64, '0'),
   sealEmail: async (env, e) => `sealed:${e}`, openEmail: async (env, u) => u.replace('sealed:', ''),
-  sendMail: async (env, m) => { sent.push(m); return { id: 'x' }; }, bump: async (env, k) => bumps.push(k), notify: async (env, s, t) => notes.push(s),
+  sendMail: async (env, m) => { sent.push(m); return { id: 'x' }; }, bump: async (env, k) => bumps.push(k), notify: async (env, s, t) => { notes.push(s); notes.push(t); },
 };
 const env = { DB, HASH_SALT: 'sal', SERIES: 'embarazo,bebe' };
 const DAY = 86400000;
@@ -38,7 +38,7 @@ assert.match(sent[0].html, /Bienvenida/); assert.match(sent[0].html, /Ecografía
 assert.match(sent[0].html, /via=serie_embarazo/);
 const ana = [...rows.values()][0];
 assert.equal(ana.idx, 17); assert.ok(ana.next_at > Date.now() + 5 * DAY && ana.next_at < Date.now() + 8 * DAY, 'el siguiente, en la semana 21');
-assert.equal(ana.src, 'portada'); assert.ok(bumps.includes('serie_alta:embarazo')); assert.match(notes[0], /Embarazo · semana 20/);
+assert.equal(ana.src, 'portada'); assert.ok(bumps.includes('serie_alta:embarazo')); assert.match(notes[0], /Embarazo · semana 20 · ana@example\.com/); assert.match(notes[1], /Correo: ana@example\.com/);
 
 // Sin permiso, sin correo o sin semana: no
 assert.equal((await handleSerie(env, { etapa: 'embarazo', email: 'b@example.com', ref: 20 }, deps)).body.error, 'consent');

@@ -20,7 +20,7 @@ export const ETAPAS = {
   menopausia: { name: 'Menopausia', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
 };
 export const MENO_KEYS = SERIE.menopausia.map((t) => t.key);
-const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe').split(',').map((s) => s.trim()).includes(etapa);
+const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia').split(',').map((s) => s.trim()).includes(etapa);
 
 /** Lista de correos de cada alta, con cuándo toca cada uno */
 export function stepsFor(row) {
@@ -195,5 +195,5 @@ export async function serieCard(env, openEmail, madrid) {
   const by = (e) => rows.filter((r) => r.etapa === e).length;
   const label = (r) => (r.etapa === 'embarazo' ? `semana ${esc(r.ref)}` : r.etapa === 'bebe' ? `nació ${esc(r.ref)}` : esc(SERIE.menopausia.find((t) => t.key === r.ref)?.label || r.ref));
   const last = await Promise.all(rows.slice(0, 25).map(async (r) => `<tr><td>${madrid(r.ts, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${ETAPAS[r.etapa]?.name || esc(r.etapa)} · ${label(r)}</td><td>${esc((await openEmail(env, r.u).catch(() => '')) || '—')}</td><td class="mute">${r.next_at ? `${r.idx} enviados` : 'terminada'}${r.src ? ` · ${esc(r.src)}` : ''}</td></tr>`));
-  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
+  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe,menopausia')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
 }

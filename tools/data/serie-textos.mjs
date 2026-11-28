@@ -1,7 +1,6 @@
 // Textos propios de los correos de acompañamiento gratis (28 nov, Noza: «dale a todo, incluye las 3 etapas»).
 // Lo demás sale del contenido que ya usan la web y la app (semanas, posparto, bebé mes a mes).
-// BORRADOR pendiente de revisión: bebé, Lucía y Marina; menopausia, Gonzalo. La menopausia no se envía hasta que Gonzalo
-// la revise (variable SERIES del servicio).
+// BORRADOR pendiente de revisión de bebé (Lucía y Marina). Menopausia aprobada (Noza, 28 nov): se envía desde ese día.
 
 // Bebé, primeros 3 meses: un correo por semana o cada dos. w = semanas desde el parto (el resto del cuerpo sale de today.js)
 export const BEBE_EARLY = [

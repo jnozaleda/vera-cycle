@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { postpartumFaqs } from '../app/js/today.js';
 import { MONTHS } from './data/bebe-meses.mjs';
-import { SITE, esc, shell, askBox, stickyAsk } from './web-shell.mjs';
+import { SITE, esc, shell, askBox, stickyAsk, acompBox } from './web-shell.mjs';
 
 const UPDATED = '2026-11-08';
 const TINT = ['#F6E0E2', '#E4E2F4', '#DCEBE4'];
@@ -44,6 +44,7 @@ for (const p of pages) {
 <div class="art"><article class="secs">
 <section class="sec"><h2>Qué hace a esta edad</h2>${list(p.d.hace)}<p style="margin-top:12px;font-size:14.5px;color:#6E6C67">Cada bebé tiene su ritmo: estas edades son orientativas.</p></section>
 <section class="sec"><h2>Comida y sueño</h2>${list(p.d.come)}</section>
+${acompBox(`bebe:${p.m}`, 'bebe')}
 <section class="sec tint" style="background:${tint(p.m)}"><h2>Lo que toca</h2><ul>${p.d.toca.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join('')}</ul></section>
 <section class="sec"><h2>Dudas frecuentes</h2>${faqs}</section>
 <section class="sec"><h2>Cuándo consultar</h2>${list(p.d.consulta)}</section>

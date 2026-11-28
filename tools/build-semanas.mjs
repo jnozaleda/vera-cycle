@@ -61,7 +61,7 @@ for (const p of weeks) {
 <div class="art"><article class="secs">
 <section class="sec"><h2>Tu bebé esta semana</h2><p class="big">${esc(clean(p.b.text))}</p></section>
 <section class="sec"><h2>Lo normal estas semanas</h2><ul>${p.normal.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-${acompBox(`semana:${p.w}`)}
+${acompBox(`semana:${p.w}`, 'embarazo', p.w)}
 ${todo}
 <section class="sec"><h2>Dudas frecuentes</h2>${faqs}</section>
 <p class="urg"><b>Ve a urgencias o llama al 112</b> si sangras, pierdes líquido, tienes un dolor fuerte o notas que el bebé se mueve menos. Esta información es general y no sustituye la valoración de tu matrona o tu médico.</p></article>

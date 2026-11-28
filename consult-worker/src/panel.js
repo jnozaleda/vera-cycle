@@ -7,6 +7,7 @@ import { eventText, deviceText } from './activity.js';
 import { PLANS } from './stripe.js';
 import { listFailures } from './bounces.js';
 import { openEmail } from './relay.js';
+import { serieCard } from './serie.js';
 import { listWa, maskPhone, WA_STATES } from './whatsapp.js';
 import { emailTypo } from '../../app/js/email-typo.js';
 
@@ -638,7 +639,7 @@ ${waCard}
 <div class="leg"><span><i class="i-es"></i>Anuncio España</span><span><i class="i-la"></i>Anuncio Latinoamérica</span><span><i class="i-ot"></i>Resto (Google, directo, enlaces)</span></div>
 ${fun}${funNote ? `<p class="mute" style="margin-top:6px">${funNote}</p>` : ''}</div>
 ${dailyCard}
-${progCard}${recCard}${valCard}${abCard}
+${await serieCard(env, openEmail, madrid)}${progCard}${recCard}${valCard}${abCard}
 ${menoCard}
 ${payCard}
 

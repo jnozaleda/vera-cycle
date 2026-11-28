@@ -26,6 +26,7 @@ COPY_ATTACH = "1"
 COPY_EMAIL = "1"
 # Cuenta de Cloudflare (para las páginas más visitadas del panel; la clave va en el secreto CF_ANALYTICS_TOKEN)
 CF_ACCOUNT_ID = "e16a6457f5d0978599ce1b9ad1966e63"
+SERIES = "embarazo,bebe"  # acompañamiento gratis: etapas que envían (menopausia, cuando la revise Gonzalo)
 STRIPE_PORTAL_URL = "https://billing.stripe.com/p/login/00w14gfOV6nU8rG7jc5ZC00"
 
 [[kv_namespaces]]

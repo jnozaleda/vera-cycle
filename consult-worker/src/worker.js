@@ -41,6 +41,7 @@ const WA_PRICE = eurText(PLANS.whatsapp.eur);
 /** Precio de WhatsApp para quien visita: la mitad en Argentina (por la IP) */
 const waEur = (request) => (request.cf?.country === 'AR' && PLANS.whatsapp.ar ? PLANS.whatsapp.ar.eur : PLANS.whatsapp.eur);
 import { PLANS, VIDEO_PROS, paymentsOn, createCheckout, sessionStatus, handleWebhook, getBalance, spendCredit, markDay, waCode, isAcomp } from './stripe.js';
+import { handleSerie, handleSerieBaja, sendSerieDue } from './serie.js';
 import { newThreadId, relayAddress, parseRelayAddress, sealEmail, openEmail, saveThread, loadThread, parseIncoming, isAutomatic } from './relay.js';
 
 /** Enlaces de amigas: consultas gratis y hasta cuándo (Noza, 20 nov) */
@@ -928,6 +929,8 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
       }
       return page('Gracias por contárnoslo', `<p>Has elegido: <b>${esc(OPINION[r])}</b>.</p><form method="post"><p style="margin-bottom:6px">¿Quieres añadir algo? (opcional)</p><textarea name="m" rows="5" maxlength="1500" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1.5px solid #C9C4B8;border-radius:10px" placeholder="Por ejemplo, qué esperabas o qué te habría ayudado"></textarea><button style="margin-top:10px;width:100%;padding:13px;border:0;border-radius:10px;background:#45574C;color:#fff;font:600 16px -apple-system,sans-serif">Enviar</button></form>`);
     }
+    // Acompañamiento gratis por correo (serie.js): baja en un clic desde cada correo
+    if (url.pathname === '/serie/baja' && (request.method === 'GET' || request.method === 'POST')) return handleSerieBaja(env, request, url, { hmac, bump });
     // Cuestionario de menopausia: enlaces de los correos (pagar o no recibir más)
     if (request.method === 'GET' && (url.pathname === '/menopausia/pagar' || url.pathname === '/menopausia/baja')) {
       const id = String(url.searchParams.get('c') || ''); const what = url.pathname.endsWith('pagar') ? 'pagar' : 'baja';
@@ -1280,6 +1283,11 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
 
     // WhatsApp «Próximamente» (19 nov): quien pulsa «Avísame» deja su correo cifrado para avisarla cuando vuelva (12 meses como mucho)
     // Reserva de plaza en un programa por etapa (Noza, 27 nov): sin pagar. Correo cifrado en D1 (reservas), aviso al equipo y panel
+    // Acompañamiento gratis por correo (28 nov): alta con su permiso; el primer correo sale al momento
+    if (url.pathname === '/serie') {
+      const r = await handleSerie(env, body, { normalizeEmail, hmac, sealEmail, openEmail, sendMail, bump, notify: (e, sub, text) => notify(e, sub, text, sendMail) });
+      return reply(r.status, r.body);
+    }
     if (url.pathname === '/reserva') {
       const PROGS = { embarazo: 'Hera Embarazo', bebe: 'Hera Bebé · primeros 100 días', menopausia: 'Hera Menopausia' };
       const prog = PROGS[body.prog] ? body.prog : '';
@@ -1581,6 +1589,7 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     await menoFollowups(env).catch((e) => console.log(`meno ${e.message}`));
     await sendOpinions(env).catch((e) => console.log(`opinion ${e.message}`));
     await sendFeedbackDue(env, sendMail, PROS);
+    await sendSerieDue(env, { hmac, openEmail, sendMail, bump }).catch((e) => console.log(`serie ${e.message}`));
     // Resumen de actividad por correo: apagado (Noza, 20 nov). La actividad sigue en el panel.
     // await hourlyDigest(env, sendMail);
     await remindHolds(env);

@@ -861,7 +861,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     </nav>
     <div class="top-cta">
       <a class="btn btn-pill btn-sm" href="app/" data-cta="abrir_portada" id="top-open">Abrir la app</a>
-      <a class="btn btn-p btn-sm" href="#etapa" id="top-ask" data-cta="clic:top_apuntarme">Apuntarme gratis</a>
+      <a class="btn btn-p btn-sm" href="#etapa" id="top-ask" data-cta="clic:top_apuntarme">Empezar gratis</a>
     </div>
     <!-- menu:btn --><button type="button" class="hm-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="hm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><!-- /menu:btn -->
   </div>
@@ -888,7 +888,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
         <label class="sr" for="prog-mail">Tu correo</label>
         <input id="prog-mail" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" placeholder="Tu correo">
         <label class="sok"><input type="checkbox" id="f-ok"><span>Acepto que Hera guarde mi etapa (semana, fecha de nacimiento o tema) para enviarme estos correos. Me puedo dar de baja cuando quiera. <a href="privacy.html#serie">Privacidad</a></span></label>
-        <button class="btn btn-p sbx-go" type="submit"><span>Recibirlo gratis</span></button>
+        <button class="btn btn-p sbx-go" type="submit"><span>Empezar acompañamiento</span></button>
         <p class="sbx-n" aria-live="polite">Un correo a la semana. Gratis, sin tarjeta. Te das de baja cuando quieras.</p>
       </form>
       <form class="pagobox" id="pago" novalidate>
@@ -1115,7 +1115,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     <p class="mono k">Embarazo · Bebé · Menopausia</p>
     <h2 id="final-h">Contigo toda la etapa.</h2>
     <p class="sub">Elige tu etapa y reserva tu plaza. No pagas nada ahora.</p>
-    <p class="cta-row"><a class="pill" href="#etapa" data-cta="clic:final_apuntarme">Apuntarme gratis <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p class="cta-row"><a class="pill" href="#etapa" data-cta="clic:final_apuntarme">Empezar gratis <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -1219,7 +1219,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
         if (ev.target === ok) ok.closest('.sok').classList.remove('bad');
         if (ev.target.id === 'f-sem' || ev.target === nac) ev.target.classList.remove('bad');
       });
-      { const e0 = new URLSearchParams(location.search).get('etapa'); const r0 = e0 && box.querySelector(`input[name="etapa"][value="${e0.replace(/[^a-z]/g, '')}"]`); if (r0) { r0.checked = true; auto = true; show(); auto = false; const ta = $('top-ask'); if (ta) ta.textContent = 'Apuntarme gratis'; } }
+      { const e0 = new URLSearchParams(location.search).get('etapa'); const r0 = e0 && box.querySelector(`input[name="etapa"][value="${e0.replace(/[^a-z]/g, '')}"]`); if (r0) { r0.checked = true; auto = true; show(); auto = false; const ta = $('top-ask'); if (ta) ta.textContent = 'Empezar gratis'; } }
       box.addEventListener('submit', async (ev) => {
         ev.preventDefault();
         const etapa = pick(), v = mail.value.trim(), btn = box.querySelector('.sbx-go');

@@ -18,6 +18,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-11-29
+- **Google Ads: todos los anuncios de Hera apagados** (Noza: «apaga los anuncios de Hera»). En pausa también «Hera | Acompañamiento | España» (24556920705), que gastó 9,99 € el 28 nov; las otras cuatro (España, Argentina, México/Chile/Colombia, Guías) seguían en pausa desde el 26 nov y se han vuelto a pausar. Gasto del 27 nov: 0 €. Via Spain no se toca. La revisión automática de cada 6 h está apagada (Noza, 27 nov).
+
 ### 2026-11-28
 - **El aviso de cada alta gratis lleva el correo** (Noza). Asunto «Alta gratis · Embarazo · semana 20 · correo» y, en el texto, «Correo:» y origen, como en las reservas. El aviso que llegó antes era la prueba de Claude (dirección de pruebas de Resend), ya borrada; no hay altas reales todavía. (publicado)
 - **Texto de los botones** (Noza: opción 2, «empezar acompañamiento»). Botón principal de la caja gratis (portada, guías, semanas y meses): «Empezar acompañamiento» (antes «Recibirlo gratis»). Botón de arriba y del final de la portada: «Empezar gratis» (antes «Apuntarme gratis»). Debajo sigue «Un correo a la semana. Gratis, sin tarjeta. Te das de baja cuando quieras.» (publicado)

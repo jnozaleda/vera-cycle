@@ -114,8 +114,11 @@ const card = (p) => `<a class="gc" href="/guias/${p.slug}/"><h3>${esc(p.title)}<
 for (const p of pages) {
   const path = `/guias/${p.slug}/`;
   const related = pages.filter((x) => x.group === p.group && x !== p).slice(0, 3);
-  const article = { '@type': 'Article', headline: p.title, inLanguage: 'es-ES', dateModified: p.updated, mainEntityOfPage: SITE + path,
+  // Solo las guías que ya dicen en la página «Revisado por…» llevan esa firma en los datos estructurados.
+  const reviewer = REVIEWED[p.slug];
+  const article = { '@type': reviewer ? 'MedicalWebPage' : 'Article', headline: p.title, inLanguage: 'es-ES', dateModified: p.updated, mainEntityOfPage: SITE + path,
     author: { '@type': 'Organization', name: 'Hera', url: `${SITE}/` }, publisher: { '@type': 'Organization', name: 'Hera', url: `${SITE}/` } };
+  if (reviewer) article.reviewedBy = { '@type': 'Person', name: PRO[reviewer].full || PRO[reviewer].name, jobTitle: PRO[reviewer].role, url: `${SITE}/equipo.html#${reviewer}` };
   const ld = p.x.qa ? { '@context': 'https://schema.org', '@graph': [article, { '@type': 'FAQPage', mainEntity: p.x.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] }
     : { '@context': 'https://schema.org', ...article };
   const extra = p.x.qa ? `<section class="sec"><h2>${esc(p.x.h)}</h2>${p.x.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : '';

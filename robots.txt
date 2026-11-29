@@ -1,5 +1,23 @@
+# Crawlers que buscan fuentes para responder en IAs (ChatGPT, Perplexity, Claude, Google y Bing).
+# Se declaran aparte para dejar claro que pueden leer el contenido público; las mismas
+# restricciones de siempre siguen aplicando a las zonas privadas o de trabajo.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Googlebot
+User-agent: Bingbot
+Disallow: /panel.html
+Disallow: /beta.html
+Disallow: /diseno/
+Disallow: /consult-worker/
+Disallow: /push-worker/
+Disallow: /tools/
+Disallow: /opinion/
+
 User-agent: *
-Allow: /
 Disallow: /panel.html
 Disallow: /beta.html
 Disallow: /diseno/

@@ -5,7 +5,7 @@
 
 export const MENU_ITEMS = [
   ['Consultar', [['/#ask', 'Pregunta tu duda por escrito', 'preguntar'], ['/consultas/', 'Consultas y precios', 'consultas'], ['/videollamada/', 'Videollamada y llamada', 'videollamada']]],
-  ['Para cada etapa', [['/ciclo/', 'Tu ciclo', 'ciclo'], ['/embarazo/', 'Embarazo semana a semana', 'embarazo'], ['/bebe/', 'Tu bebé mes a mes', 'bebe'], ['/menopausia/', 'Menopausia', 'menopausia'], ['/guias/', 'Guías', 'guias'], ['/calculadoras/', 'Calculadoras', 'calculadoras']]],
+  ['Para cada etapa', [['/ciclo/', 'Tu ciclo', 'ciclo'], ['/fertilidad/', 'Buscando embarazo', 'fertilidad'], ['/embarazo/', 'Embarazo semana a semana', 'embarazo'], ['/bebe/', 'Tu bebé mes a mes', 'bebe'], ['/menopausia/', 'Menopausia', 'menopausia'], ['/guias/', 'Guías', 'guias'], ['/calculadoras/', 'Calculadoras', 'calculadoras']]],
   ['Hera', [['/equipo.html', 'El equipo', 'equipo'], ['/app/', 'La app, gratis', 'app'], ['/support.html', 'Ayuda y preguntas frecuentes', 'ayuda'], ['/privacy.html', 'Privacidad', 'privacidad']]],
 ];
 

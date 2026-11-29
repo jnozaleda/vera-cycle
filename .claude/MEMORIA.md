@@ -62,7 +62,7 @@ diaria que no identifica a nadie. **Panel privado** con embudo, consultas recien
 
 ## Canales
 
-- Google Ads (en pausa), guías de salud con SEO (embarazo, bebé, menopausia, pediatría), cuestionario de menopausia, app instalable.
+- Google Ads (en pausa), guías de salud con SEO (buscando embarazo, embarazo, bebé, menopausia, pediatría), cuestionario de menopausia, acompañamiento gratis por correo en 4 etapas (buscando embarazo, embarazo, bebé y menopausia), app instalable.
 - Enlaces propios `?via=`: de las profesionales (con 2 gratis), de amigas (5 gratis hasta el 31 dic), de socios a 5 € (dos influencers y una clínica).
 - WhatsApp: en «Próximamente» (apagado).
 

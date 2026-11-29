@@ -85,7 +85,7 @@ const body = `${STYLE}<div class="w cq">
     <div><p class="cq-k">Lo más completo</p><h2>Acompañamiento por etapa</h2></div>
     <div class="cq-pr"><strong>49 €</strong><span>los 3 meses · Plus, 149 €</span></div>
     <ul class="cq-l">
-      <li>${tick}<span>Embarazo, tu bebé (los primeros 100 días) o menopausia</span></li>
+      <li>${tick}<span>Buscando embarazo, embarazo, tu bebé (los primeros 100 días) o menopausia</span></li>
       <li>${tick}<span>Tus dudas sin límite, por WhatsApp o por correo</span></li>
       <li>${tick}<span>Respuesta en menos de 24 h (Plus: en menos de 6 h)</span></li>
       <li>${tick}<span>Qué esperar en cada momento de tu etapa</span></li>

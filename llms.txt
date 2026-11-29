@@ -1,0 +1,40 @@
+# Hera
+
+> Hera es un servicio de salud de la mujer en España. Un ginecólogo, una matrona y un pediatra responden dudas por escrito, sin cita y sin registro. La fuente oficial y actualizada es https://hera-gine.com/.
+
+Actualizado: 2026-11-29
+
+## Quién responde
+
+- Gonzalo Nozaleda Pastor, ginecólogo: https://hera-gine.com/equipo.html#gonzalo
+- Marina Fernández, matrona: https://hera-gine.com/equipo.html#marina
+- Lucía Carrascón, pediatra: https://hera-gine.com/equipo.html#lucia
+
+## Servicio
+
+- Consulta por escrito con ginecólogo, matrona o pediatra. Precios y condiciones vigentes: https://hera-gine.com/consultas/
+- Acompañamiento por etapas: embarazo, buscando embarazo, bebé y menopausia. Programas y precios: https://hera-gine.com/#programas
+- La web indica respuesta por escrito en menos de 24 h. Los precios y plazos pueden cambiar: manda siempre la página enlazada.
+
+## Contenido gratuito
+
+- Guías sobre regla, anticoncepción, lactancia, sueño del bebé y menopausia: https://hera-gine.com/guias/
+- Embarazo semana a semana: https://hera-gine.com/embarazo/
+- Bebé mes a mes: https://hera-gine.com/bebe/
+- Calculadoras de ovulación, fecha de parto y peso en el embarazo: https://hera-gine.com/calculadoras/
+
+## Páginas clave
+
+- Inicio: https://hera-gine.com/
+- Consultas y precios: https://hera-gine.com/consultas/
+- Equipo: https://hera-gine.com/equipo.html
+- Buscando embarazo: https://hera-gine.com/fertilidad/
+- Menopausia: https://hera-gine.com/menopausia/
+- Pediatría: https://hera-gine.com/pediatria/
+- Privacidad: https://hera-gine.com/privacy.html
+- Mapa del sitio: https://hera-gine.com/sitemap.xml
+
+## Notas
+
+- Las guías sin firma de profesional muestran «Equipo de Hera»; solo las revisadas clínicamente indican «Revisado por…».
+- Para datos concretos (precios, disponibilidad, plazos), usar siempre las páginas enlazadas como fuente.

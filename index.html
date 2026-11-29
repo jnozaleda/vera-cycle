@@ -138,6 +138,10 @@ html.et .pagobox { padding: 14px; }
 .sem-q { margin: 0; font-weight: 600; color: var(--ink); font-size: 14.5px; }
 .qo { font-weight: 400; font-size: 12.5px; color: var(--muted); margin-left: 4px; }
 #f-sem, #f-nac { font: 16px 'Inter', sans-serif; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ivory); width: 100%; min-width: 0; max-width: 100%; height: 48px; color: var(--ink); }
+#f-nac { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; text-align: left; }
+#f-nac::-webkit-date-and-time-value { text-align: left; min-height: 1.2em; margin: 0; }
+#f-nac::-webkit-datetime-edit, #f-nac::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+#f-nac::-webkit-calendar-picker-indicator { padding-block: 0; margin-block: 0; cursor: pointer; }
 .sf-n { font-size: 12.5px; color: var(--muted); }
 .sems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .sem { position: relative; text-align: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 4px; font-size: 13.5px; background: var(--ivory); cursor: pointer; }

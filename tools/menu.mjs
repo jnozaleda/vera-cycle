@@ -5,7 +5,7 @@
 // copia tools/build-menu.mjs entre <!-- menu --> y <!-- /menu -->. Mide /hit: menu:abrir y menu:<opción> (sin modo equipo ni localhost).
 
 export const MENU_ITEMS = [
-  ['Consultar', [['/consultas/', 'Consultas y precios', 'consultas'], ['/videollamada/', 'Videollamada y llamada', 'videollamada']]],
+  ['Consultar', [['/consultas/', 'Consultas y precios', 'consultas']]],
   ['Explorar', [['/etapas/', 'Todas las etapas', 'etapas']]],
   ['Hera', [['/equipo.html', 'El equipo', 'equipo'], ['/app/', 'La app, gratis', 'app'], ['/support.html', 'Ayuda y preguntas frecuentes', 'ayuda'], ['/privacy.html', 'Privacidad', 'privacidad']]],
 ];

@@ -50,7 +50,7 @@ const body = `${CSS}<div class="w">
 <div class="ep-ask"><span class="ep-faces">${face(PRO.gineco)}${face(PRO.matrona)}${face(PRO.pediatra)}</span>
 <div><b>¿No sabes por dónde empezar?</b>Pregunta a Gonzalo, Marina o Lucía. Te responden por escrito en menos de 24 h.</div>
 <a class="ep-cta" href="/#ask" data-hit="preguntar">Pregunta tu duda</a></div>
-<div class="ep-lnk"><a href="/consultas/">Consultas y precios →</a><a href="/videollamada/">Videollamada y llamada →</a><a href="/equipo.html">Conoce al equipo →</a></div>
+<div class="ep-lnk"><a href="/consultas/">Consultas y precios →</a><a href="/equipo.html">Conoce al equipo →</a></div>
 </div>${JS}`;
 
 const desc = 'Todas las etapas de Hera en un solo lugar: regla y ciclo, buscando embarazo, embarazo, bebé y menopausia, con guías y calculadoras gratis. Si tienes una duda, te responden Gonzalo, Marina o Lucía.';

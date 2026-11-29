@@ -147,7 +147,7 @@ export const BABY_WEB = [
       tiles: [['15–20 días', 'La primera, lo habitual'], ['6–7 semanas', 'La segunda'], ['3 meses', 'La más larga'], ['A demanda', 'Lo que más ayuda']],
       sem: { g: ['Es normal', 'Pide mucho más unos días, pero moja pañales y gana peso.'], a: ['Consulta', 'No gana peso, moja menos pañales, te duele el pecho o tienes grietas, o el pecho está rojo y con fiebre.'], r: ['Ve a urgencias', 'El bebé está muy dormido y no se despierta para comer, o tiene fiebre con menos de 3 meses.'] },
       chart: { title: 'Cuándo suelen llegar', track: [['15–20 días', 2, P], ['', 3, L], ['6–7 sem.', 2, P], ['', 4, L], ['3 meses', 3, P]], ticks: ['Nacer', '3 semanas', '7 semanas', '3 meses'], legend: 'Orientativo: cada bebé tiene su ritmo.' },
-      links: [['/videollamada/#lactancia', 'Asesoría de lactancia con Marina'], ['/guias/tengo-poca-leche/', '¿Tengo poca leche?'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/bebe/mes-3/', 'Bebé de 3 meses']],
+      links: [['/consultas/#lactancia', 'Asesoría de lactancia con Marina'], ['/guias/tengo-poca-leche/', '¿Tengo poca leche?'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/bebe/mes-3/', 'Bebé de 3 meses']],
     },
   },
   {
@@ -166,7 +166,7 @@ export const BABY_WEB = [
     v: {
       tiles: [['Día 2–4', 'Cuando suele subir'], ['8–12 tomas', 'Al día, lo que más ayuda'], ['Hasta 7–10 %', 'Peso que puede perder al principio'], ['~2 semanas', 'Cuando recupera su peso']],
       sem: { g: ['Es normal', 'Pecho lleno y caliente entre los días 2 y 4; el bebé moja pañales.'], a: ['Consulta', 'No ha subido al quinto día, pierde más del 10 % de peso, moja pocos pañales o tienes una zona roja y dura.'], r: ['Ve a urgencias', 'El bebé está muy dormido, no come, tiene la boca seca o está muy amarillo y decaído.'] },
-      links: [['/videollamada/#lactancia', 'Asesoría de lactancia con Marina'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/cuanto-dura-el-sangrado-despues-del-parto/', 'Sangrado después del parto'], ['/bebe/mes-1/', 'Bebé de 1 mes']],
+      links: [['/consultas/#lactancia', 'Asesoría de lactancia con Marina'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/cuanto-dura-el-sangrado-despues-del-parto/', 'Sangrado después del parto'], ['/bebe/mes-1/', 'Bebé de 1 mes']],
     },
   },
   {
@@ -191,7 +191,7 @@ export const BABY_WEB = [
     v: {
       tiles: [['De todo', 'No hay alimentos prohibidos'], ['Sin alcohol', 'Lo más seguro'], ['2 cafés', 'Al día, como mucho'], ['La mayoría', 'De los medicamentos son compatibles']],
       sem: { g: ['Sin problema', 'Comer de todo, teñirte el pelo, pintarte las uñas, el paracetamol o el ibuprofeno, y las vacunas.'], a: ['Consulta antes', 'Otros medicamentos, hierbas o un anticonceptivo con estrógenos. Y si el bebé tiene sangre en la caca o eccema.'], r: ['Ve a urgencias', 'Tras una toma, el bebé tiene hinchados los labios o la cara, ronchas por todo el cuerpo o le cuesta respirar.'] },
-      links: [['/guias/tengo-poca-leche/', '¿Tengo poca leche?'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/videollamada/#lactancia', 'Asesoría de lactancia con Marina']],
+      links: [['/guias/tengo-poca-leche/', '¿Tengo poca leche?'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/consultas/#lactancia', 'Asesoría de lactancia con Marina']],
     },
   },
   {
@@ -214,7 +214,7 @@ export const BABY_WEB = [
     v: {
       tiles: [['5–6 pañales', 'Mojados al día, desde el 5.º día'], ['~2 semanas', 'Para recuperar su peso'], ['8–12 tomas', 'Al día, al principio'], ['Sin dolor', 'Señal de buen agarre']],
       sem: { g: ['Va bien', 'Moja 5 o 6 pañales, hace caca y gana peso, aunque pida muy a menudo.'], a: ['Consulta', 'Moja pocos pañales, no ha recuperado su peso a las 2 semanas, deja de ganar peso o te duele al darle el pecho.'], r: ['Ve a urgencias', 'Está muy dormido y no se despierta para comer, tiene la boca seca y apenas moja pañales, o está muy amarillo y decaído.'] },
-      links: [['/guias/que-puedo-comer-y-tomar-en-la-lactancia/', 'Qué puedo comer y tomar'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/videollamada/#lactancia', 'Asesoría de lactancia con Marina']],
+      links: [['/guias/que-puedo-comer-y-tomar-en-la-lactancia/', 'Qué puedo comer y tomar'], ['/guias/crisis-de-lactancia/', 'Crisis de lactancia'], ['/guias/subida-de-la-leche/', 'La subida de la leche'], ['/consultas/#lactancia', 'Asesoría de lactancia con Marina']],
     },
   },
 ];

@@ -1,7 +1,8 @@
 // Genera /etapas/: una sola página con las cinco etapas, las guías y las calculadoras (Noza, 29 nov: «otra landing que
 // lleve a todas las etapas… y pon ahí también las calculadoras y guías»). El menú de hamburguesa enlaza solo esta
 // página en lugar de un enlace por etapa. La información ya estaba en la portada; aquí se junta para poder enlazarla
-// desde anuncios, correos y respuestas. Uso: node tools/build-etapas.mjs · añade la URL a sitemap.xml.
+// desde anuncios, correos y respuestas. Cada tarjeta lleva un icono de línea, como los de la portada (Noza, 30 nov).
+// Uso: node tools/build-etapas.mjs · añade la URL a sitemap.xml.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { SITE, PRO, esc, shell, face } from './web-shell.mjs';
 
@@ -20,7 +21,18 @@ const HERRAMIENTAS = [
 ];
 
 const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-const card = ([href, name, sub], key) => `<a class="ep-card" href="${href}" data-hit="${key}"><span><b>${esc(name)}</b><span>${esc(sub)}</span></span>${chev}</a>`;
+// Iconos de línea, mismo dibujo que los de la portada (sin emojis ni rellenos)
+const ic = (paths) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICONS = {
+  '/ciclo/': ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><circle cx="12" cy="15" r="1.5"/>'),
+  '/fertilidad/': ic('<path d="M20 8.5c0 4.5-8 10-8 10s-8-5.5-8-10a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8Z"/>'),
+  '/embarazo/': ic('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M12 9c-2.5 0-4 2-4 4.5V20M12 14c3 0 5 2 5 6"/>'),
+  '/bebe/': ic('<circle cx="9" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 9h13l-1 6H7M9 9V6a3 3 0 0 1 6 0v3"/>'),
+  '/menopausia/': ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'),
+  '/guias/': ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'),
+  '/calculadoras/': ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'),
+};
+const card = ([href, name, sub], key) => `<a class="ep-card" href="${href}" data-hit="${key}"><span class="ep-ic">${ICONS[href]}</span><span class="ep-txt"><b>${esc(name)}</b><span>${esc(sub)}</span></span>${chev}</a>`;
 
 const CSS = `<style>
 .ep-hero{padding:38px 0 26px}.ep-hero h1{font-size:clamp(38px,6vw,58px);margin:10px 0 12px;max-width:15em}
@@ -28,7 +40,9 @@ const CSS = `<style>
 .ep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:10px}
 .ep-card{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;background:#fff;border:1px solid #E5E1D8;border-radius:12px;padding:17px 19px;text-decoration:none;color:#2F3631;transition:border-color .15s}
 .ep-card:hover{border-color:#8A7045}.ep-card svg{color:#45574C;flex:none}
-.ep-card b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}.ep-card span span{display:block;font-size:13.5px;color:#6E6C67;line-height:1.35}
+.ep-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:10px;background:#EDF1EC;color:#45574C}
+.ep-txt{min-width:0;flex:1}
+.ep-card b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}.ep-txt>span{display:block;font-size:13.5px;color:#6E6C67;line-height:1.35}
 .ep-tools{padding:20px 0 8px}.ep-tools>p{font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A7045;margin:0 0 8px}
 .ep-ask{display:flex;align-items:center;gap:18px;background:#EDF1EC;border-radius:14px;padding:22px 24px;margin:26px 0 34px}
 .ep-faces{display:flex;flex:none}.ep-faces img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;object-fit:cover}.ep-faces img+img{margin-left:-10px}

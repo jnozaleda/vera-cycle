@@ -19,6 +19,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-11-29
+- **Datos de Marina** (Marina: «Pon Matrona - Atención primaria», sin poner dónde trabaja). Se quita el centro de su ficha y se pone «Atención primaria» en la portada, /equipo.html, /consultas/ y la memoria del proyecto. Se conserva el Grado en Enfermería por la Universidad de Navarra, que es formación y no centro de trabajo. Commit `bf0709c`. (publicado)
 - **Google Ads: todos los anuncios de Hera apagados** (Noza: «apaga los anuncios de Hera»). En pausa también «Hera | Acompañamiento | España» (24556920705), que gastó 9,99 € el 28 nov; las otras cuatro (España, Argentina, México/Chile/Colombia, Guías) seguían en pausa desde el 26 nov y se han vuelto a pausar. Gasto del 27 nov: 0 €. Via Spain no se toca. La revisión automática de cada 6 h está apagada (Noza, 27 nov).
 
 ### 2026-11-28

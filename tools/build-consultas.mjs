@@ -20,7 +20,7 @@ const ico = {
 
 const TEAM = [
   ['gineco', 'Dr. Gonzalo Nozaleda', 'Ginecólogo', 'gonzalo.jpg?v=2', 'Hospital Gregorio Marañón'],
-  ['matrona', 'Marina Fernández', 'Matrona y asesora de lactancia', 'marina.jpg?v=2', 'Clínica Universidad de Navarra'],
+  ['matrona', 'Marina Fernández', 'Matrona y asesora de lactancia', 'marina.jpg?v=2', 'Atención primaria'],
   ['pediatra', 'Dra. Lucía Carrascón', 'Pediatra', 'lucia.jpg?v=3', 'Hospital Gregorio Marañón'],
 ];
 const SHORT = { gineco: 'Gonzalo', matrona: 'Marina', pediatra: 'Lucía' };

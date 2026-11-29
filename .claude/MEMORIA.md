@@ -1,6 +1,6 @@
 # Hera · memoria del proyecto (para otras herramientas de IA)
 
-Resumen para usar Hera como contexto en otra conversación (por ejemplo, con ChatGPT). Está al día a **27 de noviembre de 2026**.
+Resumen para usar Hera como contexto en otra conversación (por ejemplo, con ChatGPT). Está al día a **29 de noviembre de 2026**.
 El detalle de cada cambio, con fechas, está en [`ESTADO.md`](ESTADO.md) (en la misma carpeta). Sin datos personales, correos ni claves.
 
 ## Qué es
@@ -9,7 +9,7 @@ El detalle de cada cambio, con fechas, está en [`ESTADO.md`](ESTADO.md) (en la 
 las dudas de salud de mujeres y familias, sin cita y sin videollamada:
 
 - **Gonzalo**: ginecólogo (Hospital Gregorio Marañón). Regla, anticoncepción, embarazo, menopausia.
-- **Marina**: matrona (Clínica Universidad de Navarra). Embarazo, parto, posparto, lactancia.
+- **Marina**: matrona (atención primaria). Embarazo, parto, posparto, lactancia.
 - **Lucía**: pediatra (Hospital Gregorio Marañón). Fiebre, sueño, alimentación, piel y desarrollo del bebé.
 
 Todos con más de 15 años de experiencia. El dueño del producto es **Noza** (no es sanitario; dirige producto, anuncios y técnica con ayuda de Claude).

@@ -74,6 +74,15 @@ const before = sent.length; await sendSerieDue(env, deps, Date.now() + 1000); as
 await sendSerieDue({ ...env, SERIES: 'embarazo,bebe,menopausia' }, deps, Date.now() + 2000);
 assert.equal(sent.at(-1).to, 'meno@example.com'); assert.match(sent.at(-1).subject, /Dormir mal/);
 
+// Buscando embarazo (29 nov): sin envíos hasta que Gonzalo lo revise → solo bienvenida; al activarla, empieza por el tema elegido
+r = await handleSerie(env, { etapa: 'fertilidad', email: 'fert@example.com', ref: 'pruebas', consent: true, from: 'fertilidad' }, deps);
+assert.equal(r.status, 200); assert.match(sent.at(-1).subject, /Te has apuntado a Hera · Buscando embarazo/);
+const fert = [...rows.values()].find((x) => x.etapa === 'fertilidad');
+assert.equal(stepsFor(fert)[0].key, 'pruebas'); assert.equal(stepsFor(fert).length, 8); assert.match(fert.src, /fertilidad/);
+await sendSerieDue({ ...env, SERIES: 'embarazo,bebe,menopausia' }, deps, Date.now() + 1000); assert.equal(sent.filter((m) => m.to === 'fert@example.com').length, 1, 'fertilidad sigue sin enviar');
+await sendSerieDue({ ...env, SERIES: 'embarazo,bebe,menopausia,fertilidad' }, deps, Date.now() + 2000);
+assert.equal(sent.at(-1).to, 'fert@example.com'); assert.match(sent.at(-1).subject, /pruebas/); assert.match(sent.at(-1).html, /Preguntar a Gonzalo/);
+
 // Correos: sin HTML inyectado y con aviso de urgencias
 const m = serieEmail('embarazo', SERIE.embarazo[0], { first: true, unsub: 'https://x' });
 assert.match(m.text, /Darme de baja: https:\/\/x/); assert.match(m.html, /112/);

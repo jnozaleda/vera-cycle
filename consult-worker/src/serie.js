@@ -18,17 +18,21 @@ export const ETAPAS = {
   embarazo: { name: 'Embarazo', team: 'Marina y Gonzalo', faces: ['marina', 'gineco'], firma: 'Marina, matrona, y Gonzalo, ginecólogo' },
   bebe: { name: 'Bebé', team: 'Lucía y Marina', faces: ['lucia', 'marina'], firma: 'Lucía, pediatra, y Marina, matrona' },
   menopausia: { name: 'Menopausia', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
+  fertilidad: { name: 'Buscando embarazo', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
 };
 export const MENO_KEYS = SERIE.menopausia.map((t) => t.key);
+// Etapas por temas (un tema por semana, empezando por el que elige): menopausia y buscando embarazo (29 nov)
+export const TOPICS = { menopausia: MENO_KEYS, fertilidad: SERIE.fertilidad.map((t) => t.key) };
 const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia').split(',').map((s) => s.trim()).includes(etapa);
 
 /** Lista de correos de cada alta, con cuándo toca cada uno */
 export function stepsFor(row) {
   if (row.etapa === 'embarazo') return SERIE.embarazo.map((s) => ({ ...s, due: row.anchor + s.w * WEEK }));
   if (row.etapa === 'bebe') return SERIE.bebe.map((s) => ({ ...s, due: row.anchor + s.day * DAY }));
-  const first = MENO_KEYS.includes(row.ref) ? row.ref : MENO_KEYS[0];
-  const order = [first, ...MENO_KEYS.filter((k) => k !== first)];
-  return order.map((k, i) => ({ ...SERIE.menopausia.find((t) => t.key === k), due: row.anchor + i * WEEK }));
+  const keys = TOPICS[row.etapa] || MENO_KEYS; const list = SERIE[row.etapa] || SERIE.menopausia;
+  const first = keys.includes(row.ref) ? row.ref : keys[0];
+  const order = [first, ...keys.filter((k) => k !== first)];
+  return order.map((k, i) => ({ ...list.find((t) => t.key === k), due: row.anchor + i * WEEK }));
 }
 /** El correo que toca ahora: el último cuya fecha ya ha llegado (embarazo y bebé); en menopausia, por orden */
 const currentIdx = (steps, now) => { let i = 0; steps.forEach((s, j) => { if (s.due <= now) i = j; }); return i; };
@@ -36,12 +40,14 @@ const currentIdx = (steps, now) => { let i = 0; steps.forEach((s, j) => { if (s.
 const at9 = (due, now) => Math.max(now, Math.floor(due / DAY) * DAY + 8 * 3600000);
 
 const PHOTO = { marina: 'marina', gineco: 'gonzalo', gonzalo: 'gonzalo', lucia: 'lucia' };
-const withVia = (url, etapa) => { const [base, hash] = url.split('#'); return `${base}${base.includes('?') ? '&' : '?'}via=serie_${etapa === 'menopausia' ? 'meno' : etapa}${hash ? `#${hash}` : ''}`; };
+const withVia = (url, etapa) => { const [base, hash] = url.split('#'); return `${base}${base.includes('?') ? '&' : '?'}via=serie_${etapa === 'menopausia' ? 'meno' : etapa === 'fertilidad' ? 'fert' : etapa}${hash ? `#${hash}` : ''}`; };
 
 function offerBox(kind, etapa) {
   const O = {
     gineco: etapa === 'menopausia'
       ? ['¿Quieres contarle tus síntomas a Gonzalo?', 'Escríbele: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco']
+      : etapa === 'fertilidad'
+      ? ['¿Tienes una duda tuya o unos resultados?', 'Escríbele a Gonzalo: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco']
       : ['¿Te dan los resultados y quieres entenderlos?', 'Escríbele a Gonzalo lo que pone: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco'],
     matrona: ['¿Tienes una duda de esta semana?', 'Escríbele a Marina, matrona: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Marina', '/#preguntar-matrona'],
     pediatra: ['¿Una duda con tu bebé?', 'Escríbele a Lucía, pediatra: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Lucía', '/#preguntar-pediatra'],
@@ -67,6 +73,7 @@ export function serieEmail(etapa, step, { first = false, gated = false, unsub, r
   const welcome = {
     embarazo: `Desde hoy, cada semana te llegará un correo corto con lo que le pasa a tu bebé, lo que es normal en ti y lo que toca hacer. Si tienes una duda tuya, responde a cualquiera de estos correos.`,
     bebe: 'Desde hoy te escribiremos cada semana los primeros 3 meses, y luego una vez al mes hasta su primer año: qué hace, qué es normal y cuándo consultar. Si tienes una duda tuya, responde a cualquiera de estos correos.',
+    fertilidad: 'Durante las próximas 8 semanas te llegará un correo a la semana sobre un tema: días fértiles, cuánto se tarda, cuándo consultar, pruebas, él también cuenta, hábitos y cómo llevarlo. Empezamos por lo que más te interesa. Si tienes una duda tuya, responde a cualquiera de estos correos.',
     menopausia: 'Durante las próximas 8 semanas te llegará un correo a la semana sobre un tema: sofocos, sueño, regla, ánimo, huesos, intimidad, tratamientos y tu revisión. Empezamos por lo que más te preocupa. Si tienes una duda tuya, responde a cualquiera de estos correos.',
   }[etapa];
   if (gated) {
@@ -136,22 +143,22 @@ export async function handleSerie(env, body, deps) {
     if (now - t > 380 * DAY) return { status: 400, body: { error: 'too_old' } };
     ref = m[0]; anchor = t;
   } else {
-    ref = MENO_KEYS.includes(body.ref) ? body.ref : MENO_KEYS[0];
+    ref = TOPICS[etapa].includes(body.ref) ? body.ref : TOPICS[etapa][0];
   }
   const h = (await deps.hmac(env.HASH_SALT, `${etapa}:${norm}`)).slice(0, 24);
   const id = [...crypto.getRandomValues(new Uint8Array(9))].map((b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14);
   const src0 = body.src === 'ads' ? `anuncio${body.camp ? `:${String(body.camp).slice(0, 24)}` : ''}` : /^[a-z0-9_]{1,20}$/.test(String(body.via || '')) ? `via:${body.via}` : '';
-  const from = /^(portada|guia:[a-z0-9-]{1,60}|semana:\d{1,2}|bebe:\d{1,2}|menopausia)$/.test(String(body.from || '')) ? body.from : '';
+  const from = /^(portada|guia:[a-z0-9-]{1,60}|semana:\d{1,2}|bebe:\d{1,2}|menopausia|fertilidad)$/.test(String(body.from || '')) ? body.from : '';
   const src = [src0, from].filter(Boolean).join(' · ');
   const row = { id, ts: now, etapa, h, u: await deps.sealEmail(env, norm), ref, anchor, idx: 0, next_at: now, last_ts: null, src };
   const r = await env.DB.prepare('INSERT OR IGNORE INTO serie (id, ts, etapa, h, u, ref, anchor, idx, next_at, last_ts, src) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
     .bind(row.id, row.ts, row.etapa, row.h, row.u, row.ref, row.anchor, row.idx, row.next_at, row.last_ts, row.src).run();
   if ((r?.meta?.changes ?? 1) === 0) return { status: 200, body: { ok: true, ya: true } };
   const steps = stepsFor(row);
-  const upd = await sendStep(env, deps, row, etapa === 'menopausia' ? 0 : currentIdx(steps, now), true);
+  const upd = await sendStep(env, deps, row, TOPICS[etapa] ? 0 : currentIdx(steps, now), true);
   if (upd) await save(env, upd);
   await deps.bump(env, `serie_alta:${etapa}`);
-  const what = etapa === 'embarazo' ? `semana ${ref}` : etapa === 'bebe' ? `bebé de ${Math.max(0, Math.floor((now - anchor) / WEEK))} semanas` : `empieza por ${SERIE.menopausia.find((t) => t.key === ref)?.label || ref}`;
+  const what = etapa === 'embarazo' ? `semana ${ref}` : etapa === 'bebe' ? `bebé de ${Math.max(0, Math.floor((now - anchor) / WEEK))} semanas` : `empieza por ${SERIE[etapa].find((t) => t.key === ref)?.label || ref}`;
   if (deps.notify) await deps.notify(env, `Alta gratis · ${ETAPAS[etapa].name} · ${what} · ${norm}`, `Alguien se ha apuntado al acompañamiento gratis por correo: ${ETAPAS[etapa].name} (${what}).\n\nCorreo: ${norm}${src ? `\nOrigen: ${src}` : ''}\n\n${enabled(env, etapa) ? 'Ya le ha llegado su primer correo.' : 'Esta etapa aún no envía: le ha llegado solo la bienvenida.'}\n\nEstá en el panel, en «Acompañamiento gratis».`);
   return { status: 200, body: { ok: true } };
 }
@@ -165,7 +172,7 @@ export async function sendSerieDue(env, deps, now = Date.now()) {
     const steps = stepsFor(row);
     // Si estuvo parada (etapa sin envíos o fallo), salta al correo que toca ahora en vez de mandar los atrasados
     let idx = row.idx;
-    if (row.etapa !== 'menopausia') idx = Math.max(idx, currentIdx(steps, now));
+    if (!TOPICS[row.etapa]) idx = Math.max(idx, currentIdx(steps, now));
     if (idx >= steps.length) { await save(env, { ...row, next_at: null, last_ts: row.last_ts || now }); continue; }
     const upd = await sendStep(env, deps, row, idx, row.last_ts == null || (row.idx === idx && row.next_at === row.last_ts));
     if (upd) { await save(env, upd); n++; await deps.bump(env, `serie_envio:${row.etapa}`); }
@@ -193,7 +200,7 @@ export async function serieCard(env, openEmail, madrid) {
   try { rows = (await env.DB.prepare('SELECT id, ts, etapa, u, ref, idx, next_at, src FROM serie ORDER BY ts DESC LIMIT 300').bind().all()).results || []; } catch { return ''; }
   rows = rows.filter((r) => ETAPAS[r.etapa] && Number.isFinite(r.ts));
   const by = (e) => rows.filter((r) => r.etapa === e).length;
-  const label = (r) => (r.etapa === 'embarazo' ? `semana ${esc(r.ref)}` : r.etapa === 'bebe' ? `nació ${esc(r.ref)}` : esc(SERIE.menopausia.find((t) => t.key === r.ref)?.label || r.ref));
+  const label = (r) => (r.etapa === 'embarazo' ? `semana ${esc(r.ref)}` : r.etapa === 'bebe' ? `nació ${esc(r.ref)}` : esc((SERIE[r.etapa] || []).find((t) => t.key === r.ref)?.label || r.ref));
   const last = await Promise.all(rows.slice(0, 25).map(async (r) => `<tr><td>${madrid(r.ts, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${ETAPAS[r.etapa]?.name || esc(r.etapa)} · ${label(r)}</td><td>${esc((await openEmail(env, r.u).catch(() => '')) || '—')}</td><td class="mute">${r.next_at ? `${r.idx} enviados` : 'terminada'}${r.src ? ` · ${esc(r.src)}` : ''}</td></tr>`));
-  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe,menopausia')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
+  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')} · Buscando embarazo ${by('fertilidad')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe,menopausia')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
 }

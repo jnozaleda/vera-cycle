@@ -317,6 +317,11 @@ export async function panel(env, url, openThreads) {
   const mDid = (...es) => menoPeople.filter((ev) => ev.some((e) => es.some((x) => e === x || e.startsWith(`${x}:`)))).length;
   const menoRows = [['Vieron la página', menoPeople.length], ['Empezaron el cuestionario', mDid('menopausia:test_empezado')], ['Lo completaron', mDid('menopausia:test_completo')],
     ['Enviaron su resultado a la portada', mDid('menopausia:enviar')], ['Pidieron su resultado por correo', mDid('menopausia:correo_resultado')], ['Abrieron el pago desde el correo', mDid('menopausia:pagar_correo')], ['Pusieron el correo', mDid('correo_portada')], ['Fueron al pago', mDid('pago_abierto')], ['Pagaron o enviaron la consulta', mDid('pago_hecho', 'consulta')]];
+  // Página de buscando embarazo y su cuestionario (29 nov), mismo cálculo que menopausia
+  const fertPeople = [...menoBy.values()].filter((ev) => ev.some((e) => e.startsWith('fertilidad:')));
+  const fDid = (...es) => fertPeople.filter((ev) => ev.some((e) => es.some((x) => e === x || e.startsWith(`${x}:`)))).length;
+  const fertRows = [['Vieron la página', fertPeople.length], ['Empezaron el cuestionario', fDid('fertilidad:test_empezado')], ['Lo completaron', fDid('fertilidad:test_completo')], ['Pulsaron escribir a Gonzalo', fDid('fertilidad:enviar')], ['Se apuntaron a los correos gratis', fDid('fertilidad:serie')], ['Fueron al acompañamiento de pago', fDid('fertilidad:pago')], ['Enviaron una consulta', fDid('consulta')]];
+  const fertCard = fertPeople.length ? `<div class="card" id="fertilidad"><h2>Página de buscando embarazo</h2><table><tr><th>Paso</th><th>Personas</th><th>%</th></tr>${fertRows.map(([t, n2]) => `<tr><td>${t}</td><td>${n2}</td><td>${fmtPct(n2, fertPeople.length) || '—'}</td></tr>`).join('')}</table><p class="mute" style="margin-top:6px">Personas distintas por día. Las respuestas del cuestionario no se guardan. Desde el 29 nov.</p></div>` : '';
   const menoCard = menoPeople.length ? `<div class="card" id="menopausia"><h2>Página de menopausia</h2><table><tr><th>Paso</th><th>Personas</th><th>%</th></tr>${menoRows.map(([t, n2]) => `<tr><td>${t}</td><td>${n2}</td><td>${fmtPct(n2, menoPeople.length) || '—'}</td></tr>`).join('')}</table><p class="mute" style="margin-top:6px">Personas distintas por día. Las respuestas del cuestionario no se guardan: solo que lo empezaron, lo completaron o enviaron el resumen a la caja de la portada. Desde el 24 nov, al completarlo se enseña el botón con Gonzalo y el precio justo debajo del resultado. También pueden pedir el resultado por correo: se les escribe una vez más a los 2 días (seguimientos enviados: ${g('menopausia_seguimiento')}; bajas: ${g('menopausia_baja')}).</p></div>` : '';
   // Embudo del pago (21 nov): eligió pagar → fue a Stripe → pagó, o volvió sin pagar / lo dejó a medias (caduca a las 24 h; videollamadas, 2 h).
   // Stripe no avisa de quién «ve» su pantalla: «Fueron a Stripe» son las veces que se le mandó allí (justo después de pulsar pagar).
@@ -422,7 +427,7 @@ ${MODES.map(([m, t]) => `<div class="cv cv-${m}"><h3 class="fh">Personas · ${su
   // Correos en espera de reintento (Resend saturado o caído; worker.js, mailq)
   const mailq = ((await env.KV.get('mailq', 'json').catch(() => null)) || []).length;
   // Programas por etapa (27 nov): reservas sin pagar (D1 reservas) y clics en «Reservar mi plaza»
-  const PROG_N = { embarazo: 'Hera Embarazo', bebe: 'Hera Bebé · 100 días', menopausia: 'Hera Menopausia' };
+  const PROG_N = { embarazo: 'Hera Embarazo', bebe: 'Hera Bebé · 100 días', menopausia: 'Hera Menopausia', fertilidad: 'Hera Buscando embarazo' };
   let reservas = [];
   try { reservas = (await env.DB.prepare('SELECT ts, prog, u, src, plan, sem FROM reservas ORDER BY ts DESC LIMIT 200').bind().all()).results || []; } catch { /* sin tabla */ }
   for (const r of reservas) r.email = await openEmail(env, r.u).catch(() => '');
@@ -640,7 +645,7 @@ ${waCard}
 ${fun}${funNote ? `<p class="mute" style="margin-top:6px">${funNote}</p>` : ''}</div>
 ${dailyCard}
 ${await serieCard(env, openEmail, madrid)}${progCard}${recCard}${valCard}${abCard}
-${menoCard}
+${menoCard}${fertCard}
 ${payCard}
 
 <div class="card"><h2>De dónde vienen</h2>${srcTable}

@@ -65,3 +65,56 @@ export const MENO = [
     consulta: ['Cualquier bulto en el pecho, sangrado después de 12 meses sin regla o un síntoma nuevo que no se va.'],
   },
 ];
+
+// Buscando embarazo (29 nov, Noza: «dale caña y Gonzalo revisa luego»). 8 temas, uno por semana, empezando por el que elige.
+// BORRADOR: información general, pendiente de revisión de Gonzalo antes de activar los envíos (SERIES).
+export const FERT = [
+  {
+    key: 'empezar', label: 'Antes de empezar', subject: 'Antes de buscar el embarazo: lo que conviene hacer', title: 'Antes de empezar',
+    intro: 'Unos meses antes de buscar el embarazo es buen momento para preparar el cuerpo y revisar algunas cosas con tu médico.',
+    items: ['Empieza a tomar ácido fólico al menos un mes antes de buscarlo y sigue durante los primeros meses del embarazo.', 'Revisa con tu médico si tienes las vacunas al día (rubéola y varicela, sobre todo) y la citología o la prueba del virus del papiloma, según te toque.', 'Si tomas alguna medicación habitual, pregunta si es compatible con el embarazo antes de dejarla o cambiarla.', 'Dejar el tabaco y el alcohol ayuda a los dos: a ti y a tu pareja.'],
+    consulta: ['Si tienes una enfermedad crónica (tiroides, diabetes, epilepsia, hipertensión…) o tomas medicación a diario: conviene revisarlo antes de buscar el embarazo.'],
+  },
+  {
+    key: 'fertiles', label: 'Días fértiles', subject: 'Tus días fértiles: cuándo es más probable', title: 'Tus días fértiles',
+    intro: 'Cada ciclo hay unos 6 días en los que es posible quedarse embarazada: los 5 días antes de la ovulación y el mismo día de la ovulación.',
+    items: ['La ovulación suele ser unos 14 días antes de la siguiente regla. En un ciclo de 28 días, hacia el día 14; en ciclos más largos o más cortos, cambia.', 'Tener relaciones cada uno o dos días durante esos días es lo que más ayuda. No hace falta acertar el día exacto.', 'Señales que ayudan: el flujo se vuelve más abundante, transparente y elástico, como clara de huevo. Los test de ovulación de farmacia también sirven.', 'La calculadora de ovulación de Hera te da una idea según la duración de tu ciclo.'],
+    consulta: ['Si tus ciclos duran menos de 21 días o más de 35, o cambian mucho de un mes a otro: puede que no ovules todos los meses.'],
+  },
+  {
+    key: 'tiempo', label: 'Me está costando', subject: '¿Cuánto se tarda en quedarse embarazada?', title: 'Cuánto se tarda',
+    intro: 'Es muy normal no conseguirlo en los primeros meses. Incluso en parejas sin ningún problema, la probabilidad en cada ciclo es de alrededor de 1 de cada 4 o 5.',
+    items: ['La mayoría de las parejas lo consigue durante el primer año de búsqueda.', 'Con la edad, sobre todo a partir de los 35, la probabilidad en cada ciclo baja y conviene no esperar tanto para consultar.', 'Apuntar la fecha de cada regla y cuánto duran tus ciclos te ayudará mucho si luego consultas.'],
+    consulta: ['Si tienes menos de 35 años y llevas un año buscándolo sin conseguirlo.', 'Si tienes 35 o más y llevas seis meses.', 'Antes, si tienes más de 40 años o sabes que tienes algún problema que puede afectar.'],
+  },
+  {
+    key: 'cuando', label: 'Cuándo consultar', subject: 'Cuándo no esperar para consultar', title: 'Cuándo no esperar',
+    intro: 'A veces conviene consultar antes de que pase el tiempo habitual, porque hay algo que puede estar influyendo.',
+    items: ['Reglas muy irregulares o que no vienen.', 'Dolor fuerte con la regla o con las relaciones.', 'Diagnóstico de ovario poliquístico o de endometriosis, o una operación previa en el útero, los ovarios o las trompas.', 'Dos o más abortos seguidos.', 'Tratamientos previos de cáncer, en ti o en tu pareja, o un problema conocido en tu pareja.'],
+    consulta: ['Si te ves en alguno de estos casos, cuéntaselo a tu ginecólogo sin esperar al año de búsqueda.'],
+  },
+  {
+    key: 'pruebas', label: 'Pruebas', subject: 'Qué pruebas se hacen cuando cuesta', title: 'Las pruebas',
+    intro: 'Cuando cuesta, se estudia a los dos a la vez. Las primeras pruebas son sencillas y orientan mucho.',
+    items: ['A ella: una analítica con hormonas (entre ellas, la que da una idea de la reserva de óvulos), una ecografía y, según el caso, una prueba para ver si las trompas están bien.', 'A él: un seminograma, un análisis del semen sencillo y que no duele.', 'Lleva apuntado: cuánto tiempo lleváis buscando, cómo son tus ciclos, si has estado embarazada antes y la medicación que tomáis.'],
+    consulta: ['Si ya tienes resultados y no sabes qué significan, puedes enviárselos a Gonzalo.'],
+  },
+  {
+    key: 'el', label: 'Él también cuenta', subject: 'Él también cuenta', title: 'Él también cuenta',
+    intro: 'Las dificultades para conseguir el embarazo pueden venir de ella, de él o de los dos. Por eso se estudia a los dos desde el principio.',
+    items: ['El tabaco, el alcohol, el exceso de peso y algunos suplementos para ganar músculo (anabolizantes) empeoran la calidad del semen.', 'El calor continuado en la zona también influye: saunas muy frecuentes o el portátil sobre las piernas durante horas.', 'Los espermatozoides tardan unos tres meses en formarse: lo que se cambia hoy se nota a los tres meses.'],
+    consulta: ['Si él ha tenido una operación en la zona, una infección, un testículo que no bajó de pequeño o tratamientos de cáncer: conviene que lo comente pronto.'],
+  },
+  {
+    key: 'habitos', label: 'Hábitos', subject: 'Lo que sí ayuda (y lo que no hace falta)', title: 'Lo que ayuda',
+    intro: 'No hay trucos mágicos, pero algunos hábitos sí ayudan a los dos.',
+    items: ['Un peso saludable: tanto el exceso como la falta de peso pueden alterar la ovulación.', 'No fumar, evitar el alcohol y tomar el café con moderación.', 'Moverse a diario, sin entrenamientos extremos.', 'No hace falta levantar las piernas ni ninguna postura especial después de las relaciones.', 'Algunos lubricantes dificultan el paso de los espermatozoides: si los usas, mejor uno pensado para buscar embarazo.'],
+    consulta: ['Si te cuesta mantener un peso saludable o tienes reglas muy irregulares, tu ginecólogo puede ayudarte a ver por qué.'],
+  },
+  {
+    key: 'emocional', label: 'Cuando cuesta', subject: 'Cuando la búsqueda se hace larga', title: 'Cuando se hace largo',
+    intro: 'Último correo de la serie. Buscar un embarazo que no llega cansa, y es normal sentir ansiedad, tristeza o frustración cada vez que viene la regla.',
+    items: ['Hablad en pareja de cómo os sentís y de hasta dónde queréis llegar.', 'Intentad que las relaciones no se conviertan solo en una tarea con calendario.', 'Pedir ayuda pronto no es rendirse: ahorra tiempo y quita incertidumbre.', 'Si lo necesitas, el apoyo de un psicólogo también forma parte del cuidado.'],
+    consulta: ['Si la ansiedad o la tristeza no te dejan llevar tu día a día, coméntalo con tu médico.'],
+  },
+];

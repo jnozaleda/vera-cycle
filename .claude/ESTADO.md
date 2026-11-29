@@ -21,6 +21,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-11-30
+- **Iconos en `/etapas/`** (Noza: «pon un icono junto a cada una de la misma manera que lo pones en la landing principal»). Las siete tarjetas (cinco etapas, Guías y Calculadoras) llevan un icono de línea en un recuadro redondo de 40 px, con el mismo dibujo y color que los iconos de la portada: calendario, corazón, embarazo, carrito de bebé, sol, libro y calculadora. Probado en local: 7 iconos visibles, sin desbordes de 320 a 430 px y el menú sigue en 7 enlaces. Commit `fb91eca`. (publicado)
 - **Fuera la tabla de precios de `/consultas/`** (Noza: «Quita la tabla de precios. Ya mostramos los precios en las tarjetas. Ya pensaremos una UI mejor para compararlos»). Se quitan la tabla, su título y el enlace roto «Ver todos los precios»; los precios siguen en las tarjetas de consulta escrita (5 €), acompañamiento (49 €/3 meses, Plus 149 €), videollamada (55 €), llamada (25 €) y lactancia (99 €). Queda abierto [vera-backlog#105](https://github.com/jnozaleda/vera-backlog/issues/105) para pensar otra forma de compararlos. Comprobado en local: 0 tablas, 2 tarjetas de consulta, 3 de profesionales, sin desbordes de 320 a 430 px. Commit `58fbd9f`. (publicado)
 
 ### 2026-11-29

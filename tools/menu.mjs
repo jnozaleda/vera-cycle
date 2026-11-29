@@ -1,11 +1,12 @@
-// Menú lateral de Hera (Noza, 22 nov: «demasiada información en la portada»): botón de tres rayas en la cabecera que abre
-// un panel por la derecha con todas las páginas. El mismo en la portada, las páginas generadas (web-shell.mjs) y las
-// páginas hechas a mano (equipo, soporte, privacidad), donde lo copia tools/build-menu.mjs entre <!-- menu --> y <!-- /menu -->.
-// Mide con /hit: menu:abrir y menu:<opción> (sin contar el modo equipo ni localhost).
+// Menú lateral de Hera (Noza, 22 nov: «demasiada información en la portada»; 29 nov: «una landing que lleve a todas
+// las etapas»): botón de tres rayas en la cabecera que abre un panel por la derecha con pocas entradas. Las etapas,
+// guías y calculadoras viven ahora en /etapas/, así que el menú solo enlaza esa página. El mismo menú está en la
+// portada, las páginas generadas (web-shell.mjs) y las páginas hechas a mano (equipo, soporte, privacidad), donde lo
+// copia tools/build-menu.mjs entre <!-- menu --> y <!-- /menu -->. Mide /hit: menu:abrir y menu:<opción> (sin modo equipo ni localhost).
 
 export const MENU_ITEMS = [
-  ['Consultar', [['/#ask', 'Pregunta tu duda por escrito', 'preguntar'], ['/consultas/', 'Consultas y precios', 'consultas'], ['/videollamada/', 'Videollamada y llamada', 'videollamada']]],
-  ['Para cada etapa', [['/ciclo/', 'Tu ciclo', 'ciclo'], ['/fertilidad/', 'Buscando embarazo', 'fertilidad'], ['/embarazo/', 'Embarazo semana a semana', 'embarazo'], ['/bebe/', 'Tu bebé mes a mes', 'bebe'], ['/menopausia/', 'Menopausia', 'menopausia'], ['/guias/', 'Guías', 'guias'], ['/calculadoras/', 'Calculadoras', 'calculadoras']]],
+  ['Consultar', [['/consultas/', 'Consultas y precios', 'consultas'], ['/videollamada/', 'Videollamada y llamada', 'videollamada']]],
+  ['Explorar', [['/etapas/', 'Todas las etapas', 'etapas']]],
   ['Hera', [['/equipo.html', 'El equipo', 'equipo'], ['/app/', 'La app, gratis', 'app'], ['/support.html', 'Ayuda y preguntas frecuentes', 'ayuda'], ['/privacy.html', 'Privacidad', 'privacidad']]],
 ];
 

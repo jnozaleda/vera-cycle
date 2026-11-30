@@ -5,34 +5,12 @@
 // Uso: node tools/build-etapas.mjs · añade la URL a sitemap.xml.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { SITE, PRO, esc, shell, face } from './web-shell.mjs';
+import { ICONOS, ETAPAS, HERRAMIENTAS } from './data/etapas-iconos.mjs';
 
 const UPDATED = '2026-11-29';
 
-const ETAPAS = [
-  ['/ciclo/', 'Regla y ciclo', 'Fases, retrasos y dolor'],
-  ['/fertilidad/', 'Buscando embarazo', 'Días fértiles y primeros pasos'],
-  ['/embarazo/', 'Embarazo', 'Semana a semana'],
-  ['/bebe/', 'Posparto y bebé', 'Mes a mes'],
-  ['/menopausia/', 'Menopausia', 'Síntomas y cuestionario'],
-];
-const HERRAMIENTAS = [
-  ['/guias/', 'Guías', 'Regla, lactancia, sueño, menopausia y más'],
-  ['/calculadoras/', 'Calculadoras', 'Ovulación, fecha de parto y peso'],
-];
-
 const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-// Iconos de línea, mismo dibujo que los de la portada (sin emojis ni rellenos)
-const ic = (paths) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-const ICONS = {
-  '/ciclo/': ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><circle cx="12" cy="15" r="1.5"/>'),
-  '/fertilidad/': ic('<path d="M20 8.5c0 4.5-8 10-8 10s-8-5.5-8-10a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8Z"/>'),
-  '/embarazo/': ic('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M12 9c-2.5 0-4 2-4 4.5V20M12 14c3 0 5 2 5 6"/>'),
-  '/bebe/': ic('<circle cx="9" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 9h13l-1 6H7M9 9V6a3 3 0 0 1 6 0v3"/>'),
-  '/menopausia/': ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'),
-  '/guias/': ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'),
-  '/calculadoras/': ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'),
-};
-const card = ([href, name, sub], key) => `<a class="ep-card" href="${href}" data-hit="${key}"><span class="ep-ic">${ICONS[href]}</span><span class="ep-txt"><b>${esc(name)}</b><span>${esc(sub)}</span></span>${chev}</a>`;
+const card = ({ href, slug, name, sub }) => `<a class="ep-card" href="${href}" data-hit="${slug}"><span class="ep-ic">${ICONOS[slug]}</span><span class="ep-txt"><b>${esc(name)}</b><span>${esc(sub)}</span></span>${chev}</a>`;
 
 const CSS = `<style>
 .ep-hero{padding:38px 0 26px}.ep-hero h1{font-size:clamp(38px,6vw,58px);margin:10px 0 12px;max-width:15em}
@@ -59,8 +37,8 @@ h('etapas:visita');document.querySelectorAll('[data-hit]').forEach((a)=>a.addEve
 const body = `${CSS}<div class="w">
 <div class="ep-hero"><p class="ey">Para cada etapa</p><h1>Te acompañamos en <em>cada etapa.</em></h1>
 <p>Guías gratis para cada momento y, cuando tengas una duda, tu consulta con Gonzalo, Marina o Lucía.</p></div>
-<div class="ep-grid">${ETAPAS.map((x) => card(x, x[0].replace(/^\//, '').replace(/\/$/, ''))).join('')}</div>
-<section class="ep-tools"><p>Herramientas</p><div class="ep-grid">${HERRAMIENTAS.map((x) => card(x, x[0].replace(/^\//, '').replace(/\/$/, ''))).join('')}</div></section>
+<div class="ep-grid">${ETAPAS.map(card).join('')}</div>
+<section class="ep-tools"><p>Herramientas</p><div class="ep-grid">${HERRAMIENTAS.map(card).join('')}</div></section>
 <div class="ep-ask"><span class="ep-faces">${face(PRO.gineco)}${face(PRO.matrona)}${face(PRO.pediatra)}</span>
 <div><b>¿No sabes por dónde empezar?</b>Pregunta a Gonzalo, Marina o Lucía. Te responden por escrito en menos de 24 h.</div>
 <a class="ep-cta" href="/#ask" data-hit="preguntar">Pregunta tu duda</a></div>
@@ -74,7 +52,7 @@ const ld = {
   url: `${SITE}/etapas/`, dateModified: UPDATED,
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: [...ETAPAS, ...HERRAMIENTAS].map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `${SITE}${href}` })),
+    itemListElement: [...ETAPAS, ...HERRAMIENTAS].map(({ href, name }, i) => ({ '@type': 'ListItem', position: i + 1, name, url: `${SITE}${href}` })),
   },
 };
 

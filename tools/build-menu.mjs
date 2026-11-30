@@ -1,10 +1,13 @@
 // Pone (o actualiza) el menú lateral en las páginas hechas a mano: portada, equipo, soporte y privacidad.
-// Las páginas generadas lo llevan ya por web-shell.mjs. Rehacer tras cambiar tools/menu.mjs:
+// Las páginas generadas lo llevan ya por web-shell.mjs. En la portada sincroniza también la lista de etapas
+// con tools/data/etapas-iconos.mjs, para que use los mismos iconos que /etapas/. Rehacer tras cambiar
+// tools/menu.mjs o tools/data/etapas-iconos.mjs:
 //
 //   node tools/build-menu.mjs
 
 import fs from 'node:fs';
 import { MENU_BUTTON, MENU_PANEL, MENU_CSS, MENU_JS } from './menu.mjs';
+import { ICONOS, ETAPAS } from './data/etapas-iconos.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const FILES = ['index.html', 'equipo.html', 'support.html', 'privacy.html'];
@@ -28,6 +31,10 @@ for (const f of FILES) {
     return `${t.slice(0, d)}  ${b}\n  ${t.slice(d)}`;
   });
   s = put(s, 'panel', `${MENU_PANEL}${MENU_JS}`, (t, b) => { const i = t.lastIndexOf('</body>'); return `${t.slice(0, i)}${b}\n${t.slice(i)}`; });
+  if (f === 'index.html') {
+    const stages = `<div class="stages-l">${ETAPAS.map((x) => `<a href="${x.href.slice(1)}" data-cta="clic:etapa_${x.slug}"><span class="ep-ic">${ICONOS[x.slug]}</span><span class="ep-txt"><b>${x.name}</b><span>${x.sub}</span></span></a>`).join('\n        ')}</div>`;
+    s = put(s, 'etapas', stages, () => { throw new Error('index.html: faltan los marcadores de la lista de etapas'); });
+  }
   fs.writeFileSync(url, s);
   console.log(f, 'menú ok');
 }

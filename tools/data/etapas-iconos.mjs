@@ -1,17 +1,27 @@
-// Iconos y nombres de etapas compartidos por la portada (index.html) y /etapas/ (tools/build-etapas.mjs).
-// Noza, 30 nov: «Quiero que los iconos de etapas coincidan con los de la portada». Una sola fuente evita
-// que una página se quede con un dibujo distinto. Son iconos de línea, sin emojis ni rellenos.
-const ic = (paths) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+// Iconos de etapas compartidos: selector «¿En qué etapa estás?» de la portada, lista «Para cada etapa»
+// y /etapas/. Noza, 30 nov: «Esos son los iconos que me gustan, y quiero que repliques en el resto de
+// partes de la web donde hablamos de etapas». Una sola fuente para que sean idénticos byte a byte.
+// Los cuatro primeros son los del selector de la portada, copiados sin cambiar ni un trazo.
+const ic = (paths) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths}"/></svg>`;
 
 export const ICONOS = {
-  ciclo: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><circle cx="12" cy="15" r="1.5"/>'),
-  fertilidad: ic('<path d="M20 8.5c0 4.5-8 10-8 10s-8-5.5-8-10a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8Z"/>'),
-  embarazo: ic('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M12 9c-2.5 0-4 2-4 4.5V20M12 14c3 0 5 2 5 6"/>'),
-  bebe: ic('<circle cx="9" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 9h13l-1 6H7M9 9V6a3 3 0 0 1 6 0v3"/>'),
-  menopausia: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'),
-  guias: ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'),
-  calculadoras: ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'),
+  embarazo: ic('M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 21v-5l-1-4a4 4 0 0 1 4-4c2.5 0 4.5 2 4.5 4.5S14.5 17 12.5 17H12v4'),
+  bebe: ic('M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM9.5 8.5h.01M14.5 8.5h.01M10 11c.6.6 1.3.9 2 .9s1.4-.3 2-.9M6 20c1.2-2.5 3.4-4 6-4s4.8 1.5 6 4'),
+  menopausia: ic('M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'),
+  fertilidad: ic('M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10zM9.5 11.5h.01M14.5 11.5h.01M10 14c.6.6 1.3.9 2 .9s1.4-.3 2-.9'),
+  // Estos tres no están en el selector: mismo trazo, dibujo propio
+  ciclo: ic('M7 3v4M17 3v4M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 10h18M12 14v4M10 16h4'),
+  guias: ic('M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5'),
+  calculadoras: ic('M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2'),
 };
+
+// Opciones del selector de la portada (textos y orden exactos, Noza no los cambió)
+export const SELECTOR = [
+  { slug: 'embarazo', name: 'Embarazo', sub: 'Semana a semana' },
+  { slug: 'bebe', name: 'Bebé', sub: 'El primer año' },
+  { slug: 'menopausia', name: 'Menopausia', sub: '8 semanas, 8 temas' },
+  { slug: 'fertilidad', name: 'Buscando embarazo', sub: '8 semanas, 8 temas' },
+];
 
 export const ETAPAS = [
   { slug: 'ciclo', href: '/ciclo/', name: 'Regla y ciclo', sub: 'Fases, retrasos y dolor' },

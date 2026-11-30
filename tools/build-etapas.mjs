@@ -18,7 +18,7 @@ const CSS = `<style>
 .ep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:10px}
 .ep-card{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;background:#fff;border:1px solid #E5E1D8;border-radius:12px;padding:17px 19px;text-decoration:none;color:#2F3631;transition:border-color .15s}
 .ep-card:hover{border-color:#8A7045}.ep-card svg{color:#45574C;flex:none}
-.ep-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:10px;background:#EDF1EC;color:#45574C}
+.ep-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;background:#DCEBE4;color:#45574C}
 .ep-txt{min-width:0;flex:1}
 .ep-card b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}.ep-txt>span{display:block;font-size:13.5px;color:#6E6C67;line-height:1.35}
 .ep-tools{padding:20px 0 8px}.ep-tools>p{font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A7045;margin:0 0 8px}

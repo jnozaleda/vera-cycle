@@ -1,0 +1,59 @@
+// Chat de la web (chat.js): respuestas de prueba, alarma, fuera de las guías, límite diario, correo y seguimiento.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { dummyAnswer, handleChat, handleChatMail, sendChatFollowups } from '../src/chat.js';
+
+const store = new Map();
+const KV = { async get(k, t) { const v = store.get(k); return v == null ? null : t === 'json' ? JSON.parse(v) : v; }, async put(k, v) { store.set(k, v); }, async delete(k) { store.delete(k); },
+  async list({ prefix }) { return { keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }; } };
+const sent = []; const bumps = [];
+const deps = {
+  hmac: async (k, t) => createHash('sha256').update(k + t).digest('hex'),
+  bump: async (env, k) => bumps.push(k), madridDay: () => '2026-12-01',
+  normalizeEmail: (e) => (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(e || '').trim()) ? String(e).trim().toLowerCase() : null),
+  sealEmail: async (env, e) => `sealed:${e}`, openEmail: async (env, u) => u.replace('sealed:', ''),
+  sendMail: async (env, m) => { sent.push(m); return { id: 'x' }; },
+};
+const env = { KV, HASH_SALT: 'sal' };
+const req = (ip = '1.1.1.1') => new Request('https://w/chat', { method: 'POST', headers: { 'cf-connecting-ip': ip, 'user-agent': 'x' } });
+
+// Respuestas de prueba
+let r = dummyAnswer('¿Puedo comer jamón estando embarazada?');
+assert.equal(r.kind, 'answer'); assert.match(r.source.url, /jamon-y-embutidos/); assert.equal(r.pro, 'matrona');
+assert.equal(dummyAnswer('Estoy de 30 semanas, sangro y me duele mucho la tripa').kind, 'alarm');
+assert.equal(dummyAnswer('Mi bebé de 3 semanas tiene 38 de fiebre').kind, 'alarm');
+assert.equal(dummyAnswer('Mi bebé de 8 meses tiene 38 de fiebre').kind, 'answer');
+assert.equal(dummyAnswer('Tengo un dolor fuerte de regla').kind, 'answer');
+assert.equal(dummyAnswer('¿Qué dosis de ibuprofeno puedo tomar?').kind, 'outside');
+assert.equal(dummyAnswer('Me ha salido el O Sullivan alto').kind, 'outside');
+assert.equal(dummyAnswer('¿Cómo cambio una rueda del coche?').kind, 'outside');
+assert.equal(dummyAnswer('¿Qué hago si mi bebé tiene fiebre?').pro, 'pediatra');
+
+// POST /chat: responde, cuenta y limita a 30 al día por persona (el modo equipo no cuenta ni se limita)
+r = await handleChat(env, req(), { q: '¿Cuánto dura el sangrado después del parto?', from: 'guia:cuanto-dura-el-sangrado-despues-del-parto' }, deps);
+assert.equal(r.status, 200); assert.equal(r.body.kind, 'answer'); assert.equal(r.body.dummy, true);
+assert.ok(bumps.includes('chat_pregunta') && bumps.includes('chat_desde:guia'));
+assert.equal((await handleChat(env, req(), { q: 'a' }, deps)).status, 400);
+for (let i = 0; i < 29; i++) await handleChat(env, req(), { q: '¿Qué son los sofocos?' }, deps);
+assert.equal((await handleChat(env, req(), { q: '¿Qué son los sofocos?' }, deps)).status, 429);
+assert.equal((await handleChat(env, req('2.2.2.2'), { q: '¿Qué son los sofocos?' }, deps)).status, 200);
+const nb = bumps.length; await handleChat(env, req('3.3.3.3'), { q: '¿Qué son los sofocos?', t: 1 }, deps); assert.equal(bumps.length, nb, 'modo equipo no cuenta');
+
+// POST /chat/correo: con permiso, manda la conversación y programa un seguimiento a los 2 días
+const convo = [{ q: '¿Puedo comer jamón?', a: 'Si eres inmune, sí.', src: { title: 'Jamón y embutidos', url: 'https://hera-gine.com/guias/jamon-y-embutidos-en-el-embarazo/' } }, { q: '<b>x</b>', a: 'y', src: { title: 'mal', url: 'https://otra.com/' } }];
+assert.equal((await handleChatMail(env, { email: 'ana@example.com', convo, pro: 'matrona' }, deps)).body.error, 'consent');
+assert.equal((await handleChatMail(env, { email: 'no', consent: true, convo }, deps)).body.error, 'bad_email');
+r = await handleChatMail(env, { email: 'ana@example.com', consent: true, convo, pro: 'matrona' }, deps);
+assert.equal(r.status, 200);
+const m = sent.at(-1); assert.equal(m.to, 'ana@example.com'); assert.match(m.subject, /Tu consulta en Hera/);
+assert.match(m.html, /Preguntar a Marina/); assert.match(m.html, /&lt;b&gt;x/); assert.doesNotMatch(m.html, /otra\.com/);
+assert.ok(bumps.includes('chat_correo'));
+const fk = [...store.keys()].find((k) => k.startsWith('chatfu:'));
+const fu = JSON.parse(store.get(fk)); assert.equal(fu.u, 'sealed:ana@example.com'); assert.equal(fu.pro, 'matrona'); assert.ok(!JSON.stringify(fu).includes('jamón?'), 'no guarda las preguntas');
+
+// Seguimiento: no antes de tiempo; a los 2 días, una sola vez
+assert.equal(await sendChatFollowups(env, deps), 0);
+assert.equal(await sendChatFollowups(env, deps, Date.now() + 2 * 86400000 + 1000), 1);
+assert.match(sent.at(-1).subject, /Te sirvió/); assert.match(sent.at(-1).html, /Escribir a Marina/);
+assert.equal(await sendChatFollowups(env, deps, Date.now() + 3 * 86400000), 0);
+console.log('Chat de la web: OK');

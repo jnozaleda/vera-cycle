@@ -42,6 +42,7 @@ const WA_PRICE = eurText(PLANS.whatsapp.eur);
 const waEur = (request) => (request.cf?.country === 'AR' && PLANS.whatsapp.ar ? PLANS.whatsapp.ar.eur : PLANS.whatsapp.eur);
 import { PLANS, VIDEO_PROS, paymentsOn, createCheckout, sessionStatus, handleWebhook, getBalance, spendCredit, markDay, waCode, isAcomp } from './stripe.js';
 import { handleSerie, handleSerieBaja, sendSerieDue } from './serie.js';
+import { handleChat, handleChatMail, sendChatFollowups } from './chat.js';
 import { newThreadId, relayAddress, parseRelayAddress, sealEmail, openEmail, saveThread, loadThread, parseIncoming, isAutomatic } from './relay.js';
 
 /** Enlaces de amigas: consultas gratis y hasta cuándo (Noza, 20 nov) */
@@ -1283,6 +1284,9 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
 
     // WhatsApp «Próximamente» (19 nov): quien pulsa «Avísame» deja su correo cifrado para avisarla cuando vuelva (12 meses como mucho)
     // Reserva de plaza en un programa por etapa (Noza, 27 nov): sin pagar. Correo cifrado en D1 (reservas), aviso al equipo y panel
+    // Chat de la web (chat.js, 1 dic): de momento con respuestas de prueba sacadas de las guías, sin IA
+    if (url.pathname === '/chat') { const r = await handleChat(env, request, body, { hmac, bump, madridDay }); return reply(r.status, r.body); }
+    if (url.pathname === '/chat/correo') { const r = await handleChatMail(env, body, { normalizeEmail, sealEmail, sendMail, bump }); return reply(r.status, r.body); }
     // Acompañamiento gratis por correo (28 nov): alta con su permiso; el primer correo sale al momento
     if (url.pathname === '/serie') {
       const r = await handleSerie(env, body, { normalizeEmail, hmac, sealEmail, openEmail, sendMail, bump, notify: (e, sub, text) => notify(e, sub, text, sendMail) });
@@ -1590,6 +1594,7 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     await sendOpinions(env).catch((e) => console.log(`opinion ${e.message}`));
     await sendFeedbackDue(env, sendMail, PROS);
     await sendSerieDue(env, { hmac, openEmail, sendMail, bump }).catch((e) => console.log(`serie ${e.message}`));
+    await sendChatFollowups(env, { openEmail, sendMail, bump }).catch((e) => console.log(`chat ${e.message}`));
     // Resumen de actividad por correo: apagado (Noza, 20 nov). La actividad sigue en el panel.
     // await hourlyDigest(env, sendMail);
     await remindHolds(env);

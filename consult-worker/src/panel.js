@@ -1,4 +1,4 @@
-// Hera · panel privado para el móvil: GET /panel?k=<DASH_KEY>&d=1|7|30
+// Hera · panel privado para el móvil: GET /panel?k=<DASH_KEY>&d=1|7|30 (sin d: hoy)
 // Página generada en el servicio (sin JS, sin login: la clave va en el enlace, guárdalo en favoritos).
 // Datos: recuentos por día (tabla counts, sin límite de fechas), actividad reciente (tabla activity, 31 días)
 // y consultas abiertas (KV). Los dispositivos en modo equipo no envían nada, así que no aparecen.
@@ -99,8 +99,25 @@ async function topPages(env, days) {
 const countryName = (k) => { try { return new Intl.DisplayNames(['es'], { type: 'region' }).of(k) || k; } catch { return k; } };
 const COUNTRY = { ES: 'España', MX: 'México', AR: 'Argentina', CO: 'Colombia', CL: 'Chile', PE: 'Perú', US: 'Estados Unidos', FR: 'Francia', DE: 'Alemania', GB: 'Reino Unido', PT: 'Portugal', IT: 'Italia', NL: 'Países Bajos', IE: 'Irlanda', VE: 'Venezuela', EC: 'Ecuador', UY: 'Uruguay', BR: 'Brasil' };
 
+// Ruedita de carga (Noza, 1 dic): la página sale al momento con la ruedita y el panel llega después en la misma respuesta
+// (se calcula mientras tanto). Al tocar una pestaña o un enlace del panel, la ruedita sale encima hasta que carga lo nuevo.
+const SPIN_CSS = '<style>#hera-ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(250,249,244,.82);z-index:99;font:14px -apple-system,sans-serif;color:#6E6C67}#hera-ld i{width:34px;height:34px;border:3px solid #E5E1D8;border-top-color:#45574C;border-radius:50%;animation:hera-sp .8s linear infinite}@keyframes hera-sp{to{transform:rotate(360deg)}}@media (prefers-color-scheme:dark){#hera-ld{background:rgba(22,27,24,.85);color:#ABB2AC}#hera-ld i{border-color:#2E3832;border-top-color:#A9C2B2}}</style>';
+const SPIN_HTML = '<div id="hera-ld"><i></i><span>Cargando…</span></div>';
+export const SPIN_CLICK = `${SPIN_CSS}<script>document.addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href')||'';if(!(h.startsWith('?')||h.startsWith('/panel')))return;if(!document.getElementById('hera-ld'))document.body.insertAdjacentHTML('beforeend',${JSON.stringify(SPIN_HTML)});});addEventListener('pageshow',(e)=>{if(e.persisted)document.getElementById('hera-ld')?.remove()});</script>`;
+/** Respuesta que enseña la ruedita al momento y luego el HTML que devuelva work() */
+export function withSpinner(work, headers) {
+  const enc = new TextEncoder(); const { readable, writable } = new TransformStream(); const w = writable.getWriter();
+  (async () => {
+    await w.write(enc.encode(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">${SPIN_CSS}</head><body style="margin:0;background:#FAF9F4">${SPIN_HTML}`));
+    let html; try { html = await work(); } catch (e) { console.log(`panel ${e.message}`); html = '<p style="font:15px -apple-system,sans-serif;padding:20px">No se ha podido cargar. Vuelve a intentarlo.</p>'; }
+    await w.write(enc.encode(html.replace(/^<!doctype html>/i, '') + '<script>document.getElementById("hera-ld")?.remove()</script>'));
+    await w.close();
+  })();
+  return new Response(readable, { headers });
+}
+
 export async function panel(env, url, openThreads) {
-  const days = [1, 7, 30].includes(Number(url.searchParams.get('d'))) ? Number(url.searchParams.get('d')) : 7;
+  const days = [1, 7, 30].includes(Number(url.searchParams.get('d'))) ? Number(url.searchParams.get('d')) : 1; // Noza, 1 dic: por defecto, hoy
   const now = Date.now();
   const from = dayISO(now - (days - 1) * 86400000);
   // La gráfica diaria necesita al menos 7 días; los totales solo cuentan el periodo elegido.
@@ -706,7 +723,7 @@ ${opFeed || opRows ? `<div class="card"><h2>Opiniones tras la consulta</h2>${opR
 <div class="card"><h2>Dispositivos</h2>${bars(devices)}</div>
 </div></details>
 <p class="mute" style="margin-top:14px">«Persona XXXX» es una etiqueta anónima que cambia cada día; «personas» suma días, así que una misma persona cuenta una vez por cada día que entra. La actividad detallada se guarda 31 días.</p>
-</div><script>document.querySelectorAll('.day').forEach((g)=>{const f=()=>{(g.closest('.cv')||g.closest('.card')).querySelectorAll('.day.on').forEach((x)=>x.classList.remove('on'));g.classList.add('on');(g.closest('.cv')||g.closest('.card')).querySelector('.dayinfo').textContent=g.dataset.t;};g.addEventListener('click',f);g.addEventListener('mouseenter',f);});</script></body></html>`;
+</div>${SPIN_CLICK}<script>document.querySelectorAll('.day').forEach((g)=>{const f=()=>{(g.closest('.cv')||g.closest('.card')).querySelectorAll('.day.on').forEach((x)=>x.classList.remove('on'));g.classList.add('on');(g.closest('.cv')||g.closest('.card')).querySelector('.dayinfo').textContent=g.dataset.t;};g.addEventListener('click',f);g.addEventListener('mouseenter',f);});</script></body></html>`;
 }
 
 // Mapa de calor de la portada (Noza, 24 nov): GET /panel/mapa?k=…&v=movil|ordenador&d=1|7
@@ -782,5 +799,5 @@ ${mine.length ? '' : '<p class="mute" style="margin-bottom:8px">Todavía no hay 
 <p class="mute" style="margin-top:8px">El dibujo es la portada de hoy, a ${W} px de ancho y a escala para que quepa. Si alguien la vio con otro texto o más alta (por ejemplo, con la caja de consulta abierta), los puntos de abajo pueden no caer en su sitio: la lista de abajo dice qué tocaron exactamente.</p></div>
 <div class="card"><h2>Lo que más tocan</h2>${rows ? `<table><tr><th>Qué</th><th>¿Botón?</th><th>Toques</th><th>Personas</th></tr>${rows}</table>` : '<p class="mute">Todavía no hay toques.</p>'}
 <p class="mute" style="margin-top:8px">«Sección › elemento». Si mucha gente toca algo que no es botón (una foto, una tarjeta, un precio), esperaban que hiciera algo.</p></div>
-</div></body></html>`;
+</div>${SPIN_CLICK}</body></html>`;
 }

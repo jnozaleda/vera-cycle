@@ -31,7 +31,7 @@
 import { validateAttachments } from './attachments.js';
 import { sendFeedbackDue, handleOpinion, feedbackEmail, feedbackSig } from './feedback.js';
 import { inviteCode, inviteFor, rewardInvite } from './invite.js';
-import { panel, heatmap } from './panel.js';
+import { panel, heatmap, withSpinner } from './panel.js';
 import { isEvent, isDevice, record, personTag, hourlyDigest, notify, LINK_NAME } from './activity.js';
 import { handleResendWebhook } from './bounces.js';
 import { addWaConsult, setWaState, assignPaidRow, maskPhone, normalizePhone } from './whatsapp.js';
@@ -1014,9 +1014,7 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     // Panel privado para el móvil (clave en el enlace, sin login; guárdalo en favoritos)
     if (request.method === 'GET' && url.pathname === '/panel') {
       if (!env.DASH_KEY || url.searchParams.get('k') !== env.DASH_KEY) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
-      return new Response(await panel(env, url, openThreads), {
-        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' },
-      });
+      return withSpinner(() => panel(env, url, openThreads), { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' });
     }
     // Buscador de consultas del panel (Noza, 25 nov: «no encuentro el primer correo de esta consulta»). Solo con la clave del panel.
     // Enseña el correo de la usuaria (descifrado), el estado y los correos que aún guarda Resend (el texto no se guarda en Hera).
@@ -1056,7 +1054,7 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     }
     if (request.method === 'GET' && url.pathname === '/panel/mapa') {
       if (!env.DASH_KEY || url.searchParams.get('k') !== env.DASH_KEY) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
-      return new Response(await heatmap(env, url), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
+      return withSpinner(() => heatmap(env, url), { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' });
     }
     // Corregir el correo de una consulta (panel → «Corregir el correo»): cuando rebotó por estar mal escrito y la usuaria
     // ha confirmado el bueno. Cambia a dónde va el hilo y, si se marca, le reenvía lo que no le llegó (Resend guarda los

@@ -21,6 +21,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-01
+- **Aviso a una profesional a petición** (Noza: «avisa a Lucía»). Nueva lista en KV `pro-recordar` = [ids]: en el siguiente cron (cada 15 min) se manda a la profesional un correo en el mismo hilo de la consulta («lleva N días sin respuesta»; si responde, le llega a la usuaria) y se borra la lista. Usado para la consulta de pediatría pendiente desde el 21/11. Desplegado. Estado: hecho.
 - **Panel: enlaces de arriba, uno por línea** (Noza). Mapa de calor, Buscar una consulta y el correo «Ya puedes preguntar a Hera» (antes estaba dentro de la tarjeta del chat), con los enviados del periodo. Desplegado. Estado: hecho.
 - **Enlace para la bio de Instagram de Hera: `hera-gine.com/?via=ig_hera`.** El panel lo muestra como «Instagram de Hera» (en «De dónde vienen» y en Últimas visitas). No da consultas gratis, a diferencia del enlace de Marina. Servicio desplegado. Estado: hecho.
 - **Seguimiento de las visitas del correo «Ya puedes preguntar a Hera»** (Noza: «¿podemos traquear las visitas que lleguen del follow-up?»). Los enlaces del correo ya llevaban `?via=fup_ia`; ahora el panel lo muestra con nombre («Correo "Ya puedes preguntar a Hera"») en «De dónde vienen» y en Últimas visitas, y la tarjeta «Chat de la web» tiene la fila «Desde el correo: visitas · preguntas» (el chat envía el enlace de origen y el servicio cuenta `chat_via:fup_ia`). Sin píxel de apertura y sin cookies. Servicio desplegado. Estado: hecho.

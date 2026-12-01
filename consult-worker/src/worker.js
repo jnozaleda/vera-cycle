@@ -327,7 +327,7 @@ export async function sendOpinions(env) {
 /** Recordatorio de pago a petición del equipo (Noza, 25 nov): KV «val-recordar» = [ids] */
 async function remindValNow(env) {
   const ids = await env.KV.get('val-recordar', 'json');
-  if (!Array.isArray(ids) || !ids.length) return 0;
+  if (!Array.isArray(ids) || !ids.length) return remindProNow(env);
   await env.KV.delete('val-recordar');
   let n = 0;
   for (const id of ids.filter((x) => /^[a-z0-9]{8}$/.test(String(x)))) {
@@ -338,6 +338,25 @@ async function remindValNow(env) {
     if (sent) { t.vr = Date.now(); if (sent.id) t.ou = [...(t.ou || []), sent.id].slice(-10); await saveThread(env, t); await bump(env, 'valorada_recordatorio'); n++; }
   }
   console.log(`recordatorio de pago a petición: ${n}`);
+  return n + await remindProNow(env);
+}
+/** Aviso a la profesional a petición del equipo (Noza, 1 dic: «avisa a Lucía»): KV «pro-recordar» = [ids] de consultas sin
+ *  responder. Va en el mismo hilo que la consulta (responder a ese correo le llega a la usuaria); se envía una vez y se borra la lista. */
+export async function remindProNow(env) {
+  const ids = await env.KV.get('pro-recordar', 'json');
+  if (!Array.isArray(ids) || !ids.length) return 0;
+  await env.KV.delete('pro-recordar');
+  let n = 0;
+  for (const id of ids.filter((x) => /^[a-z0-9]{8}$/.test(String(x)))) {
+    const t = await loadThread(env, id);
+    if (!t || t.a || !PROS[t.p]) continue;
+    const pro = PROS[t.p]; const days = Math.max(1, Math.floor((Date.now() - t.c) / 86400000));
+    const msg = `la consulta #${t.id.toUpperCase()} lleva ${days} ${days === 1 ? 'día' : 'días'} sin respuesta y la usuaria sigue esperando.`;
+    const html = shell(`<p>Hola, ${esc(pro.short)}: ${msg}</p><p>La tienes más arriba en esta conversación. Puedes responder a este mismo correo y le llegará a ella.</p>`);
+    const sent = await sendMail(env, { to: pro.email, from: `Consulta #${t.id.toUpperCase()} · Hera <consultas@hera-gine.com>`, replyTo: await relayAddress(env, 'p', t.id), subject: `Re: ${t.sp}`, refs: t.rp, html, text: `Hola, ${pro.short}: ${msg} Puedes responder a este mismo correo y le llegará a la usuaria.` });
+    if (sent) { n++; await bump(env, `recordatorio_equipo:${t.p}`); }
+  }
+  console.log(`aviso a la profesional a petición: ${n}`);
   return n;
 }
 /** Correo de confirmación de una reserva de programa (sin pago). Tono personal (Noza, 27 nov): sin «lanzamiento» */

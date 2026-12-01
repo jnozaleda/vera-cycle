@@ -11,6 +11,8 @@
   const ls = { get: (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } } };
   const ss = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } } };
   const team = ls.get('hera-equipo') === '1';
+  // De qué enlace propio viene (?via=…, guardado 30 días por la web): para contar las preguntas del correo «Ya puedes preguntar a Hera»
+  const via = (() => { try { const r = JSON.parse(ls.get('hera-via') || 'null'); return r && /^[a-z0-9_]{1,20}$/.test(r.v) && Date.now() - r.at < 30 * 86400000 ? r.v : ''; } catch { return ''; } })();
   const off = team || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const hit = (e) => { if (!off) fetch(`${API}/hit`, { method: 'POST', body: JSON.stringify({ e }), keepalive: true }).catch(() => {}); };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -109,7 +111,7 @@
       try {
         const prev = st.convo.slice(0, -1).filter((x) => x.a && x.kind === 'answer').slice(-2).map(({ q: pq, a }) => ({ q: pq, a }));
         const first = !st.convo.slice(0, -1).some((x) => x.a);
-        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, prev, ...(first ? { first: 1 } : {}), ...(team ? { t: 1 } : {}) }) });
+        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, prev, ...(via ? { via } : {}), ...(first ? { first: 1 } : {}), ...(team ? { t: 1 } : {}) }) });
         const j = await r.json().catch(() => ({}));
         if (r.status === 429) throw Object.assign(new Error(), { msg: 'Has llegado al límite de preguntas de hoy. Si quieres, pásaselo a la profesional.' });
         if (!r.ok || !j.kind) throw new Error();

@@ -108,6 +108,7 @@ export async function handleChat(env, request, body, deps) {
   if (n >= AJUSTES.preguntasAlDia && !team) return { status: 429, body: { error: 'limit' } };
   await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
   const from = /^(portada|pregunta|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
+  const via = /^[a-z0-9_]{1,20}$/.test(String(body.via || '')) ? body.via : ''; // enlace propio del que vino (p. ej. fup_ia, el correo)
   let r = dummyAnswer(q, from);
   // Con IA (CHAT_AI = "1"): solo cuando las reglas dejan responder (no alarma, no dosis/resultados); si no hay guía clara, la IA
   // tampoco tiene de dónde sacarlo. Plan B: el texto de la guía, marcado como beta.
@@ -134,7 +135,7 @@ export async function handleChat(env, request, body, deps) {
     const where = from === 'portada' ? 'la portada' : from === 'pregunta' ? '/pregunta/' : from.startsWith('guia:') ? `la guía ${from.slice(5)}` : 'la web';
     await deps.notify(`Chat · alguien ha empezado a preguntar${team ? ' (equipo)' : ''}`, `Alguien ha empezado a usar el chat desde ${where}${team ? ' (en modo equipo)' : ''}.\n\nPrimera pregunta: «${q}»\n\nQué ha hecho el chat: ${how}.\n\nRespuesta que ha visto:\n${r.text}${mode !== 'ia' && r.kind === 'answer' && env.CHAT_AI === '1' ? '\n(Plan B: texto de la guía, marcado como beta)' : ''}${r.source ? `\n\nGuía: ${r.source.title}\n${r.source.url}` : ''}\n\nSolo te avisamos de la primera pregunta de cada conversación. En el panel, «Chat de la web».`);
   }
-  if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : r.kind === 'offtopic' ? 'fuera_tema' : 'fuera'}`); else if (env.CHAT_AI === '1') await deps.bump(env, mode === 'ia' ? 'chat_ia' : 'chat_beta'); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); }
+  if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : r.kind === 'offtopic' ? 'fuera_tema' : 'fuera'}`); else if (env.CHAT_AI === '1') await deps.bump(env, mode === 'ia' ? 'chat_ia' : 'chat_beta'); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); if (via) await deps.bump(env, `chat_via:${via}`); }
   return { status: 200, body: { ...r, ai: mode === 'ia', beta: env.CHAT_AI === '1' && r.kind === 'answer' && mode !== 'ia', dummy: env.CHAT_AI !== '1' } };
 }
 

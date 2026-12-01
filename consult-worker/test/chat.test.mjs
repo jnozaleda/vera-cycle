@@ -33,6 +33,8 @@ assert.equal(dummyAnswer('¿Qué hago si mi bebé tiene fiebre?').pro, 'pediatra
 r = await handleChat(env, req(), { q: '¿Cuánto dura el sangrado después del parto?', from: 'guia:cuanto-dura-el-sangrado-despues-del-parto' }, deps);
 assert.equal(r.status, 200); assert.equal(r.body.kind, 'answer'); assert.equal(r.body.dummy, true);
 assert.ok(bumps.includes('chat_pregunta') && bumps.includes('chat_desde:guia'));
+await handleChat(env, req('4.4.4.4'), { q: '¿Qué son los sofocos?', via: 'fup_ia' }, deps); assert.ok(bumps.includes('chat_via:fup_ia'), 'cuenta las preguntas que vienen del correo');
+const nv = bumps.length; await handleChat(env, req('4.4.4.5'), { q: '¿Qué son los sofocos?', via: 'mal-via!' }, deps); assert.ok(!bumps.slice(nv).some((b) => b.startsWith('chat_via')));
 assert.equal((await handleChat(env, req(), { q: 'a' }, deps)).status, 400);
 for (let i = 0; i < 29; i++) await handleChat(env, req(), { q: '¿Qué son los sofocos?' }, deps);
 assert.equal((await handleChat(env, req(), { q: '¿Qué son los sofocos?' }, deps)).status, 429);

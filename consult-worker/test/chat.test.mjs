@@ -68,4 +68,8 @@ const c0 = calls; r = await handleChat(aiEnv('x'), req('9.9.9.4'), { q: 'Estoy d
 assert.equal(r.body.kind, 'alarm'); assert.equal(calls, c0, 'la alarma no pasa por la IA');
 r = await handleChat(aiEnv('x'), req('9.9.9.5'), { q: '¿Qué dosis de ibuprofeno puedo tomar?' }, deps); assert.equal(r.body.kind, 'outside'); assert.equal(calls, c0);
 assert.ok(bumps.includes('chat_ia') && bumps.includes('chat_beta'));
+// Aviso al empezar: lleva la primera pregunta y la respuesta que vio
+const avisos = []; r = await handleChat(aiEnv('Suelen mejorar hacia la semana 12 a 16.'), req('9.9.9.6'), { q: '¿Hasta cuándo duran las náuseas del embarazo?', first: 1, t: 1 }, { ...deps, notify: async (sub, text) => avisos.push([sub, text]) });
+assert.equal(avisos.length, 1); assert.match(avisos[0][0], /empezado a preguntar \(equipo\)/); assert.match(avisos[0][1], /náuseas/); assert.match(avisos[0][1], /Suelen mejorar hacia la semana 12 a 16/); assert.match(avisos[0][1], /respondida con IA/);
+await handleChat(aiEnv('x'), req('9.9.9.7'), { q: '¿Hasta cuándo duran las náuseas del embarazo?' }, { ...deps, notify: async (sub, text) => avisos.push([sub, text]) }); assert.equal(avisos.length, 1, 'solo la primera pregunta');
 console.log('Chat de la web: OK');

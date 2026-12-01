@@ -26,6 +26,7 @@ const words = (s) => norm(s).split(/\s+/).filter((w) => w.length > 2 && !STOP.ha
 
 function suggestPro(q, guide) {
   const t = norm(q);
+  if (/dosis|mg\b|ibuprofeno|paracetamol|antibiotic|medicament|pastilla|resultad|analitica/.test(t) && !/bebe|hij[oa]/.test(t)) return 'gineco';
   if (/bebe|recien nacido|hij[oa]|pediatr|fiebre|caca|vomit|colic|dientes|papilla/.test(t) && !/embaraz|lactancia|pecho|teta/.test(t)) return 'pediatra';
   if (/embaraz|parto|matrona|lactancia|pecho|teta|posparto|puntos|contracc|semanas? de/.test(t)) return 'matrona';
   return guide?.pro || 'gineco';
@@ -65,6 +66,43 @@ export function dummyAnswer(q, from = '') {
   return { kind: 'answer', text, source: { title: hit.g.title, url: hit.g.url }, pro: suggestPro(q, hit.g) };
 }
 
+/** Las k guías que más se parecen (para dar contexto a la IA) */
+export function topGuides(q, from = '', k = 3) {
+  const qw = new Set(words(q));
+  if (!qw.size) return [];
+  return GUIAS.map((g) => {
+    const tw = words(`${g.title} ${g.title}`), bw = new Set(words(`${g.text} ${g.qa.map(([a, b]) => `${a} ${b}`).join(' ')}`));
+    let s = 0; for (const w of qw) { if (tw.includes(w)) s += 3; else if (bw.has(w)) s += 1; }
+    if (from === `guia:${g.slug}`) s += 1.5;
+    return { g, s };
+  }).filter((x) => x.s >= Math.min(3, qw.size)).sort((a, b) => b.s - a.s).slice(0, k).map((x) => x.g);
+}
+
+// IA de Cloudflare (Workers AI, 1 dic, Noza): redacta la respuesta SOLO con el texto de las guías que le damos.
+// Las reglas de antes (alarma, dosis/resultados, fuera de las guías) se aplican siempre antes; si la IA falla, tarda, se acaba
+// lo gratis del día o dice que no está en las guías, plan B: el texto de la guía, marcado como beta.
+export const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const SYSTEM = `Eres el asistente de Hera, un servicio de salud de la mujer en España con un ginecólogo (Gonzalo), una matrona (Marina) y una pediatra (Lucía).
+Respondes dudas usando SOLO el texto de las GUÍAS que te damos. Reglas:
+- Si la respuesta no está en las guías, responde exactamente: NO_ESTA
+- No diagnostiques, no des dosis de medicamentos ni interpretes resultados de pruebas.
+- Castellano de España, claro y cercano, tuteando. Máximo 90 palabras. Sin listas largas, sin títulos, sin emojis.
+- No digas que eres una IA ni menciones las guías por su nombre; no añadas saludos ni despedidas.
+- Si algo puede ser urgente, di que acuda a urgencias o llame al 112.`;
+async function aiAnswer(env, q, prev, from) {
+  const ctx = topGuides(`${q} ${prev.map((x) => x.q).join(' ')}`, from, 3);
+  if (!ctx.length) return null;
+  const guides = ctx.map((g, i) => `[${i + 1}] ${g.title}\n${g.text}\n${g.qa.map(([a, b]) => `${a} ${b}`).join('\n')}`).join('\n\n').slice(0, 9000);
+  const messages = [{ role: 'system', content: `${SYSTEM}\n\nGUÍAS:\n${guides}` }];
+  for (const x of prev.slice(-2)) { messages.push({ role: 'user', content: x.q }); if (x.a) messages.push({ role: 'assistant', content: x.a }); }
+  messages.push({ role: 'user', content: q });
+  const run = env.AI.run(AI_MODEL, { messages, max_tokens: 300, temperature: 0.2 });
+  const out = await Promise.race([run, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000))]);
+  const text = String(out?.response || '').trim();
+  if (!text || /NO_ESTA/.test(text)) return { no: true, g: ctx[0] };
+  return { text: text.slice(0, 1200), g: ctx[0] };
+}
+
 /** POST /chat */
 export async function handleChat(env, request, body, deps) {
   const q = String(body.q || '').trim().slice(0, 600);
@@ -77,9 +115,20 @@ export async function handleChat(env, request, body, deps) {
   if (n >= 30 && !team) return { status: 429, body: { error: 'limit' } };
   await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
   const from = /^(portada|pregunta|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
-  const r = dummyAnswer(q, from); // CHAT_AI = "1": aquí irá la IA, con estas mismas reglas antes y después
-  if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : 'fuera'}`); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); }
-  return { status: 200, body: { ...r, dummy: env.CHAT_AI !== '1' } };
+  let r = dummyAnswer(q, from);
+  // Con IA (CHAT_AI = "1"): solo cuando las reglas dejan responder (no alarma, no dosis/resultados); si no hay guía clara, la IA
+  // tampoco tiene de dónde sacarlo. Plan B: el texto de la guía, marcado como beta.
+  let mode = 'guia';
+  const prev = (Array.isArray(body.prev) ? body.prev : []).slice(-2).map((x) => ({ q: String(x?.q || '').slice(0, 600), a: String(x?.a || '').slice(0, 1200) })).filter((x) => x.q);
+  if (env.CHAT_AI === '1' && env.AI && r.kind === 'answer') {
+    try {
+      const a = await aiAnswer(env, q, prev, from);
+      if (a?.text) { r = { ...r, text: a.text, source: { title: a.g.title, url: a.g.url } }; mode = 'ia'; }
+      else mode = a?.no ? 'beta_noesta' : 'beta';
+    } catch (e) { console.log(`chat ia ${e.message}`); mode = 'beta'; }
+  }
+  if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : 'fuera'}`); else if (env.CHAT_AI === '1') await deps.bump(env, mode === 'ia' ? 'chat_ia' : 'chat_beta'); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); }
+  return { status: 200, body: { ...r, ai: mode === 'ia', beta: env.CHAT_AI === '1' && r.kind === 'answer' && mode !== 'ia', dummy: env.CHAT_AI !== '1' } };
 }
 
 function convoEmail(convo, pro) {

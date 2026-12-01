@@ -26,8 +26,13 @@ COPY_ATTACH = "1"
 COPY_EMAIL = "1"
 # Cuenta de Cloudflare (para las páginas más visitadas del panel; la clave va en el secreto CF_ANALYTICS_TOKEN)
 CF_ACCOUNT_ID = "e16a6457f5d0978599ce1b9ad1966e63"
+CHAT_AI = "1"  # chat de la web con la IA de Cloudflare (Workers AI); "0" = solo el texto de las guías
 SERIES = "embarazo,bebe,menopausia"  # acompañamiento gratis: etapas que envían (menopausia aprobada el 28 nov)
 STRIPE_PORTAL_URL = "https://billing.stripe.com/p/login/00w14gfOV6nU8rG7jc5ZC00"
+
+# IA de Cloudflare (Workers AI) para el chat de la web (chat.js)
+[ai]
+binding = "AI"
 
 [[kv_namespaces]]
 binding = "KV"

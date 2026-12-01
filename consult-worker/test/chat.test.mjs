@@ -56,4 +56,16 @@ assert.equal(await sendChatFollowups(env, deps), 0);
 assert.equal(await sendChatFollowups(env, deps, Date.now() + 2 * 86400000 + 1000), 1);
 assert.match(sent.at(-1).subject, /Te sirvió/); assert.match(sent.at(-1).html, /Escribir a Marina/);
 assert.equal(await sendChatFollowups(env, deps, Date.now() + 3 * 86400000), 0);
+// Con IA (CHAT_AI = 1): responde la IA; si dice NO_ESTA, falla o no hay IA, plan B (texto de la guía) marcado como beta
+let calls = 0; const aiEnv = (out) => ({ ...env, CHAT_AI: '1', AI: { run: async (m, inp) => { calls++; assert.match(inp.messages[0].content, /GUÍAS:/); if (out instanceof Error) throw out; return { response: out }; } } });
+r = await handleChat(aiEnv('Sí, cocinado sí.'), req('9.9.9.1'), { q: '¿Puedo comer jamón estando embarazada?', prev: [{ q: 'hola', a: 'x' }] }, deps);
+assert.equal(r.body.text, 'Sí, cocinado sí.'); assert.equal(r.body.ai, true); assert.equal(r.body.beta, false); assert.match(r.body.source.url, /jamon/);
+r = await handleChat(aiEnv('NO_ESTA'), req('9.9.9.2'), { q: '¿Puedo comer jamón estando embarazada?' }, deps);
+assert.equal(r.body.ai, false); assert.equal(r.body.beta, true); assert.match(r.body.text, /toxoplasmosis/);
+r = await handleChat(aiEnv(new Error('limite')), req('9.9.9.3'), { q: '¿Puedo comer jamón estando embarazada?' }, deps);
+assert.equal(r.body.beta, true);
+const c0 = calls; r = await handleChat(aiEnv('x'), req('9.9.9.4'), { q: 'Estoy de 30 semanas, sangro y me duele mucho la tripa' }, deps);
+assert.equal(r.body.kind, 'alarm'); assert.equal(calls, c0, 'la alarma no pasa por la IA');
+r = await handleChat(aiEnv('x'), req('9.9.9.5'), { q: '¿Qué dosis de ibuprofeno puedo tomar?' }, deps); assert.equal(r.body.kind, 'outside'); assert.equal(calls, c0);
+assert.ok(bumps.includes('chat_ia') && bumps.includes('chat_beta'));
 console.log('Chat de la web: OK');

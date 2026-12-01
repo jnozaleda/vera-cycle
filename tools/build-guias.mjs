@@ -6,6 +6,7 @@ import { SITE, PRO, esc, shell, face, askBox, stickyAsk, acompBox, chatBox } fro
 import { VISUAL, REVIEWED } from './data/guias-visual.mjs';
 import { BABY_WEB } from './data/guias-bebe.mjs';
 import { GINE_WEB } from './data/guias-gine.mjs';
+import { MENO, FERT } from './data/serie-textos.mjs';
 
 const UPDATED = '2026-10-31';
 // [pregunta en la app, slug, título para buscadores, profesional, grupo, resumen para las tarjetas]
@@ -134,9 +135,12 @@ ${askBox('¿Tu caso es distinto?', askFor(p))}</div>
 }
 // Índice para el chat de la web (consult-worker/src/chat-index.js, 1 dic): título, enlace, etapa, profesional, respuesta y
 // preguntas frecuentes de cada guía. Lo usa el servicio para responder (de momento sin IA: la guía que más se parece).
+// También los textos de los correos de menopausia y de «Buscando embarazo» (tools/data/serie-textos.mjs): explican mejor los temas
+const SERIE_GUIAS = [...MENO.map((t) => ({ slug: `menopausia-${t.key}`, title: `Menopausia: ${t.title.toLowerCase()}`, group: 'Menopausia', pro: 'gineco', url: `${SITE}/menopausia/`, text: [t.intro, ...t.items, `Cuándo consultar: ${t.consulta.join(' ')}`].join(' '), qa: [] })),
+  ...FERT.map((t) => ({ slug: `fertilidad-${t.key}`, title: `Buscando embarazo: ${t.title.toLowerCase()}`, group: 'Fertilidad', pro: 'gineco', url: `${SITE}/fertilidad/`, text: [t.intro, ...(t.items || []), t.consulta ? `Cuándo consultar: ${t.consulta.join(' ')}` : ''].join(' '), qa: [] }))];
 const flat = (a) => a.map((x) => (Array.isArray(x) ? x.join('. ') : x)).join(' ');
 writeFileSync('consult-worker/src/chat-index.js', `// GENERADO por tools/build-guias.mjs: no editar a mano. Guías para el chat de la web.
-export const GUIAS = ${JSON.stringify(pages.map((p) => ({ slug: p.slug, title: p.title, group: p.group, pro: p.proKey, url: `${SITE}/guias/${p.slug}/`, text: flat(p.a), qa: p.x.qa || [] })))};
+export const GUIAS = ${JSON.stringify([...pages.map((p) => ({ slug: p.slug, title: p.title, group: p.group, pro: p.proKey, url: `${SITE}/guias/${p.slug}/`, text: flat(p.a), qa: p.x.qa || [] })), ...SERIE_GUIAS])};
 `);
 const groups = Object.keys(TINT);
 mkdirSync('guias', { recursive: true });

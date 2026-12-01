@@ -19,7 +19,7 @@
 .hc-ex{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hc-ex button{font:13px Inter,sans-serif;border:1px solid #E5E1D8;border-radius:999px;padding:7px 11px;color:#45574C;background:#FAF9F4;cursor:pointer;text-align:left}
 .hc-log{display:grid;gap:8px}.hc-log:empty{display:none}.hc-u{justify-self:end;max-width:88%;background:#45574C;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
 .hc-a{max-width:94%;background:#F3F1EA;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;line-height:1.5}.hc-a p{margin:0}.hc-tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:#6E6C67;background:#E8E4DA;border-radius:5px;padding:2px 6px;margin-bottom:6px}
-.hc-src{margin-top:6px!important;font-size:13px;color:#6E6C67}.hc-src a{color:#45574C;font-weight:600}.hc-al{background:#FCEAE6;color:#8C1D18;font-weight:600}.hc-wait{color:#6E6C67;font-size:14px}
+.hc-beta{font-size:12.5px;color:#8A7045;margin:0 0 6px!important}.hc-src{margin-top:6px!important;font-size:13px;color:#6E6C67}.hc-src a{color:#45574C;font-weight:600}.hc-al{background:#FCEAE6;color:#8C1D18;font-weight:600}.hc-wait{color:#6E6C67;font-size:14px}
 .hc-row{display:flex;gap:8px;margin-top:10px}.hc-row textarea{flex:1;min-width:0;font:16px/1.4 Inter,sans-serif;border:1px solid #CFCAC0;border-radius:10px;padding:11px 12px;resize:none;height:48px;background:#fff;color:#2F3631}
 .hc-row button,.hc-go{font:600 15px Inter,sans-serif;background:#45574C;color:#fff;border:0;border-radius:10px;padding:0 16px;min-height:48px;cursor:pointer}.hc-row button:disabled,.hc-go:disabled{opacity:.55}
 .hc-card{border-radius:12px;padding:12px;display:grid;gap:8px;margin-top:10px}.hc-card b{font-size:15px}.hc-card span{font-size:13.5px;color:#4F4E49;line-height:1.4}.hc-mail{background:#DCEBE4}.hc-gate{background:#F6E0E2}
@@ -46,8 +46,8 @@
       const u = `<div class="hc-u">${esc(x.q)}</div>`;
       if (!x.a) return u;
       if (x.kind === 'alarm') return `${u}<div class="hc-a hc-al"><p>${esc(x.a)}</p></div>`;
-      const tag = x.kind === 'outside' ? 'NO LO TENEMOS EN LAS GUÍAS' : 'SEGÚN LAS GUÍAS DE HERA';
-      return `${u}<div class="hc-a"><span class="hc-tag">${tag}</span><p>${esc(x.a)}</p>${x.src ? `<p class="hc-src">Fuente: <a href="${esc(x.src.url)}">${esc(x.src.title)}</a></p>` : ''}</div>`;
+      const tag = x.kind === 'outside' ? 'NO LO TENEMOS EN LAS GUÍAS' : x.beta ? 'BETA · TEXTO DE LA GUÍA' : 'SEGÚN LAS GUÍAS DE HERA';
+      return `${u}<div class="hc-a"><span class="hc-tag">${tag}</span>${x.beta ? '<p class="hc-beta">El asistente está en pruebas: esta vez te mostramos lo que dice la guía.</p>' : ''}<p>${esc(x.a)}</p>${x.src ? `<p class="hc-src">Fuente: <a href="${esc(x.src.url)}">${esc(x.src.title)}</a></p>` : ''}</div>`;
     };
     const handBtn = () => { const p = st.pro || 'gineco'; return `<button type="button" class="hc-hand"><img src="/portada/equipo/${IMG[p]}.jpg?v=3" alt="" width="38" height="38"><span><b>Que me lo responda ${NAME[p]}</b>Le pasamos esta conversación. Si es algo rápido, gratis; la respuesta completa, 5 €.</span></button>`; };
     const mailCard = (gate) => `<div class="hc-card ${gate ? 'hc-gate' : 'hc-mail'}"><b>${gate ? 'Para seguir, déjanos tu correo' : '¿Te lo mandamos al correo?'}</b><span>${gate ? 'Te mandamos la conversación y puedes seguir preguntando.' : 'Para tenerlo a mano. En 2 días te preguntamos una sola vez qué tal.'}</span><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label><button type="button" class="hc-go">${gate ? 'Seguir' : 'Enviármelo'}</button>${gate ? '' : '<button type="button" class="hc-x">Ahora no</button>'}</div>`;
@@ -101,11 +101,12 @@
       log.insertAdjacentHTML('beforeend', '<div class="hc-a hc-wait">Buscando en las guías…</div>');
       btn.disabled = true; ta.value = '';
       try {
-        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, ...(team ? { t: 1 } : {}) }) });
+        const prev = st.convo.slice(0, -1).filter((x) => x.a && x.kind === 'answer').slice(-2).map(({ q: pq, a }) => ({ q: pq, a }));
+        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, prev, ...(team ? { t: 1 } : {}) }) });
         const j = await r.json().catch(() => ({}));
         if (r.status === 429) throw Object.assign(new Error(), { msg: 'Has llegado al límite de preguntas de hoy. Si quieres, pásaselo a la profesional.' });
         if (!r.ok || !j.kind) throw new Error();
-        Object.assign(st.convo[st.convo.length - 1], { a: j.text, kind: j.kind, src: j.source || null });
+        Object.assign(st.convo[st.convo.length - 1], { a: j.text, kind: j.kind, src: j.source || null, beta: !!j.beta });
         if (j.pro && j.kind !== 'alarm') st.pro = j.pro;
       } catch (e) {
         st.convo.pop(); ta.value = q;

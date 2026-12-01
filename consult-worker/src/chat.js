@@ -5,6 +5,7 @@
 // 2 días: su correo, la guía y la profesional. El texto de la conversación no se guarda en Hera.
 // Límite: 30 preguntas al día por persona (huella diaria de IP y navegador), para evitar abusos.
 import { GUIAS } from './chat-index.js';
+import { ALARMAS, ALARMA_TEXTO, NO_RESPONDE, INSTRUCCIONES, AJUSTES } from './chat-reglas.js';
 
 const DAY = 86400000;
 const WEB = 'https://hera-gine.com';
@@ -12,15 +13,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]+/g, ' ');
 export const PRO_NAME = { gineco: 'Gonzalo', matrona: 'Marina', pediatra: 'Lucía' };
 
-// Señales de alarma: no se responde, se manda a urgencias. Pendiente de validar con las profesionales.
-const ALARM = [
-  /sangr\w*.*(dolor|duele|fuerte|mucho|abundante)|(dolor|duele).*(sangr)/, /no (se )?(mueve|noto que se mueve)|se mueve (menos|poco)/,
-  /(perdid\w*|pierdo|rompi\w*|rotura).*(liquido|aguas)/, /convuls|desmay|inconscien|no respira|le cuesta respirar|morad[oa]|labios azules/,
-  /(fiebre|38|39|40).*(recien nacido|\b[0-9] semanas?\b|menos de 3 meses|[12] mes)/, /(recien nacido|\b[0-9] semanas?\b|\b1[0-2] semanas\b|menos de 3 meses|\b[12] mes(es)?\b).*(fiebre|38|39|40)/, /dolor (de cabeza )?(muy )?fuerte.*(vista|veo|luces)|vision borrosa/,
-  /(suicid|quitarme la vida|hacerme dano|no quiero vivir)/, /(embarazad|semanas? de embarazo|estoy de \d+ semanas).*dolor (muy )?(fuerte|intenso|insoportable)|dolor (muy )?(fuerte|intenso|insoportable).*(embarazad|semanas? de embarazo)/,
-];
-// Temas que no se responden de forma automática: pasan a la profesional
-const OUTSIDE = /\b(dosis|mg|miligram|ibuprofeno|paracetamol|nolotil|antibiotic|amoxicilin|medicament|pastillas? (para|de) (?!del dia)|cuanto (tomo|le doy)|resultad|analitica|valores|me ha salido|informe|ecografia (dice|pone)|es grave|que tengo|diagnostic)/;
+// Las reglas (alarmas, temas que no se responden, instrucciones de la IA) están en chat-reglas.js
+const ALARM = ALARMAS.map((x) => x.re);
+const isOutside = (t) => NO_RESPONDE.some((x) => x.re.test(t));
 const STOP = new Set('de la el en y a que es se un una los las lo por con para mi me si no al del como mas pero ya o le su sus cuando cual puedo puede hay tengo estoy esta este esto eso ser son muy tan desde hace'.split(' '));
 const words = (s) => norm(s).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
@@ -56,11 +51,11 @@ const firstSentences = (t, n = 2) => (String(t).match(/[^.!?]+[.!?]+/g) || [t]).
 /** Respuesta de prueba (sin IA). kind: answer | alarm | outside */
 export function dummyAnswer(q, from = '') {
   const t = norm(q);
-  if (ALARM.some((re) => re.test(t))) return { kind: 'alarm', text: 'Esto no puede esperar: ve a urgencias o llama al 112 ahora. Es algo que hay que ver en el momento y no podemos responder por aquí.', source: null, pro: suggestPro(q) };
+  if (ALARM.some((re) => re.test(t))) return { kind: 'alarm', text: ALARMA_TEXTO, source: null, pro: suggestPro(q) };
   const hit = bestGuide(q, from);
-  if (OUTSIDE.test(t) || !hit) {
+  if (isOutside(t) || !hit) {
     const pro = suggestPro(q, hit?.g);
-    return { kind: 'outside', text: OUTSIDE.test(t) ? `Sobre medicamentos, dosis, resultados o tu caso concreto no respondemos de forma automática: depende de ti y de tu situación. Pregúntaselo a ${PRO_NAME[pro]} o a tu médico.` : `No lo tenemos en las guías de Hera, así que no queremos inventarlo. Pregúntaselo a ${PRO_NAME[pro]}: te responde por escrito.`, source: null, pro };
+    return { kind: 'outside', text: isOutside(t) ? `Sobre medicamentos, dosis, resultados o tu caso concreto no respondemos de forma automática: depende de ti y de tu situación. Pregúntaselo a ${PRO_NAME[pro]} o a tu médico.` : `No lo tenemos en las guías de Hera, así que no queremos inventarlo. Pregúntaselo a ${PRO_NAME[pro]}: te responde por escrito.`, source: null, pro };
   }
   const text = hit.qa ? hit.qa[1] : firstSentences(hit.g.text, 3);
   return { kind: 'answer', text, source: { title: hit.g.title, url: hit.g.url }, pro: suggestPro(q, hit.g) };
@@ -81,14 +76,8 @@ export function topGuides(q, from = '', k = 3) {
 // IA de Cloudflare (Workers AI, 1 dic, Noza): redacta la respuesta SOLO con el texto de las guías que le damos.
 // Las reglas de antes (alarma, dosis/resultados, fuera de las guías) se aplican siempre antes; si la IA falla, tarda, se acaba
 // lo gratis del día o dice que no está en las guías, plan B: el texto de la guía, marcado como beta.
-export const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const SYSTEM = `Eres el asistente de Hera, un servicio de salud de la mujer en España con un ginecólogo (Gonzalo), una matrona (Marina) y una pediatra (Lucía).
-Respondes dudas usando SOLO el texto de las GUÍAS que te damos. Reglas:
-- Si la respuesta no está en las guías, responde exactamente: NO_ESTA
-- No diagnostiques, no des dosis de medicamentos ni interpretes resultados de pruebas.
-- Castellano de España, claro y cercano, tuteando. Máximo 90 palabras. Sin listas largas, sin títulos, sin emojis.
-- No digas que eres una IA ni menciones las guías por su nombre; no añadas saludos ni despedidas.
-- Si algo puede ser urgente, di que acuda a urgencias o llame al 112.`;
+export const AI_MODEL = AJUSTES.modelo;
+const SYSTEM = INSTRUCCIONES;
 async function aiAnswer(env, q, prev, from) {
   const ctx = topGuides(`${q} ${prev.map((x) => x.q).join(' ')}`, from, 3);
   if (!ctx.length) return null;
@@ -97,10 +86,11 @@ async function aiAnswer(env, q, prev, from) {
   for (const x of prev.slice(-2)) { messages.push({ role: 'user', content: x.q }); if (x.a) messages.push({ role: 'assistant', content: x.a }); }
   messages.push({ role: 'user', content: q });
   const run = env.AI.run(AI_MODEL, { messages, max_tokens: 300, temperature: 0.2 });
-  const out = await Promise.race([run, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000))]);
+  const out = await Promise.race([run, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), AJUSTES.segundosMaximo * 1000))]);
   const text = String(out?.response || '').trim();
-  if (!text || /NO_ESTA/.test(text)) return { no: true, g: ctx[0] };
-  return { text: text.slice(0, 1200), g: ctx[0] };
+  const usage = out?.usage || null; // tokens de entrada y salida, si Cloudflare los da (para el panel)
+  if (!text || /NO_ESTA/.test(text)) return { no: true, g: ctx[0], usage };
+  return { text: text.slice(0, 1200), g: ctx[0], usage };
 }
 
 /** POST /chat */
@@ -112,7 +102,7 @@ export async function handleChat(env, request, body, deps) {
   const day = deps.madridDay();
   const key = `chatq:${(await deps.hmac(env.HASH_SALT, `${day}:${ip}:${request.headers.get('user-agent') || ''}`)).slice(0, 20)}`;
   const n = Number(await env.KV.get(key)) || 0;
-  if (n >= 30 && !team) return { status: 429, body: { error: 'limit' } };
+  if (n >= AJUSTES.preguntasAlDia && !team) return { status: 429, body: { error: 'limit' } };
   await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
   const from = /^(portada|pregunta|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
   let r = dummyAnswer(q, from);
@@ -123,9 +113,22 @@ export async function handleChat(env, request, body, deps) {
   if (env.CHAT_AI === '1' && env.AI && r.kind === 'answer') {
     try {
       const a = await aiAnswer(env, q, prev, from);
+      // Consumo de la IA (cuenta también el modo equipo: el gasto es real)
+      await deps.bump(env, 'chat_ia_llamada');
+      if (a?.usage) { await deps.bump(env, 'chat_ia_tok_in', undefined, Number(a.usage.prompt_tokens) || 0); await deps.bump(env, 'chat_ia_tok_out', undefined, Number(a.usage.completion_tokens) || 0); }
       if (a?.text) { r = { ...r, text: a.text, source: { title: a.g.title, url: a.g.url } }; mode = 'ia'; }
       else mode = a?.no ? 'beta_noesta' : 'beta';
-    } catch (e) { console.log(`chat ia ${e.message}`); mode = 'beta'; }
+    } catch (e) {
+      console.log(`chat ia ${e.message}`); mode = 'beta';
+      await deps.bump(env, 'chat_ia_fallo');
+      await env.KV.put('chat:ia:error', JSON.stringify({ at: Date.now(), msg: String(e.message || e).slice(0, 200) })).catch(() => {});
+    }
+  }
+  // Aviso al equipo cuando alguien empieza a usar el chat (Noza, 1 dic: «aunque sea del equipo»): su primera pregunta
+  if (body.first === 1 && deps.notify) {
+    const how = r.kind === 'alarm' ? 'alarma: le hemos dicho que vaya a urgencias' : r.kind === 'outside' ? `no responde: le proponemos a ${PRO_NAME[r.pro]}` : mode === 'ia' ? 'respondida con IA' : 'respondida con el texto de la guía';
+    const where = from === 'portada' ? 'la portada' : from === 'pregunta' ? '/pregunta/' : from.startsWith('guia:') ? `la guía ${from.slice(5)}` : 'la web';
+    await deps.notify(`Chat · alguien ha empezado a preguntar${team ? ' (equipo)' : ''}`, `Alguien ha empezado a usar el chat desde ${where}${team ? ' (en modo equipo)' : ''}.\n\nPrimera pregunta: «${q}»\n\nRespuesta: ${how}.${r.source ? `\nGuía: ${r.source.title}` : ''}\n\nEn el panel, «Chat de la web».`);
   }
   if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : 'fuera'}`); else if (env.CHAT_AI === '1') await deps.bump(env, mode === 'ia' ? 'chat_ia' : 'chat_beta'); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); }
   return { status: 200, body: { ...r, ai: mode === 'ia', beta: env.CHAT_AI === '1' && r.kind === 'answer' && mode !== 'ia', dummy: env.CHAT_AI !== '1' } };
@@ -193,4 +196,18 @@ export async function sendChatFollowups(env, deps, now = Date.now()) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return n;
+}
+
+/** Página del panel con las reglas del chat en castellano (chat-reglas.js) */
+export function chatRulesPage(env) {
+  const li = (x) => `<li>${esc(x.que)}</li>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reglas del chat · Hera</title>
+<style>body{margin:0;background:#FAF9F4;font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631}.w{max-width:720px;margin:0 auto;padding:24px 16px 50px}h1{font:400 28px Georgia,serif;color:#45574C;margin:0 0 6px}h2{font:400 21px Georgia,serif;color:#45574C;margin:24px 0 6px}.c{background:#fff;border:1px solid #E5E1D8;border-radius:12px;padding:12px 16px}pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;margin:0}.m{color:#6E6C67;font-size:14px}</style></head><body><div class="w">
+<h1>Reglas del chat</h1><p class="m">Lo que decide qué responde el chat, en este orden. Para cambiar algo, díselo a Claude en palabras (por ejemplo: «si preguntan por la vacuna de la gripe, que pase a Gonzalo»). Está en <code>consult-worker/src/chat-reglas.js</code>.</p>
+<h2>1. Alarmas: no responde, manda a urgencias o al 112</h2><div class="c"><ul>${ALARMAS.map(li).join('')}</ul><p class="m">Lo que dice: «${esc(ALARMA_TEXTO)}»</p></div>
+<h2>2. Nunca responde: pasa a la profesional</h2><div class="c"><ul>${NO_RESPONDE.map(li).join('')}</ul><p class="m">Medicamentos y resultados, a Gonzalo; si es de un bebé, a Lucía.</p></div>
+<h2>3. Si no está en las guías</h2><div class="c">No se inventa nada: dice que no lo tenemos y propone a la profesional.</div>
+<h2>4. Instrucciones que sigue la IA al redactar</h2><div class="c"><pre>${esc(INSTRUCCIONES)}</pre></div>
+<h2>5. Ajustes</h2><div class="c"><ul><li>IA: ${esc(AJUSTES.modelo)} (Cloudflare, Workers AI) · ${env.CHAT_AI === '1' ? 'activada' : 'apagada (solo texto de las guías)'}</li><li>Hasta ${AJUSTES.preguntasAlDia} preguntas al día por persona; ${AJUSTES.preguntasSinCorreo} sin dejar el correo</li><li>Si la IA tarda más de ${AJUSTES.segundosMaximo} s o falla: plan B, el texto de la guía marcado como beta</li></ul></div>
+</div></body></html>`;
 }

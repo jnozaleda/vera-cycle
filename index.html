@@ -172,6 +172,8 @@ html.et .pagobox { padding: 14px; }
 .ex-all { margin: 12px 0 0; font-size: 14.5px; } .ex-all a { color: var(--plum); font-weight: 600; }
 #consulta:not(.ask-open) .askwrap, #consulta:not(.ask-open) .route, #consulta:not(.ask-open) #cifras { display: none; } #consulta.ask-open .ask-alt { display: none; }
 .ask-alt button { background: none; border: 0; padding: 0; font: 600 15px Inter, sans-serif; color: var(--plum); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .ask-alt span { display: block; margin-top: 4px; font-size: 13.5px; }
+/* Correo, permiso y botón solo después de elegir etapa (Noza, 1 dic: menos fricción a la vista) */
+#stagebox:not(.picked) > #prog-mail, #stagebox:not(.picked) > .sok, #stagebox:not(.picked) > .sbx-go, #stagebox:not(.picked) > .sbx-n { display: none; }
 .upsell { margin: 16px 0 0; font-size: 15px; color: var(--ink); } .upsell a { color: var(--plum); font-weight: 600; } .ask-alt { max-width: 620px; margin: 22px auto 10px; font-size: 14.5px; color: var(--muted); }
 .emb-alt { margin: 14px 0 0; text-align: center; font-size: 14.5px; } .emb-alt a { color: var(--plum); text-decoration: underline; text-underline-offset: 3px; }
 .sbx-alt { margin: 16px 0 0; font-size: 14.5px; } .sbx-alt a { color: var(--plum); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -920,7 +922,6 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
         <p class="sbx-n" aria-live="polite">Un correo a la semana. Gratis, sin tarjeta. Te das de baja cuando quieras.</p>
       </form>
       <p class="upsell">¿Prefieres un acompañamiento <b>personalizado</b>? <a id="up-link" href="consultas/#seguimiento" data-cta="clic:portada_personalizado">Con tu profesional →</a></p>
-      <p class="emb-alt"><a href="#consulta" data-cta="clic:emb_duda">¿Solo tienes una duda? Pregúntala gratis</a></p>
     </div>
   </div>
 </div>
@@ -1145,6 +1146,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
       const show = () => {
         const p = pick();
         box.querySelectorAll('.sdet, .sfield').forEach((d) => { d.hidden = d.dataset.etapa !== p; });
+        box.classList.toggle('picked', !!p);
         { const ul = $('up-link'); if (ul && p) ul.href = `consultas/?etapa=${p}#seguimiento`; }
         note.classList.remove('err'); note.textContent = NOTE;
         if (!mail.value) mail.value = store.get('hera-ask-email');

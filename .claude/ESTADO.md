@@ -21,6 +21,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-01
+- **Instagram de Hera en la web** (Noza: «ya tenemos perfil de IG»). Enlace «Instagram» a instagram.com/heragine en el pie de todas las páginas (portada, equipo, privacidad, soporte y las generadas con `tools/web-shell.mjs`) y `sameAs` en los datos de Hera para Google. Estado: publicado.
 - **Panel: arreglado el modo nocturno y quitada la tarjeta «Pruebas de precio»** (Noza). La ruedita de carga dejaba el fondo claro fijo en el `<body>` y en modo oscuro el texto claro no se leía; ahora el fondo sigue al modo del móvil. La tarjeta de pruebas de precio ya no se muestra (los datos siguen guardados). Desplegado. Estado: hecho.
 - **Panel: abre en «Hoy» por defecto y con ruedita de carga** (Noza). Sin `&d=` muestra el día de hoy (antes 7 días). La página sale al momento con una ruedita «Cargando…» y el panel llega en la misma respuesta cuando está calculado (`withSpinner` en `panel.js`); al tocar una pestaña o un enlace del panel, la ruedita sale encima. También en el mapa de calor. Desplegado. Estado: hecho.
 - **Panel: títulos de las tarjetas en mayúsculas** (Noza). Solo estilo (`text-transform`), también en el mapa de calor. Desplegado. Estado: hecho.

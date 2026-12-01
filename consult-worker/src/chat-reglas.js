@@ -25,10 +25,17 @@ export const NO_RESPONDE = [
   { que: 'Diagnóstico («¿qué tengo?», «¿es grave?»)', re: /\b(es grave|que tengo|diagnostic)/ },
 ];
 
+// 2b) Preguntas que no son de salud (Noza, 1 dic: «si preguntan quién ganó el Mundial»): si la pregunta no tiene ninguna de
+// estas palabras de salud Y no se parece a ninguna guía, se contesta que el servicio es de salud de la mujer y los bebés.
+// (Si se parece a una guía, se responde aunque no tenga estas palabras: así no se rechaza una duda de salud dicha de otra forma.)
+export const PALABRAS_SALUD = /embaraz|gestac|semana|regla|menstru|periodo|ovula|fertil|quedarme|concebir|bebe|recien nacido|hij[oa]|nin[oa]|lactan|pecho|teta|leche|biberon|parto|cesarea|posparto|cuarentena|loquios|puntos|menopaus|sofoc|climater|anticoncep|pastilla|preservativo|diu|implante|sangr|manch|flujo|dolor|duele|fiebre|temperatura|vacun|peso|kilos|nausea|vomit|mare|cansanc|sueno|dormir|llora|colic|caca|pis|orina|cistitis|infecc|picor|escozor|vagin|vulva|utero|ovario|mama|pezon|hormona|analitic|ecograf|test|prueba|sintoma|salud|medic|ginecolog|matrona|pediatr|toxoplasm|listeria|alimenta|comer|comida|jamon|embutid|pescado|queso|alcohol|cafe|tabaco|ejercicio|deporte|relaciones|sexo|libido|ansiedad|triste|animo|depres|estres|piel|granit|ictericia|amarillo|dientes|denticion|papilla|cordon|ombligo/;
+export const FUERA_DE_TEMA_TEXTO = 'Este es un servicio de preguntas sobre la salud de la mujer y de los bebés (regla, embarazo, posparto, tu bebé y menopausia), así que no podemos responder a esa pregunta. Si tienes una duda de salud, pregúntanos.';
+
 // 3) Lo que la IA tiene que cumplir al redactar (se le da tal cual, con el texto de las guías que más se parecen)
 export const INSTRUCCIONES = `Eres el asistente de Hera, un servicio de salud de la mujer en España con un ginecólogo (Gonzalo), una matrona (Marina) y una pediatra (Lucía).
 Respondes dudas usando SOLO el texto de las GUÍAS que te damos. Reglas:
 - Si la respuesta no está en las guías, responde exactamente: NO_ESTA
+- Si la pregunta no es sobre salud (de la mujer o de los bebés), responde exactamente: FUERA_TEMA
 - No diagnostiques, no des dosis de medicamentos ni interpretes resultados de pruebas.
 - Castellano de España, claro y cercano, tuteando. Máximo 90 palabras. Sin listas largas, sin títulos, sin emojis.
 - No digas que eres una IA ni menciones las guías por su nombre; no añadas saludos ni despedidas.

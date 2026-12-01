@@ -26,7 +26,7 @@ assert.equal(dummyAnswer('Mi bebé de 8 meses tiene 38 de fiebre').kind, 'answer
 assert.equal(dummyAnswer('Tengo un dolor fuerte de regla').kind, 'answer');
 assert.equal(dummyAnswer('¿Qué dosis de ibuprofeno puedo tomar?').kind, 'outside');
 assert.equal(dummyAnswer('Me ha salido el O Sullivan alto').kind, 'outside');
-assert.equal(dummyAnswer('¿Cómo cambio una rueda del coche?').kind, 'outside');
+assert.equal(dummyAnswer('¿Cómo cambio una rueda del coche?').kind, 'offtopic');
 assert.equal(dummyAnswer('¿Qué hago si mi bebé tiene fiebre?').pro, 'pediatra');
 
 // POST /chat: responde, cuenta y limita a 30 al día por persona (el modo equipo no cuenta ni se limita)
@@ -72,4 +72,8 @@ assert.ok(bumps.includes('chat_ia') && bumps.includes('chat_beta'));
 const avisos = []; r = await handleChat(aiEnv('Suelen mejorar hacia la semana 12 a 16.'), req('9.9.9.6'), { q: '¿Hasta cuándo duran las náuseas del embarazo?', first: 1, t: 1 }, { ...deps, notify: async (sub, text) => avisos.push([sub, text]) });
 assert.equal(avisos.length, 1); assert.match(avisos[0][0], /empezado a preguntar \(equipo\)/); assert.match(avisos[0][1], /náuseas/); assert.match(avisos[0][1], /Suelen mejorar hacia la semana 12 a 16/); assert.match(avisos[0][1], /respondida con IA/);
 await handleChat(aiEnv('x'), req('9.9.9.7'), { q: '¿Hasta cuándo duran las náuseas del embarazo?' }, { ...deps, notify: async (sub, text) => avisos.push([sub, text]) }); assert.equal(avisos.length, 1, 'solo la primera pregunta');
+// Fuera de tema: no es de salud → mensaje de servicio de salud, sin IA; y si la IA dice FUERA_TEMA, también
+r = await handleChat(aiEnv('x'), req('9.9.9.8'), { q: '¿Quién ganó el Mundial?' }, deps); assert.equal(r.body.kind, 'offtopic'); assert.match(r.body.text, /salud de la mujer y de los bebés/);
+r = await handleChat(aiEnv('FUERA_TEMA'), req('9.9.9.9'), { q: '¿Puedo comer jamón estando embarazada?' }, deps); assert.equal(r.body.kind, 'offtopic');
+assert.equal(dummyAnswer('¿Puedo ir al gimnasio embarazada?').kind, 'outside', 'de salud pero sin guía: a la profesional');
 console.log('Chat de la web: OK');

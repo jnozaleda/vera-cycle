@@ -46,7 +46,7 @@
       const u = `<div class="hc-u">${esc(x.q)}</div>`;
       if (!x.a) return u;
       if (x.kind === 'alarm') return `${u}<div class="hc-a hc-al"><p>${esc(x.a)}</p></div>`;
-      const tag = x.kind === 'outside' ? 'NO LO TENEMOS EN LAS GUÍAS' : x.beta ? 'BETA · TEXTO DE LA GUÍA' : 'SEGÚN LAS GUÍAS DE HERA';
+      const tag = x.kind === 'offtopic' ? 'SOLO PREGUNTAS DE SALUD' : x.kind === 'outside' ? 'NO LO TENEMOS EN LAS GUÍAS' : x.beta ? 'BETA · TEXTO DE LA GUÍA' : 'SEGÚN LAS GUÍAS DE HERA';
       return `${u}<div class="hc-a"><span class="hc-tag">${tag}</span>${x.beta ? '<p class="hc-beta">El asistente está en pruebas: esta vez te mostramos lo que dice la guía.</p>' : ''}<p>${esc(x.a)}</p>${x.src ? `<p class="hc-src">Fuente: <a href="${esc(x.src.url)}">${esc(x.src.title)}</a></p>` : ''}</div>`;
     };
     const handBtn = () => { const p = st.pro || 'gineco'; return `<button type="button" class="hc-hand"><img src="/portada/equipo/${IMG[p]}.jpg?v=3" alt="" width="38" height="38"><span><b>Que me lo responda ${NAME[p]}</b>Le pasamos esta conversación. Si es algo rápido, gratis; la respuesta completa, 5 €.</span></button>`; };
@@ -61,7 +61,7 @@
       if (asked && st.mailed) h += '<p class="hc-done">Te hemos mandado la conversación al correo.</p>';
       if (gate) h += mailCard(true);
       else if (asked && !hasMail() && !st.mailDismissed) h += mailCard(false);
-      if (asked) h += handBtn();
+      if (asked && st.convo.some((x) => x.a && x.kind !== 'offtopic')) h += handBtn();
       extra.innerHTML = h;
       wire();
     };

@@ -654,15 +654,11 @@ console.log('consultas: OK');
   assert.equal((await post('/panel/wa', { k: 'mala', tel: '600112233', pro: 'gineco' })).status, 404);
   for (let i = 0; i < 3; i++) assert.equal((await post('/panel/wa', { k: 'dk', tel: '+34 600 11 22 33', pro: 'gineco' })).status, 303);
   const bad = await post('/panel/wa', { k: 'dk', tel: 'abc', pro: 'gineco' }); assert.match(bad.headers.get('Location'), /wa=tel/);
-  let html = await panel(env, new URL('https://w/panel?k=dk&d=7'), async () => ({ pendientes: {}, fuera_plazo: {} }));
-  assert.match(html, /Consultas por WhatsApp/); assert.ok(!/gratis<\/span>/.test(html), 'por WhatsApp no hay gratis'); assert.match(html, /Toca pagar/);
-  assert.match(html, /href="https:\/\/wa\.me\/34600112233"/); assert.ok(!html.includes('600 11 22 33') && html.includes('+34 ••• 233'), 'número enmascarado en pantalla');
+  // 1 dic (Noza): la herramienta de WhatsApp ya no está en el panel; los datos se siguen guardando sin el número en claro
+  const html = await panel(env, new URL('https://w/panel?k=dk&d=7'), async () => ({ pendientes: {}, fuera_plazo: {} }));
+  assert.ok(!/<h2>Consultas por WhatsApp<\/h2>/.test(html), 'sin la herramienta de WhatsApp');
   const raw = [...store].filter(([k]) => k.startsWith('wa:')).map(([, v]) => v).join('');
   assert.ok(!raw.includes('34600112233'), 'el número no se guarda en claro');
-  const id = /name="id" value="([0-9a-f]{8})"/.exec(html)[1];
-  await post('/panel/wa/estado', { k: 'dk', id, state: 'enviada' });
-  html = await panel(env, new URL('https://w/panel?k=dk&d=7'), async () => ({ pendientes: {}, fuera_plazo: {} }));
-  assert.match(html, /Enviada a la profesional/);
   console.log('consultas por WhatsApp: OK');
 }
 

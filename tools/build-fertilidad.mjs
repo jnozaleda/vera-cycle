@@ -1,6 +1,6 @@
 // Genera /fertilidad/: página pública para mujeres que buscan embarazo (Noza, 29 nov: «dale»).
 // Comparte los 8 temas con los correos de la serie (tools/data/serie-textos.mjs) y usa la misma caja de alta
-// gratis que las guías (tools/web-shell.mjs). La reserva de pago lleva a /?etapa=fertilidad#pago.
+// gratis que las guías (tools/web-shell.mjs). La reserva de pago lleva a /consultas/?etapa=fertilidad#seguimiento.
 // Los textos de los correos siguen siendo BORRADOR: Gonzalo los revisa antes de activar los envíos (SERIES).
 // Uso: node tools/build-fertilidad.mjs
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -69,7 +69,7 @@ const body = `${CSS}<div class="w">
   ${acompBox('fertilidad', 'fertilidad')}</section>
 
 <div class="f-final" id="consulta"><div><h2>¿Prefieres que te acompañe ${g.name}?</h2><p>Tus dudas sin límite por WhatsApp o correo durante 3 meses. Reservas sin pagar: te escribimos primero para conocer tu caso.</p></div>
-  <div class="f-opts"><a class="f-opt" href="/?etapa=fertilidad#pago" data-hit="clic_acomp"><div><b>Acompañamiento · 49 €</b><span>Dudas sin límite por WhatsApp o correo · 3 meses</span></div><em>49 €</em></a>
+  <div class="f-opts"><a class="f-opt" href="/consultas/?etapa=fertilidad#seguimiento" data-hit="clic_acomp"><div><b>Acompañamiento · 49 €</b><span>Dudas sin límite por WhatsApp o correo · 3 meses</span></div><em>49 €</em></a>
   <a class="f-opt" href="/#preguntar-gineco" data-hit="clic_escrito"><div><b>Solo una consulta</b><span>Gratis si es rápida; respuesta completa, 5 €</span></div><em>desde 0 €</em></a></div></div>
 <p class="urg" style="margin-bottom:30px">Esta información es general y no sustituye la valoración de un profesional. Si tienes dolor fuerte, sangrado u otra molestia importante, consulta o llama al 112 si es urgente.</p>
 <div class="lnk" style="margin-bottom:30px"><a href="/ciclo/ovulacion/">Días de ovulación →</a><a href="/calculadoras/">Calculadoras de ciclo →</a><a href="/equipo.html">Conoce al equipo →</a></div>

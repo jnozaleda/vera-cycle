@@ -5,7 +5,7 @@
 // copia tools/build-menu.mjs entre <!-- menu --> y <!-- /menu -->. Mide /hit: menu:abrir y menu:<opción> (sin modo equipo ni localhost).
 
 export const MENU_ITEMS = [
-  ['Consultar', [['/consultas/', 'Consultas y precios', 'consultas']]],
+  ['Consultar', [['/pregunta/', 'Pregunta tu duda · respuesta al momento', 'pregunta'], ['/consultas/', 'Con tu profesional · acompañamiento y consultas', 'consultas']]],
   ['Explorar', [['/etapas/', 'Todas las etapas', 'etapas']]],
   ['Hera', [['/equipo.html', 'El equipo', 'equipo'], ['/app/', 'La app, gratis', 'app'], ['/support.html', 'Ayuda y preguntas frecuentes', 'ayuda'], ['/privacy.html', 'Privacidad', 'privacidad']]],
 ];
@@ -17,7 +17,7 @@ export const MENU_BUTTON = '<button type="button" class="hm-btn" aria-label="Abr
 export const MENU_PANEL = `<div class="hm" id="hm" hidden><div class="hm-bg" data-hm-close></div><nav class="hm-p" role="dialog" aria-modal="true" aria-label="Menú">
 <div class="hm-h"><a class="hm-wm" href="/">Hera</a><button type="button" class="hm-x" aria-label="Cerrar el menú" data-hm-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="hm-l">${MENU_ITEMS.map(([g, items]) => `<p class="hm-g">${g}</p><ul>${items.map(([h, t, k]) => `<li><a href="${h}" data-hm="${k}"><span>${t}</span>${chev}</a></li>`).join('')}</ul>`).join('')}</div>
-<div class="hm-f"><a class="hm-cta" href="/#ask" data-hm="cta_preguntar">Pregunta tu duda</a></div></nav></div>`;
+<div class="hm-f"><a class="hm-cta" href="/pregunta/" data-hm="cta_preguntar">Pregunta tu duda</a></div></nav></div>`;
 
 export const MENU_CSS = `.hm-btn,.hm-x{border:0!important;box-shadow:none!important;padding:0!important;min-width:0;font:inherit}
 .hm-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-left:6px;border:0;border-radius:999px;background:transparent;color:#45574C;cursor:pointer;flex:none}

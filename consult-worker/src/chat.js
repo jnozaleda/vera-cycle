@@ -76,7 +76,7 @@ export async function handleChat(env, request, body, deps) {
   const n = Number(await env.KV.get(key)) || 0;
   if (n >= 30 && !team) return { status: 429, body: { error: 'limit' } };
   await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
-  const from = /^(portada|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
+  const from = /^(portada|pregunta|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
   const r = dummyAnswer(q, from); // CHAT_AI = "1": aquí irá la IA, con estas mismas reglas antes y después
   if (!team) { await deps.bump(env, 'chat_pregunta'); if (r.kind !== 'answer') await deps.bump(env, `chat_${r.kind === 'alarm' ? 'alarma' : 'fuera'}`); if (from) await deps.bump(env, `chat_desde:${from.startsWith('guia:') ? 'guia' : from}`); }
   return { status: 200, body: { ...r, dummy: env.CHAT_AI !== '1' } };

@@ -51,7 +51,7 @@ function offerBox(kind, etapa) {
       : ['¿Te dan los resultados y quieres entenderlos?', 'Escríbele a Gonzalo lo que pone: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco'],
     matrona: ['¿Tienes una duda de esta semana?', 'Escríbele a Marina, matrona: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Marina', '/#preguntar-matrona'],
     pediatra: ['¿Una duda con tu bebé?', 'Escríbele a Lucía, pediatra: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Lucía', '/#preguntar-pediatra'],
-    plan: ['¿Quieres que te acompañe una profesional?', `Tus dudas sin límite por WhatsApp o correo con ${ETAPAS[etapa].team}, respuesta en menos de 24 h. 49 € los 3 meses; te escribimos para conocer tu caso antes de cobrar nada.`, 'Quiero que me acompañen', `/?etapa=${etapa}#pago`],
+    plan: ['¿Quieres que te acompañe una profesional?', `Tus dudas sin límite por WhatsApp o correo con ${ETAPAS[etapa].team}, respuesta en menos de 24 h. 49 € los 3 meses; te escribimos para conocer tu caso antes de cobrar nada.`, 'Quiero que me acompañen', `/consultas/?etapa=${etapa}#seguimiento`],
     parto: ['Prepara el parto con Marina', 'Una videollamada de 30 minutos para resolver tus dudas del parto y la vuelta a casa: 55 €.', 'Reservar la videollamada', '/videollamada/#reservar-matrona'],
     bebe: ['Cuando nazca, seguimos contigo', 'Apúntate a «Bebé» y te escribiremos cada semana los primeros 3 meses, y luego una vez al mes.', 'Apuntarme a Bebé', '/?etapa=bebe'],
   }[kind];
@@ -83,7 +83,7 @@ export function serieEmail(etapa, step, { first = false, gated = false, unsub, r
   }
   const toca = etapa === 'embarazo' ? (first ? step.tocaAll : step.toca) || [] : [];
   const offer = offerBox(step.offer, etapa);
-  const soft = step.offer !== 'plan' && step.offer !== 'bebe' ? `<p style="font-size:14px;color:#4F4E49">¿Prefieres que te acompañe una profesional, con tus dudas sin límite? <a href="${withVia(`${WEB}/?etapa=${etapa}#pago`, etapa)}" style="color:#45574C;font-weight:600">Acompañamiento con ${esc(E.team)} · 49 € los 3 meses</a></p>` : '';
+  const soft = step.offer !== 'plan' && step.offer !== 'bebe' ? `<p style="font-size:14px;color:#4F4E49">¿Prefieres que te acompañe una profesional, con tus dudas sin límite? <a href="${withVia(`${WEB}/consultas/?etapa=${etapa}#seguimiento`, etapa)}" style="color:#45574C;font-weight:600">Acompañamiento con ${esc(E.team)} · 49 € los 3 meses</a></p>` : '';
   const stats = step.stats ? `<table role="presentation" width="100%" cellspacing="6" cellpadding="0" style="margin:6px -6px 4px"><tr>${step.stats.map(([v, l]) => `<td style="background:#DCEBE4;border-radius:10px;padding:10px 6px;text-align:center"><div style="font-family:Georgia,serif;font-size:19px;color:#45574C">${esc(v)}</div><div style="font-size:11.5px;color:#6E6C67">${esc(l)}</div></td>`).join('')}</tr></table>` : '';
   const hi = first ? `<p style="background:#fff;border:1px solid #E5E1D8;border-radius:10px;padding:12px 14px;font-size:14.5px"><b>Bienvenida.</b> ${esc(welcome)}</p>` : '';
   const html = `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55"><div style="max-width:520px;margin:0 auto">

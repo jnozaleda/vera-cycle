@@ -76,7 +76,12 @@ const STYLE = `<style>
 .cq-note{background:#DCEBE4;border-radius:12px;padding:16px 18px;margin-top:18px;font-size:15px;color:#2D4A3A}.cq-note b{display:block;font:400 22px/1.2 Newsreader,Georgia,serif;color:#2D4A3A;margin-bottom:4px}.cq-note a{color:#2D4A3A;font-weight:600}
 .cq-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:44px;padding-top:26px;border-top:1px solid #E5E1D8}
 .cq-why div{display:grid;gap:4px}.cq-why svg{color:#45574C}.cq-why b{font-size:15.5px}.cq-why p{font-size:14.5px;color:#4F4E49}
-.cq h2.cq-h{font-size:30px;color:#45574C;margin:48px 0 6px}
+.cq h2.cq-h{font-size:30px;color:#45574C;margin:48px 0 6px}.cq h3.cq-h3{font:400 24px/1.15 Newsreader,Georgia,serif;color:#45574C;margin:34px 0 6px}
+.sg{margin-top:28px;max-width:860px;scroll-margin-top:20px}.sg-k{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#45574C;font-weight:700}.sg-box{background:#fff;border:1.5px solid #45574C;border-radius:12px;padding:18px;display:grid;gap:10px;max-width:620px}
+.sg-q{margin:0;font-weight:600;font-size:15px;color:#2F3631}.sg-et{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sg-et label{position:relative;text-align:center;border:1.5px solid #E5E1D8;border-radius:10px;padding:10px 4px;font-size:14px;background:#FAF9F4;cursor:pointer}.sg-et input,.sg-tier input{position:absolute;opacity:0;pointer-events:none}.sg-et label:has(input:checked){border-color:#45574C;background:#DCEBE4;font-weight:600}
+.sg-tier{position:relative;display:flex;gap:12px;align-items:center;border:1.5px solid #E5E1D8;border-radius:10px;padding:12px 14px;background:#FAF9F4;cursor:pointer}.sg-tier span{flex:1;min-width:0}.sg-tier b{display:block;font-size:15px;color:#2F3631}.sg-tier small{display:block;font-size:12.5px;color:#6E6C67;line-height:1.35;margin-top:2px}.sg-tier em{font-style:normal;text-align:right;font:400 22px/1 Newsreader,Georgia,serif;color:#45574C;white-space:nowrap}.sg-tier em small{font:400 11.5px Inter,sans-serif;margin-top:3px}.sg-tier:has(input:checked){border-color:#45574C;background:#fff;box-shadow:0 0 0 1px #45574C inset}
+#sg-mail{font:16px Inter,sans-serif;padding:12px;border:1px solid #E5E1D8;border-radius:8px;background:#FAF9F4;width:100%;min-height:48px}#sg-mail.bad{border-color:#B3261E}.sg-n{margin:0;font-size:12.5px;color:#6E6C67;text-align:center}.sg-n.err{color:#B3261E}.sg-ok{background:#DCEBE4;border-radius:10px;padding:12px;font-size:14.5px;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cq-faq{max-width:660px;margin-top:10px}.cq-faq div{border-top:1px solid #E5E1D8;padding:14px 0}.cq-faq b{display:block;font-size:15.5px;margin-bottom:3px}.cq-faq p{font-size:14.5px;color:#4F4E49}.cq-faq a{color:#45574C;font-weight:600}
 .cq-urg{font-size:13.5px;color:#B3261E;margin:18px 0 26px;max-width:660px}
 /* Hablar con la profesional (videollamada, llamada y lactancia) */
@@ -104,13 +109,28 @@ const STYLE = `<style>
 
 const body = `${STYLE}<div class="w cq">
 <section class="cq-hero">
-  <p class="ey">Consultas y precios</p>
-  <h1>Pregunta a tu especialista. <em>Una respuesta pensada solo para ti.</em></h1>
-  <p class="cq-lead">Gonzalo, Marina y Lucía leen tu caso entero y te responden. Escríbeles o háblales por videollamada: tú eliges cómo. Sin desplazarte y desde el móvil.</p>
+  <p class="ey">Con tu profesional</p>
+  <h1>Atención personalizada. <em>Para tu caso, no para cualquiera.</em></h1>
+  <p class="cq-lead">Gonzalo, Marina y Lucía leen tu caso entero y te responden. Elige si quieres que te acompañen toda la etapa o una consulta suelta. Sin desplazarte y desde el móvil.</p>
   <div class="cq-team">${TEAM.map(([k, name, role, photo, where]) => `<a class="cq-p" href="/equipo.html#${{ gineco: 'gonzalo', matrona: 'marina', pediatra: 'lucia' }[k]}"><img src="/portada/equipo/${photo}" alt="" width="48" height="48" loading="lazy"><span><b>${name}</b><span>${role}</span><span>${where} · más de 15 años</span></span></a>`).join('')}</div>
   <div class="cq-note" id="cq-note" hidden aria-live="polite"></div>
 </section>
 
+<!-- Seguimiento (1 dic, Noza: portada corta; lo de pago, aquí): Acompañamiento 49 € / Plus 149 €, reserva sin pagar (/reserva) -->
+<section class="sg" id="seguimiento">
+  <p class="sg-k">Seguimiento · te acompaña toda la etapa</p>
+  <form class="sg-box" id="sg-form" novalidate>
+    <p class="sg-q">¿En qué etapa estás?</p>
+    <div class="sg-et" role="radiogroup" aria-label="Tu etapa">${[['embarazo', 'Embarazo'], ['bebe', 'Bebé'], ['menopausia', 'Menopausia'], ['fertilidad', 'Buscando embarazo']].map(([v, t]) => `<label><input type="radio" name="prog" value="${v}">${t}</label>`).join('')}</div>
+    <label class="sg-tier"><input type="radio" name="plan" value="base" checked><span><b>Acompañamiento</b><small>Tus dudas sin límite por WhatsApp o correo · respuesta en menos de 24 h · qué esperar en cada momento</small></span><em>49 €<small>3 meses</small></em></label>
+    <label class="sg-tier"><input type="radio" name="plan" value="plus"><span><b>Plus</b><small>Todo lo anterior, respuesta en menos de 6 h, una videollamada de 30 min al mes y llamadas de 15 min (hasta 2 al mes)</small></span><em>149 €<small>3 meses</small></em></label>
+    <label class="sr" for="sg-mail">Tu correo</label><input id="sg-mail" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo">
+    <button class="cq-btn" type="submit">Quiero que me acompañen</button>
+    <p class="sg-n" aria-live="polite">No pagas nada ahora: te escribimos para conocer tu caso y, si te encaja, te enviamos el enlace de pago.</p>
+  </form>
+</section>
+
+<h2 class="cq-h" id="una-vez">Una sola vez</h2>
 <div class="cq-cards">
   <article class="cq-card" id="consulta">
     <div><p class="cq-k">Por escrito</p><h2 id="c1-t">Una consulta</h2></div>
@@ -122,22 +142,9 @@ const body = `${STYLE}<div class="w cq">
     </ul>
     <button type="button" class="cq-btn" data-open="consulta">Escribir mi consulta</button>
   </article>
-
-  <article class="cq-card cq-top" id="acompanamiento">
-    <div><p class="cq-k">Lo más completo</p><h2>Acompañamiento por etapa</h2></div>
-    <div class="cq-pr"><strong>49 €</strong><span>los 3 meses · Plus, 149 €</span></div>
-    <ul class="cq-l">
-      <li>${tick}<span>Buscando embarazo, embarazo, tu bebé (los primeros 100 días) o menopausia</span></li>
-      <li>${tick}<span>Tus dudas sin límite, por WhatsApp o por correo</span></li>
-      <li>${tick}<span>Respuesta en menos de 24 h (Plus: en menos de 6 h)</span></li>
-      <li>${tick}<span>Qué esperar en cada momento de tu etapa</span></li>
-      <li>${tick}<span>Plus: una videollamada de 30 min al mes y llamadas de 15 min (hasta 2 al mes)</span></li>
-    </ul>
-    <a class="cq-btn" href="/#etapa" data-hit="clic:consultas_acomp">Reservar mi plaza</a>
-  </article>
 </div>
 
-<h2 class="cq-h" id="videollamada">Si prefieres hablarlo</h2>
+<h3 class="cq-h3" id="videollamada">Si prefieres hablarlo</h3>
 <p class="cq-lead">30 minutos cara a cara con el ginecólogo, la matrona o la pediatra que elijas, desde casa. Si prefieres sin cámara, una llamada de 15 minutos. Para lactancia, Marina ofrece una asesoría de 1 h 30.</p>
 <ul class="vc-ticks"><li>${tick}Sin desplazarte</li><li>${tick}Día y hora a tu medida</li><li>${tick}Sin instalar nada en el ordenador</li></ul>
 <div class="vc-cards">${VIDEO.map(videoCard).join('')}</div>
@@ -194,6 +201,34 @@ const body = `${STYLE}<div class="w cq">
   <p class="vc-err" hidden></p>
   <small>Después del pago te llega un correo: respóndelo con 3 franjas que te vengan bien y te proponemos hora en menos de 24 h laborables. Cancelación gratis hasta 1 hora antes. Si no terminas el pago, te escribiremos una sola vez por si te quedó alguna duda.</small>
 </form></template>
+<script>
+  // Seguimiento (1 dic): ?etapa= y ?plan= llegan ya elegidos (desde la portada, los correos y las guías); reserva sin pagar
+  (() => {
+    const f = document.getElementById('sg-form'); if (!f) return;
+    const API = 'https://hera-consultas.tempcheck-app.workers.dev';
+    const q = new URLSearchParams(location.search);
+    const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+    const off = ls('hera-equipo') === '1' || /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname);
+    const hit = (e) => { if (!off) fetch(API + '/hit', { method: 'POST', body: JSON.stringify({ e }), keepalive: true }).catch(() => {}); };
+    const et = f.querySelector('input[name=prog][value="' + (q.get('etapa') || '').replace(/[^a-z]/g, '') + '"]'); if (et) et.checked = true;
+    const pl = f.querySelector('input[name=plan][value="' + (q.get('plan') || '').replace(/[^a-z]/g, '') + '"]'); if (pl) pl.checked = true;
+    const m = document.getElementById('sg-mail'), n = f.querySelector('.sg-n'), b = f.querySelector('button'); m.value = ls('hera-ask-email');
+    f.addEventListener('change', (ev) => { if (ev.target.name === 'plan') hit('clic:pago_' + ev.target.value); if (ev.target.name === 'prog') hit('clic:programa_' + ev.target.value); });
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const prog = (f.querySelector('input[name=prog]:checked') || {}).value, plan = (f.querySelector('input[name=plan]:checked') || {}).value || 'base', v = m.value.trim();
+      const bad = (t) => { n.classList.add('err'); n.textContent = t; };
+      if (!prog) return bad('Elige tu etapa.');
+      if (!/^[^\\s@<>()",;]+@[^\\s@<>()",;]+\\.[a-z]{2,24}$/i.test(v)) { m.classList.add('bad'); m.focus(); return bad('Escribe tu correo para que te escribamos.'); }
+      m.classList.remove('bad'); b.disabled = true;
+      let src = {}; try { const a = JSON.parse(ls('hera-src') || 'null'); if (a && Date.now() - a.at < 30 * 864e5) src = { src: 'ads', ...(a.c ? { camp: a.c } : {}) }; else { const x = JSON.parse(ls('hera-via') || 'null'); if (x && Date.now() - x.at < 30 * 864e5) src = { via: x.v }; } } catch {}
+      try { if (!off) { const r = await fetch(API + '/reserva', { method: 'POST', body: JSON.stringify({ email: v, prog, plan, ...src }) }); if (!r.ok) throw new Error(); } }
+      catch { b.disabled = false; return bad('No se ha podido enviar. Inténtalo en un momento.'); }
+      try { localStorage.setItem('hera-ask-email', v); } catch {}
+      const p = document.createElement('p'); p.className = 'sg-ok'; p.innerHTML = '<b>Hecho.</b> Te escribiremos con unas preguntas para conocer tu caso. No se ha cobrado nada.'; f.replaceWith(p);
+    });
+  })();
+</script>
 <script type="module">
   import { device, isTeam } from '/app/js/track.js';
   const API = 'https://hera-consultas.tempcheck-app.workers.dev';
@@ -350,8 +385,8 @@ const body = `${STYLE}<div class="w cq">
 </script>`;
 
 const html = shell({
-  title: 'Consultas y precios: escrita, videollamada y llamada · Hera',
-  desc: 'Todos los precios de Hera en una sola página: consulta por escrito 5 €, acompañamiento 49 € los 3 meses (Plus 149 €), videollamada 55 €, llamada 25 € y asesoría de lactancia 99 €.',
+  title: 'Con tu profesional: acompañamiento y consultas · Hera',
+  desc: 'Atención personalizada con tu ginecólogo, matrona o pediatra: acompañamiento de 3 meses (49 €; Plus 149 €) o una sola vez: consulta por escrito 5 €, llamada 25 €, videollamada 55 € y asesoría de lactancia 99 €.',
   path: '/consultas/',
   ld: { '@context': 'https://schema.org', '@type': 'Service', name: 'Consultas con profesionales de Hera', provider: { '@type': 'Organization', name: 'Hera', url: 'https://hera-gine.com' },
     offers: [

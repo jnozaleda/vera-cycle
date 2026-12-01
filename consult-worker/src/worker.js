@@ -43,6 +43,7 @@ const waEur = (request) => (request.cf?.country === 'AR' && PLANS.whatsapp.ar ? 
 import { PLANS, VIDEO_PROS, paymentsOn, createCheckout, sessionStatus, handleWebhook, getBalance, spendCredit, markDay, waCode, isAcomp } from './stripe.js';
 import { handleSerie, handleSerieBaja, sendSerieDue } from './serie.js';
 import { handleChat, handleChatMail, sendChatFollowups, chatRulesPage } from './chat.js';
+import { handleFupPage } from './fupia.js';
 import { newThreadId, relayAddress, parseRelayAddress, sealEmail, openEmail, saveThread, loadThread, parseIncoming, isAutomatic } from './relay.js';
 
 /** Enlaces de amigas: consultas gratis y hasta cuándo (Noza, 20 nov) */
@@ -1023,6 +1024,11 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
       }
       const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Consulta · Hera</title><style>body{margin:0;background:#FAF9F4;color:#2F3631;font:15px/1.5 -apple-system,sans-serif}.w{max-width:720px;margin:0 auto;padding:18px 16px 40px}h1{font:500 26px Georgia,serif;color:#45574C;margin:4px 0 10px}h2{font-size:15px;color:#45574C}table{width:100%;border-collapse:collapse}td{padding:7px 6px;border-bottom:1px solid #E5E1D8;vertical-align:top;word-break:break-word}td:first-child{color:#6E6C67;width:42%}.card{background:#fff;border:1px solid #E5E1D8;border-radius:12px;padding:12px 14px;margin-top:10px}.mute{color:#6E6C67;font-size:13px;margin:0 0 6px}pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 -apple-system,sans-serif;margin:0}input{font:16px -apple-system,sans-serif;padding:10px;border:1px solid #E5E1D8;border-radius:8px;width:12em}button{font:600 15px -apple-system,sans-serif;background:#45574C;color:#fff;border:0;border-radius:8px;padding:10px 14px}a{color:#45574C}</style></head><body><div class="w"><p class="mute"><a href="/panel?k=${k}">← Panel</a></p><h1>Buscar consulta</h1><form method="get" action="/panel/consulta"><input type="hidden" name="k" value="${esc(url.searchParams.get('k') || '')}"><input name="c" value="${esc(id.toUpperCase())}" placeholder="8ADQ77QD" autocapitalize="characters"> <button>Buscar</button></form>${id ? `<h1 style="margin-top:18px">#${esc(id.toUpperCase())}</h1>` : ''}${body}</div></body></html>`;
       return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
+    }
+    // Correo único «Ya puedes preguntar a Hera sin esperar» (fupia.js): lo envía Noza desde el panel
+    if ((request.method === 'GET' || request.method === 'POST') && url.pathname === '/panel/fup-ia') {
+      if (!env.DASH_KEY || url.searchParams.get('k') !== env.DASH_KEY) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
+      return handleFupPage(env, request, url, { PROS, normalizeEmail, openEmail, sendMail, bump });
     }
     // Reglas del chat en castellano (chat-reglas.js), para revisarlas con las profesionales
     if (request.method === 'GET' && url.pathname === '/panel/chat-reglas') {

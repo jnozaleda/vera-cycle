@@ -25,6 +25,8 @@
 .hc-card{border-radius:12px;padding:12px;display:grid;gap:8px;margin-top:10px}.hc-card b{font-size:15px}.hc-card span{font-size:13.5px;color:#4F4E49;line-height:1.4}.hc-mail{background:#DCEBE4}.hc-gate{background:#F6E0E2}
 .hc-card input[type=email]{font:16px Inter,sans-serif;border:1px solid #CFCAC0;border-radius:10px;padding:11px 12px;width:100%;background:#fff;min-height:48px}.hc-card input.bad{border-color:#B3261E}
 .hc-ok{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:12.5px;line-height:1.4;color:#4F4E49;cursor:pointer}.hc-ok input{width:17px;height:17px;margin:1px 0 0;accent-color:#45574C}.hc-ok a{color:#45574C}.hc-ok.bad span{color:#B3261E}
+.hc-ml{margin:8px 0 0;font-size:13.5px;color:#6E6C67}.hc-ml-b{background:none;border:0;padding:0;font:600 13.5px Inter,sans-serif;color:#45574C;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hc-mc{background:#F3F1EA!important;padding:10px!important;gap:6px!important;margin-top:8px!important}.hc-mrow{display:flex;gap:6px}.hc-mrow input{flex:1;min-width:0;font:16px Inter,sans-serif;border:1px solid #CFCAC0;border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}.hc-mrow input.bad{border-color:#B3261E}.hc-mrow .hc-go{min-height:44px;padding:0 14px}
 .hc-x{justify-self:start;background:none;border:0;padding:0;font:13px Inter,sans-serif;color:#6E6C67;text-decoration:underline;cursor:pointer}
 .hc-hand{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #E5E1D8;background:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}.hc-hand img{width:38px;height:38px;border-radius:50%;flex:none;object-fit:cover}.hc-hand span{font-size:13px;line-height:1.35;color:#6E6C67}.hc-hand b{display:block;font-size:15px;color:#45574C}
 .hc-ft{margin:10px 0 0;font-size:12px;color:#8A8A8E;line-height:1.45}.hc-done{background:#DCEBE4;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}.hc-err{color:#B3261E;font-size:13.5px;margin:6px 0 0}`;
@@ -40,8 +42,8 @@
     const hasMail = () => st.mailed || !!ls.get('hera-chat-mail');
     el.innerHTML = `<div class="hc">${ex.length ? `<div class="hc-ex">${ex.map((q) => `<button type="button">${esc(q)}</button>`).join('')}</div>` : ''}<div class="hc-log" aria-live="polite"></div><div class="hc-extra"></div>
 <form class="hc-row"><label class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tu duda</label><textarea maxlength="600" placeholder="Escribe tu duda…" enterkeyhint="send"></textarea><button type="submit">Enviar</button></form>
-<p class="hc-err" hidden></p><p class="hc-ft">Respuesta automática a partir de las guías de Hera: no es un diagnóstico. Si es urgente, llama al 112. No guardamos tu pregunta.</p></div>`;
-    const log = el.querySelector('.hc-log'), extra = el.querySelector('.hc-extra'), form = el.querySelector('.hc-row'), ta = form.querySelector('textarea'), btn = form.querySelector('button'), errEl = el.querySelector('.hc-err'), exEl = el.querySelector('.hc-ex');
+<div class="hc-tail"></div><p class="hc-err" hidden></p><p class="hc-ft">Respuesta automática a partir de las guías de Hera: no es un diagnóstico. Si es urgente, llama al 112. No guardamos tu pregunta.</p></div>`;
+    const log = el.querySelector('.hc-log'), extra = el.querySelector('.hc-extra'), form = el.querySelector('.hc-row'), ta = form.querySelector('textarea'), btn = form.querySelector('button'), errEl = el.querySelector('.hc-err'), exEl = el.querySelector('.hc-ex'), tail = el.querySelector('.hc-tail');
     const bubble = (x) => {
       const u = `<div class="hc-u">${esc(x.q)}</div>`;
       if (!x.a) return u;
@@ -51,6 +53,10 @@
     };
     const handBtn = () => { const p = st.pro || 'gineco'; return `<button type="button" class="hc-hand"><img src="/portada/equipo/${IMG[p]}.jpg?v=3" alt="" width="38" height="38"><span><b>Que me lo responda ${NAME[p]}</b>Le pasamos esta conversación. Si es algo rápido, gratis; la respuesta completa, 5 €.</span></button>`; };
     const mailCard = (gate) => `<div class="hc-card ${gate ? 'hc-gate' : 'hc-mail'}"><b>${gate ? 'Para seguir, déjanos tu correo' : '¿Te lo mandamos al correo?'}</b><span>${gate ? 'Te mandamos la conversación y puedes seguir preguntando.' : 'Para tenerlo a mano. En 2 días te preguntamos una sola vez qué tal.'}</span><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label><button type="button" class="hc-go">${gate ? 'Seguir' : 'Enviármelo'}</button>${gate ? '' : '<button type="button" class="hc-x">Ahora no</button>'}</div>`;
+    // Correo, versión compacta (1 dic, Noza): una línea bajo la caja de escribir; el correo y la casilla solo al pulsarla
+    const mailLine = () => (st.mailOpen
+      ? `<div class="hc-mc hc-card"><div class="hc-mrow"><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><button type="button" class="hc-go">Mandar</button></div><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label></div>`
+      : '<p class="hc-ml">¿Te lo mandamos al correo? <button type="button" class="hc-ml-b">Enviármelo</button></p>');
     const render = () => {
       log.innerHTML = st.convo.map(bubble).join('');
       if (exEl) exEl.hidden = st.convo.length > 0;
@@ -60,9 +66,9 @@
       let h = '';
       if (asked && st.mailed) h += '<p class="hc-done">Te hemos mandado la conversación al correo.</p>';
       if (gate) h += mailCard(true);
-      else if (asked && !hasMail() && !st.mailDismissed) h += mailCard(false);
       if (asked && st.convo.some((x) => x.a && x.kind !== 'offtopic')) h += handBtn();
       extra.innerHTML = h;
+      tail.innerHTML = asked && !gate && !hasMail() ? mailLine() : '';
       wire();
     };
     function wire() {
@@ -73,8 +79,8 @@
         ls.set('hera-ask-prefill', JSON.stringify({ text: txt.slice(0, 1800), at: Date.now() }));
         location.href = `/?web=1&desde=chat#preguntar-${p}`;
       });
-      extra.querySelector('.hc-x')?.addEventListener('click', () => { st.mailDismissed = true; save(); render(); });
-      const card = extra.querySelector('.hc-card');
+      tail.querySelector('.hc-ml-b')?.addEventListener('click', () => { st.mailOpen = true; save(); render(); hit('clic:chat_correo'); tail.querySelector('input[type=email]')?.focus(); });
+      const card = extra.querySelector('.hc-card') || tail.querySelector('.hc-card');
       if (!card) return;
       const mail = card.querySelector('input[type=email]'), ok = card.querySelector('.hc-ok input'), go = card.querySelector('.hc-go');
       ok.addEventListener('change', () => ok.closest('.hc-ok').classList.remove('bad'));

@@ -116,7 +116,7 @@ export const EVENTS = {
 
 const VALUE_LABEL = {
   bf: 'Black Friday 1 €', gratis: 'la de siempre (2 gratis)', bf1: 'consulta Black Friday (1 €)', prio: 'consulta prioritaria (29 €)', prio29: 'consulta prioritaria (29 €)',
-  ig_marina: 'Instagram de Marina', reddit_gonzalo: 'Reddit de Gonzalo', x4d: 'enlace de Gonzalo', p9t: 'enlace de Lucía', q7m: 'enlace de Maite', g8w: 'grupo de Maite', k2v: 'enlace de Noza',
+  ig_hera: 'Instagram de Hera', ig_marina: 'Instagram de Marina', reddit_gonzalo: 'Reddit de Gonzalo', x4d: 'enlace de Gonzalo', p9t: 'enlace de Lucía', q7m: 'enlace de Maite', g8w: 'grupo de Maite', k2v: 'enlace de Noza',
   pregnancy: 'embarazo', postpartum: 'posparto', cycle: 'ciclo', regular: 'regular', irregular: 'irregular',
   parto: 'fecha de parto', peso: 'peso en el embarazo', ovulacion: 'ovulación', suelta: 'consulta suelta', bono: 'bono de 5', mensual: 'ilimitado mensual', video: 'videollamada de 30 min', lactancia: 'asesoría de lactancia', gineco: 'Gonzalo', matrona: 'Marina', pediatra: 'Lucía', prueba: 'prueba', rapido: 'en menos de 5 s sin escribir', sin_escribir: 'sin escribir', cabecera: 'desde el botón de arriba', barra: 'desde la barra', tema: 'desde un tema', dudas: 'desde Dudas', ajustes: 'desde Ajustes', web: 'desde la web', respuesta: 'desde una respuesta', app: 'desde la app', medias: 'desde el correo de pago a medias',
   today: 'Hoy', diary: 'Diario', care: 'Cuidados', guide: 'Dudas', trends: 'Patrones', baby: 'Tu bebé', tu: 'Tú', bebe: 'Tu bebé',
@@ -142,9 +142,9 @@ export function deviceText(d) {
   return `${DEVICE_LABEL[p] || p} · ${m === 'app' ? 'app instalada' : 'navegador'}`;
 }
 // Noza, 20 nov: sin avisos al momento por el uso de la app (instalar, ciclo, fechas…); sí por visitas de los enlaces propios
-export const OWN_LINKS = new Set(['ig_marina', 'reddit_gonzalo', 'x4d', 'p9t', 'q7m', 'k2v']);
+export const OWN_LINKS = new Set(['ig_hera', 'ig_marina', 'reddit_gonzalo', 'x4d', 'p9t', 'q7m', 'k2v']);
 // Nombre legible de nuestros enlaces (asunto de la copia del equipo, correo a la profesional y avisos)
-export const LINK_NAME = { fup_ia: 'correo «Ya puedes preguntar a Hera»', ig_marina: 'Instagram de Marina', reddit_gonzalo: 'Reddit de Gonzalo', x4d: 'enlace de Gonzalo', p9t: 'enlace de Lucía', q7m: 'enlace de Maite', g8w: 'grupo de Maite', k2v: 'enlace de Noza', lidia: 'enlace de Lidia', jaime: 'enlace de Jaime', atempocare: 'clínica atempocare' };
+export const LINK_NAME = { ig_hera: 'Instagram de Hera', fup_ia: 'correo «Ya puedes preguntar a Hera»', ig_marina: 'Instagram de Marina', reddit_gonzalo: 'Reddit de Gonzalo', x4d: 'enlace de Gonzalo', p9t: 'enlace de Lucía', q7m: 'enlace de Maite', g8w: 'grupo de Maite', k2v: 'enlace de Noza', lidia: 'enlace de Lidia', jaime: 'enlace de Jaime', atempocare: 'clínica atempocare' };
 const isImmediate = (e) => {
   const [name, value] = String(e).split(':');
   if (name === 'via_visita') return false; // Noza, 20 nov: sin aviso por visitas de los enlaces (las consultas lo dicen en el asunto)

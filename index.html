@@ -179,6 +179,10 @@ html.et .pagobox { padding: 14px; }
 .qopen .ph { flex: 1; min-width: 0; font-size: 15.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qopen .ic { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 40px; border-radius: 9px; background: var(--plum); color: #fff; }
 .qopen:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.pros { margin: 26px 0 0; text-align: left; } .pros h3 { font: 400 24px/1.15 Newsreader, Georgia, serif; color: var(--plum); margin: 0 0 4px; text-wrap: balance; } .pros .ps { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.pro-o { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; color: var(--ink); text-decoration: none; font: inherit; text-align: left; cursor: pointer; }
+.pro-o:hover { border-color: #CFCAC0; } .pro-o .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--sage); display: grid; place-items: center; color: var(--plum); } .pro-o b { display: block; font-size: 15.5px; } .pro-o small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; } .pro-o em { font-style: normal; font-weight: 600; color: var(--plum); white-space: nowrap; font-size: 14.5px; }
+.pros-all { margin: 6px 0 0; }
 .qchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
 .qchips button { font: 13px Inter, sans-serif; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; background: var(--ivory); color: var(--plum); cursor: pointer; text-align: left; }
 .qchips button:hover { border-color: #CFCAC0; }
@@ -997,13 +1001,14 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
         <h2 class="qh" id="ask-h">¿Tienes una duda?</h2>
         <p class="lead chat-lead mv-in mv-d2">Escríbela como se la contarías a tu matrona. Te respondemos al momento con las guías de Hera y, si lo necesitas, te pasamos con Gonzalo, Marina o Lucía.</p>
         <button type="button" class="qopen" id="chat-open" aria-haspopup="dialog" aria-controls="chat-sheet" data-cta="clic:chat_caja"><span class="ph">Escribe tu duda…</span><span class="ic" aria-hidden="true">↑</span></button>
-        <div class="qchips">
-          <button type="button" data-q="¿Puedo comer jamón estando embarazada?" data-cta="clic:chat_ejemplo_seccion">¿Puedo comer jamón?</button>
-          <button type="button" data-q="¿Cuánto dura el sangrado después del parto?" data-cta="clic:chat_ejemplo_seccion">¿Cuánto dura el sangrado?</button>
-          <button type="button" data-q="Mi hijo de 4 años tiene fiebre, ¿cuándo voy al pediatra?" data-cta="clic:chat_ejemplo_seccion">¿Y si mi hijo tiene fiebre?</button>
-        </div>
         <p class="qfoot">Gratis · sin registro · no es un diagnóstico</p>
       </div>
+      <!-- Opciones de pago a la vista (Noza, 2 dic): las mismas de «Con tu profesional», con su precio de hoy -->
+      <div class="pros"><h3>¿Prefieres que te atienda una profesional?</h3><p class="ps">Gonzalo, ginecólogo · Marina, matrona · Lucía, pediatra (0 a 14 años)</p>
+        <button type="button" class="pro-o" id="pro-escrito" data-cta="clic:pros_escrito"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span><b>Por escrito</b><small>Te contesta en menos de 24 h. Enviarla es gratis; si hace falta más, 5 €.</small></span><em>5 €</em></button>
+        <a class="pro-o" href="consultas/#una-vez" data-cta="clic:pros_llamada"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span><b>Llamada o vídeo</b><small>15 min por teléfono o 30 min por vídeo, sin esperas.</small></span><em>desde 25 €</em></a>
+        <a class="pro-o" href="consultas/#seguimiento" data-cta="clic:pros_acompanamiento"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M21 4v5h-5"/></svg></span><span><b>Acompañamiento</b><small>Tus dudas sin límite por WhatsApp o correo, durante 3 meses.</small></span><em>49 €</em></a>
+        <p class="pros-all"><a class="pill" href="consultas/" data-cta="clic:pros_todas">Ver todas las opciones y precios <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
       <!-- Guías (1 dic): «O explora por etapa» con el círculo de siempre; la lista la sincroniza tools/build-menu.mjs -->
       <div class="explore"><p class="ex-h">O explora por etapa</p>
     <div class="lifering" aria-hidden="true">
@@ -1447,6 +1452,8 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
       const c = sb.querySelector('input[name="etapa"]:checked'); if (c && c.closest('.sopt') && getComputedStyle(c.closest('.sopt')).display === 'none') { c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); }
       if (on) { try { if (localStorage.getItem('hera-equipo') !== '1') fetch(API + '/hit', { method: 'POST', body: JSON.stringify({ e: 'clic:para_' + v }), keepalive: true }).catch(() => {}); } catch (e) {} }
     })); }
+  // «Por escrito» del bloque de profesionales: abre el formulario de consulta de siempre
+  document.getElementById('pro-escrito')?.addEventListener('click', () => { const c = document.getElementById('consulta'); c?.classList.add('ask-open'); const w = c?.querySelector('.askwrap'); w?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => w?.querySelector('textarea')?.focus({ preventScroll: true }), 400); });
   window.heraAskExtra = () => ({ ...adSrc(), ...abSrc(), ...refSrc(), ...viaSrc() });
   if (PRIO) {
     if (!PARTNER) hit('ab_visita:prio');

@@ -81,12 +81,14 @@ const ACB = {
   bebe: { ey: 'Gratis en tu correo', h: 'Recibe los primeros meses de tu bebé', team: [['pediatra', 'Lucía', 'pediatra'], ['matrona', 'Marina', 'matrona']], l: ['Cada semana los primeros 3 meses; luego, una vez al mes', 'Sueño, tomas, llanto, piel y desarrollo', 'Cuándo es normal y cuándo hay que consultar'], ok: 'el primer correo' },
   menopausia: { ey: 'Gratis en tu correo', h: 'Entiende tu menopausia en 8 semanas', team: [['gineco', 'Gonzalo', 'ginecólogo']], l: ['Un tema cada semana: sofocos, sueño, regla, ánimo, huesos e intimidad', 'Qué ayuda y cuándo consultar', 'Con Gonzalo, ginecólogo'], ok: 'la bienvenida' },
   fertilidad: { ey: 'Gratis en tu correo', h: 'Busca el embarazo con información clara', team: [['gineco', 'Gonzalo', 'ginecólogo']], l: ['8 semanas, un tema cada semana, empezando por el que elijas', 'Días fértiles, cuándo consultar, pruebas y hábitos que ayudan', 'Con Gonzalo, ginecólogo'], ok: 'la bienvenida' },
+  ninos: { ey: 'Gratis en tu correo', h: 'Cada semana, lo importante para su edad', team: [['pediatra', 'Lucía', 'pediatra']], l: ['6 semanas, un correo cada semana para su edad', 'Comida, sueño, desarrollo, pantallas y cuándo consultar', 'Con Lucía, pediatra'], ok: 'el primer correo' },
 };
 export const acompBox = (from, etapa = 'embarazo', preset = 0) => {
   const c = ACB[etapa];
   const field = etapa === 'embarazo'
     ? `<label class="q" for="acb-sem">¿En qué semana estás?</label><select id="acb-sem"><option value="">Elige tu semana</option><option value="4">Menos de 5 semanas</option>${Array.from({ length: 36 }, (_, i) => i + 5).map((w) => `<option value="${w}"${w === preset ? ' selected' : ''}>Semana ${w}</option>`).join('')}</select>`
     : etapa === 'bebe' ? '<label class="q" for="acb-nac">¿Cuándo nació?</label><input id="acb-nac" type="date">'
+      : etapa === 'ninos' ? `<p class="q">¿Qué edad tiene?</p><div class="ch" role="radiogroup">${[['bebe', 'Menos de 1 año'], ['n1', '1 a 3 años'], ['n3', '3 a 6 años'], ['n6', '6 a 10 años'], ['n10', '10 a 14 años']].map(([v, t]) => `<label><input type="radio" name="edad" value="${v}"${v === 'n3' ? ' checked' : ''}>${t}</label>`).join('')}</div><div class="acb-nac" hidden><label class="q" for="acb-nac">¿Cuándo nació?</label><input id="acb-nac" type="date"></div>`
       : etapa === 'fertilidad' ? `<p class="q">Elige por dónde empezar <span class="qo">opcional</span></p><div class="ch ch8" role="radiogroup">${FERT.map((t, i) => `<label><input type="radio" name="tema" value="${t.key}"${i === 0 ? ' checked' : ''}>${esc(t.label)}</label>`).join('')}</div>`
         : `<p class="q">Elige lo que más te preocupa <span class="qo">opcional</span></p><div class="ch" role="radiogroup">${[['sofocos', 'Sofocos'], ['sueno', 'Sueño'], ['regla', 'Regla irregular'], ['animo', 'Ánimo']].map(([v, t], i) => `<label><input type="radio" name="tema" value="${v}"${i === 0 ? ' checked' : ''}>${t}</label>`).join('')}</div>`;
   return `<style>.acb{background:#fff;border:1px solid #D9D3C3;border-radius:14px;padding:16px 18px;margin:0 0 6px}.acb .aey{margin:0 0 4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#45574C;font-weight:600}.acb h2{font-size:25px;line-height:1.15;margin:0 0 12px}
@@ -110,16 +112,17 @@ if(nac){const d=new Date();nac.max=d.toISOString().slice(0,10);d.setDate(d.getDa
 if('IntersectionObserver' in window){const io=new IntersectionObserver((es)=>{if(es.some((x)=>x.isIntersecting)){h('acomp_caja_vista');io.disconnect()}},{threshold:.4});io.observe(box)}
 try{const s=localStorage.getItem('hera-ask-email');if(s)m.value=s}catch(e){}
 const bad=(el,t)=>{n.classList.add('err');n.textContent=t;if(el){el.classList.add('bad');el.focus&&el.focus()}};
-f.addEventListener('change',(ev)=>{ev.target.classList.remove('bad');if(ev.target===ok)ok.closest('.ok2').classList.remove('bad')});
+f.addEventListener('change',(ev)=>{if(ev.target.name==='edad'){const w=f.querySelector('.acb-nac');if(w)w.hidden=ev.target.value!=='bebe'}ev.target.classList.remove('bad');if(ev.target===ok)ok.closest('.ok2').classList.remove('bad')});
 f.addEventListener('submit',async(ev)=>{ev.preventDefault();n.classList.remove('err');let ref='';
 if(et==='embarazo'){ref=sel.value;if(!ref)return bad(sel,'Elige en qué semana estás.')}
 if(et==='bebe'){ref=nac.value;if(!ref)return bad(nac,'Escribe cuándo nació tu bebé.');if(ref>nac.max)return bad(nac,'Si aún no ha nacido, apúntate a Embarazo.');if(ref<nac.min)return bad(nac,'Estos correos son para el primer año del bebé.')}
 if(et==='menopausia')ref=(f.querySelector('input[name=tema]:checked')||{}).value||'sofocos';
+let ete=et;if(et==='ninos'){const e=(f.querySelector('input[name=edad]:checked')||{}).value||'n3';if(e==='bebe'){ete='bebe';ref=nac.value;if(!ref)return bad(nac,'Escribe cuándo nació tu bebé.');if(ref>nac.max)return bad(nac,'Si aún no ha nacido, apúntate a Embarazo.');if(ref<nac.min)return bad(nac,'Si tiene más de 1 año, elige su edad.')}else ref=e}
 if(et==='fertilidad')ref=(f.querySelector('input[name=tema]:checked')||{}).value||${JSON.stringify(FERT[0].key)};
 const v=m.value.trim();if(!/^[^\\s@<>()",;]+@[^\\s@<>()",;]+\\.[a-z]{2,24}$/i.test(v))return bad(m,'Escribe tu correo para recibirlo.');
 if(!ok.checked){ok.closest('.ok2').classList.add('bad');return bad(null,'Marca la casilla para poder enviártelos.')}
 b.disabled=true;const q=new URLSearchParams(location.search),ad=/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'')||q.has('gclid');let via='';try{const x=JSON.parse(localStorage.getItem('hera-via')||'null');if(x&&Date.now()-x.at<30*864e5)via=x.v}catch(e){}
-try{if(!off){const r=await fetch(A+'/serie',{method:'POST',body:JSON.stringify({email:v,etapa:et,ref,consent:true,from:f.dataset.from,...(ad?{src:'ads',camp:(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,24)}:via?{via}:{})})});if(!r.ok)throw new Error()}}catch(e){b.disabled=false;return bad(null,'No se ha podido enviar. Inténtalo en un momento.')}
+try{if(!off){const r=await fetch(A+'/serie',{method:'POST',body:JSON.stringify({email:v,etapa:typeof ete!=='undefined'?ete:et,ref,consent:true,from:f.dataset.from,...(ad?{src:'ads',camp:(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,24)}:via?{via}:{})})});if(!r.ok)throw new Error()}}catch(e){b.disabled=false;return bad(null,'No se ha podido enviar. Inténtalo en un momento.')}
 try{localStorage.setItem('hera-ask-email',v)}catch(e){}const p=document.createElement('p');p.className='ok';p.innerHTML='<b>Ya estás dentro.</b> Te acabamos de enviar '+f.dataset.ok+'. Si no lo ves, mira en promociones o spam.';f.replaceWith(p)})})()</script>`;
 };
 

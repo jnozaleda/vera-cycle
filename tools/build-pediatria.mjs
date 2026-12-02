@@ -7,7 +7,7 @@
 // PENDIENTE: el ejemplo de respuesta y las señales de urgencia, revisados por Lucía.
 // Uso: node tools/build-pediatria.mjs
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { SITE, esc, shell } from './web-shell.mjs';
+import { SITE, esc, shell, chatBox, acompBox } from './web-shell.mjs';
 
 const UPDATED = '2026-11-23';
 const ico = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -106,21 +106,13 @@ const CSS = `<style>
 @media(prefers-reduced-motion:reduce){.track .ln,.track .halo{animation:none}.track .dot,.typing{display:none}.letter-q,.letter-a .ph,.letter-s,.stamp{animation:none;opacity:1}}
 </style>`;
 
-const body = `${CSS}<div class="w">
+const body = `${CSS}<style>.p-hero .gchat h2,.p-hero .gchat .gey{display:none}.p-hero .gchat .gsub{display:none}.p-hero .gchat{margin:18px 0 0}#consulta .p-box{max-width:620px}</style><div class="w">
 <div class="p-hero"><div>
-  <p class="ey">Pediatría · Por escrito y sin cita</p>
-  <h1>Pregunta a una pediatra lo que te preocupa de tu hijo</h1>
-  <p class="p-lead">La Dra. Lucía Carrascón lee tu duda y te contesta <span id="p-plazo">en menos de 24 h</span>. <span id="p-precio">Si es algo rápido, gratis; si necesita una respuesta completa, 5 €.</span></p>
+  <p class="ey">Niños · De 0 a 14 años</p>
+  <h1>Lo que le pasa a tu hijo, con su pediatra</h1>
+  <p class="p-lead">Pregúntale al momento a las guías de Lucía y, si lo necesitas, que ella vea su caso por escrito en menos de 24 h. Bebés y niños hasta los 14 años.</p>
   <div class="p-doc"><img src="/portada/equipo/lucia-grande.jpg" alt="" width="84" height="84"><span><b>Dra. Lucía Carrascón</b><span>Pediatra de 0 a 14 años · Hospital Gregorio Marañón</span><span>Más de 15 años con bebés y niños · Colegiada</span></span></div>
-  <div class="p-box" id="duda">
-    <label for="p-ta">¿Qué le pasa?</label>
-    <textarea id="p-ta" maxlength="1800" placeholder="Cuéntalo como en la consulta: edad, qué le pasa y desde cuándo."></textarea>
-    <div class="p-chips" aria-label="Para empezar">${CHIPS.map(([t, v]) => `<button type="button" data-chip="${esc(v)}">${esc(t)}</button>`).join('')}</div>
-    <a class="p-go" id="p-go" href="/#preguntar-pediatra">Enviar mi duda <span id="p-go-p">gratis</span></a>
-    <p class="p-fine">${LOCK}Solo la lee Lucía · Si no te sirve, te devolvemos el dinero</p>
-  </div>
-  <div class="route" aria-label="Cómo funciona"><div class="track" aria-hidden="true"><span class="ln"></span><span class="st"></span><span class="st s2"></span><span class="halo"></span><span class="st s3"></span><span class="dot"></span></div>
-    <div class="lb"><div><b>1. Envías tu duda</b>sin registro</div><div><b>2. Lucía te contesta</b><span id="p-r2">en menos de 24 h</span></div><div><b>3. Si hace falta más</b><span id="p-r3">5 €</span></div></div></div>
+  ${chatBox('ninos', ['Mi hijo de 4 años tiene fiebre, ¿cuándo voy al pediatra?', 'Mi bebé llora mucho por la tarde, ¿son cólicos?', 'Mi hija tiene tos desde hace una semana'])}
 </div>
 <div class="p-side">
   <p class="p-tag">Ejemplo orientativo</p>
@@ -134,12 +126,23 @@ const body = `${CSS}<div class="w">
   <p class="note2">Personal, escrita para tu hijo, con qué hacer y cuándo ir a consulta. Si te queda algo, contestas al mismo correo.</p>
 </div></div>
 
+<section class="p-blk" id="correos">${acompBox('ninos', 'ninos')}</section>
 <section class="p-blk"><h2>Cuándo no esperar a la respuesta</h2><p class="p-sub" id="p-urg-t">Hera no atiende urgencias. Si pasa algo de esto, llama al 112 o ve a urgencias.</p>
 <ul class="p-urg">${URG.map(([d, t]) => `<li><span>${ico(d)}</span>${esc(t)}</li>`).join('')}</ul></section>
 
 <section class="p-blk"><h2>Guías para el día a día</h2><p class="p-sub">Lo que suele ser normal, cuándo consultar y cuándo ir a urgencias.</p>
 <div class="p-gl">${GUIAS.map(([s, t]) => `<a href="/guias/${s}/">${esc(t)}${CHEV}</a>`).join('')}</div></section>
 
+<section class="p-blk" id="consulta"><h2>¿Prefieres que Lucía vea su caso?</h2><p class="p-sub">La Dra. Lucía Carrascón lee tu duda y te contesta <span id="p-plazo">en menos de 24 h</span>. <span id="p-precio">Si es algo rápido, gratis; si necesita una respuesta completa, 5 €.</span></p>
+  <div class="p-box" id="duda">
+    <label for="p-ta">¿Qué le pasa?</label>
+    <textarea id="p-ta" maxlength="1800" placeholder="Cuéntalo como en la consulta: edad, qué le pasa y desde cuándo."></textarea>
+    <div class="p-chips" aria-label="Para empezar">${CHIPS.map(([t, v]) => `<button type="button" data-chip="${esc(v)}">${esc(t)}</button>`).join('')}</div>
+    <a class="p-go" id="p-go" href="/#preguntar-pediatra">Enviar mi duda <span id="p-go-p">gratis</span></a>
+    <p class="p-fine">${LOCK}Solo la lee Lucía · Si no te sirve, te devolvemos el dinero</p>
+  </div>
+  <div class="route" aria-label="Cómo funciona"><div class="track" aria-hidden="true"><span class="ln"></span><span class="st"></span><span class="st s2"></span><span class="halo"></span><span class="st s3"></span><span class="dot"></span></div>
+    <div class="lb"><div><b>1. Envías tu duda</b>sin registro</div><div><b>2. Lucía te contesta</b><span id="p-r2">en menos de 24 h</span></div><div><b>3. Si hace falta más</b><span id="p-r3">5 €</span></div></div></div></section>
 <section class="p-blk"><div class="p-price"><span><b id="p-pb">Dudas rápidas, gratis · respuesta completa, 5 €</b>Lucía la lee y te contesta; solo pagas si necesita una respuesta completa y la quieres, por escrito y con lo que te quede por preguntar. Si no te sirve, te devolvemos el dinero.</span><a href="/#preguntar-pediatra" data-hit="precio">Pregunta a Lucía</a></div>
 <p class="p-other"><span class="p-fc"><img src="/portada/equipo/gonzalo.jpg?v=2" alt="" width="32" height="32" loading="lazy"><img src="/portada/equipo/marina.jpg?v=2" alt="" width="32" height="32" loading="lazy"></span><span>¿La duda es tuya, del embarazo o la lactancia? <a href="/" data-hit="otra_profesional">Pregunta a Gonzalo o a Marina</a></span></p></section>
 </div>
@@ -168,10 +171,12 @@ let latam=false;try{if(/_latam$/.test((new URLSearchParams(location.search).get(
 if(latam)$('p-urg-t').textContent='Hera no atiende urgencias. Si pasa algo de esto, llama al número de emergencias de tu país (911 en México, 107 en Argentina, 131 en Chile, 123 en Colombia) o ve a urgencias.';
 })()</script>`;
 
-const desc = 'Pregunta a una pediatra por escrito y sin cita: la Dra. Lucía Carrascón responde tus dudas sobre la fiebre, los cólicos, la alimentación, el sueño o la piel de tu bebé o tu hijo.';
+const desc = 'Niños de 0 a 14 años: pregunta al momento y, si lo necesitas, la Dra. Lucía Carrascón, pediatra, responde por escrito y sin cita la Dra. Lucía Carrascón responde tus dudas sobre la fiebre, los cólicos, la alimentación, el sueño o la piel de tu bebé o tu hijo.';
 const ld = { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: 'Pediatra online: pregunta por escrito y sin cita', inLanguage: 'es-ES', url: `${SITE}/pediatria/`, dateModified: UPDATED, specialty: 'Pediatric' };
 mkdirSync('pediatria', { recursive: true });
-writeFileSync('pediatria/index.html', shell({ title: 'Pediatra online por escrito y sin cita · Hera', desc, path: '/pediatria/', ld, body }));
+writeFileSync('pediatria/index.html', shell({ title: 'Niños: tu pediatra online, por escrito y sin cita · Hera', desc, path: '/pediatria/', ld, body }));
 let sm = readFileSync('sitemap.xml', 'utf8');
 if (!sm.includes(`${SITE}/pediatria/`)) writeFileSync('sitemap.xml', sm.replace('</urlset>', `  <url><loc>${SITE}/pediatria/</loc><lastmod>${UPDATED}</lastmod></url>\n</urlset>`));
-console.log('pediatria/index.html');
+mkdirSync('ninos', { recursive: true });
+writeFileSync('ninos/index.html', `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Niños · Hera</title><link rel="canonical" href="${SITE}/pediatria/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/pediatria/"><script>location.replace('/pediatria/'+location.search+location.hash)</script></head><body><a href="/pediatria/">Niños · Hera</a></body></html>\n`);
+console.log('pediatria/index.html, ninos/index.html (redirige)');

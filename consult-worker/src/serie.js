@@ -261,7 +261,7 @@ export async function handleSerie(env, body, deps) {
   const h = (await deps.hmac(env.HASH_SALT, `${etapa}:${norm}`)).slice(0, 24);
   const id = [...crypto.getRandomValues(new Uint8Array(9))].map((b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14);
   const src0 = body.src === 'ads' ? `anuncio${body.camp ? `:${String(body.camp).slice(0, 24)}` : ''}` : /^[a-z0-9_]{1,20}$/.test(String(body.via || '')) ? `via:${body.via}` : '';
-  const from = /^(portada|guia:[a-z0-9-]{1,60}|semana:\d{1,2}|bebe:\d{1,2}|menopausia|fertilidad)$/.test(String(body.from || '')) ? body.from : '';
+  const from = /^(portada|guia:[a-z0-9-]{1,60}|semana:\d{1,2}|bebe:\d{1,2}|menopausia|fertilidad|ninos)$/.test(String(body.from || '')) ? body.from : '';
   const src = [src0, from].filter(Boolean).join(' · ');
   const row = { id, ts: now, etapa, h, u: await deps.sealEmail(env, norm), ref, anchor, idx: 0, next_at: now, last_ts: null, src, intro_at: enabled(env, etapa) ? nextMadrid9(now) : 0 };
   const r = await env.DB.prepare('INSERT OR IGNORE INTO serie (id, ts, etapa, h, u, ref, anchor, idx, next_at, last_ts, src, intro_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)')

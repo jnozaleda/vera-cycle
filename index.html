@@ -105,6 +105,12 @@ h3 { font-size: 21px; line-height: 1.2; margin: 0 0 6px; }
 .tier:has(input:checked) { border-color: var(--plum); background: #fff; box-shadow: 0 0 0 2px var(--plum) inset; }
 .tier:has(input:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
 .stagebox.reservada .stiers { display: none; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EFECE4; border-radius: 12px; padding: 4px; margin: 14px auto 12px; max-width: 520px; width: 100%; }
+.seg button { font: 600 15px Inter, system-ui, sans-serif; color: #4F4E49; background: none; border: 0; border-radius: 9px; padding: 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--plum); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.seg button:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+#stagebox.f-ti .sopt:has(input[value="ninos"]), #stagebox.f-hijos .sopt:has(input[value="embarazo"]), #stagebox.f-hijos .sopt:has(input[value="menopausia"]), #stagebox.f-hijos .sopt:has(input[value="fertilidad"]) { display: none; }
+#stagebox.f-ti .sopt:has(input[value="bebe"]) { grid-column: auto; flex-direction: column; } #stagebox.f-hijos .sopt:last-child { grid-column: auto; flex-direction: column; text-align: center; gap: 6px; }
 .sopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .sopt:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 12px; text-align: left; }
 .sopt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 12px 6px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--ivory); }
 .sopt input { position: absolute; opacity: 0; pointer-events: none; }
@@ -963,6 +969,8 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
       <h1 class="mv-in mv-d1 et-hide">Contigo toda la etapa.</h1>
       <p class="plead mv-in mv-d2 et-hide">Cada semana, gratis en tu correo: lo que te pasa a ti o a tus hijos, qué es normal y qué toca. Con tu ginecólogo, tu matrona y tu pediatra.</p>
       <!-- Acompañamiento gratis por correo (28 nov): etapa → su dato → correo y permiso → /serie. De pago, debajo (#pago → /reserva) -->
+      <!-- Para ti / Para tus hijos (Noza y Lucía, 2 dic): filtran la tarjeta de etapas; sin elegir, se ve todo -->
+      <div class="seg et-hide" role="group" aria-label="Para quién"><button type="button" data-seg="ti" aria-pressed="false">Para ti</button><button type="button" data-seg="hijos" aria-pressed="false">Para tus hijos</button></div>
       <form class="stagebox" id="stagebox" novalidate>
         <p class="sbx-q et-hide">¿En qué etapa estás?</p>
         <!-- menu:sopts --><div class="sopts et-hide" role="radiogroup" aria-label="Tu etapa"><label class="sopt"><input type="radio" name="etapa" value="embarazo"><span class="sopt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 21v-5l-1-4a4 4 0 0 1 4-4c2.5 0 4.5 2 4.5 4.5S14.5 17 12.5 17H12v4"/></svg></span><span class="sopt-t"><b>Embarazo</b><small>Semana a semana</small></span></label><label class="sopt"><input type="radio" name="etapa" value="bebe"><span class="sopt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM9.5 8.5h.01M14.5 8.5h.01M10 11c.6.6 1.3.9 2 .9s1.4-.3 2-.9M6 20c1.2-2.5 3.4-4 6-4s4.8 1.5 6 4"/></svg></span><span class="sopt-t"><b>Bebé</b><small>El primer año</small></span></label><label class="sopt"><input type="radio" name="etapa" value="menopausia"><span class="sopt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><span class="sopt-t"><b>Menopausia</b><small>8 semanas, 8 temas</small></span></label><label class="sopt"><input type="radio" name="etapa" value="fertilidad"><span class="sopt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10zM9.5 11.5h.01M14.5 11.5h.01M10 14c.6.6 1.3.9 2 .9s1.4-.3 2-.9"/></svg></span><span class="sopt-t"><b>Buscando embarazo</b><small>8 semanas, 8 temas</small></span></label><label class="sopt"><input type="radio" name="etapa" value="ninos"><span class="sopt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 21v-5.5L6 12.5M16 21v-5.5l2-3M8.5 11.5h7l.5 4h-8z"/></svg></span><span class="sopt-t"><b>Niños</b><small>De 1 a 14 años</small></span></label></div><!-- /menu:sopts -->
@@ -1431,6 +1439,16 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     // Con el scroll y el tamaño de la ventana (más fiable que IntersectionObserver en Safari con la ventana partida)
     const chk = () => { const r = sb.getBoundingClientRect(), vh = innerHeight || document.documentElement.clientHeight; const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0); ta.classList.toggle('off', seen > Math.min(r.height, vh) * 0.25); };
     if (ta && sb) { chk(); addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); addEventListener('load', chk); } }
+  // Para ti / Para tus hijos: filtran la tarjeta de etapas (tocar otra vez el mismo botón quita el filtro)
+  { const sb = document.getElementById('stagebox'), q = sb && sb.querySelector('.sbx-q'), q0 = q ? q.textContent : '';
+    document.querySelectorAll('[data-seg]').forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true', v = b.dataset.seg;
+      document.querySelectorAll('[data-seg]').forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+      sb.classList.toggle('f-ti', on && v === 'ti'); sb.classList.toggle('f-hijos', on && v === 'hijos');
+      if (q) q.textContent = on && v === 'hijos' ? '¿Qué edad tiene?' : q0;
+      const c = sb.querySelector('input[name="etapa"]:checked'); if (c && c.closest('.sopt') && getComputedStyle(c.closest('.sopt')).display === 'none') { c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (on) { try { if (localStorage.getItem('hera-equipo') !== '1') fetch(API + '/hit', { method: 'POST', body: JSON.stringify({ e: 'clic:para_' + v }), keepalive: true }).catch(() => {}); } catch (e) {} }
+    })); }
   window.heraAskExtra = () => ({ ...adSrc(), ...abSrc(), ...refSrc(), ...viaSrc() });
   if (PRIO) {
     if (!PARTNER) hit('ab_visita:prio');

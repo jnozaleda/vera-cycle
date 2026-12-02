@@ -168,7 +168,7 @@ export async function handleChat(env, request, body, deps) {
   const n = Number(await env.KV.get(key)) || 0;
   if (n >= AJUSTES.preguntasAlDia && !team) return { status: 429, body: { error: 'limit' } };
   await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
-  const from = /^(portada|pregunta|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
+  const from = /^(portada|pregunta|ninos|guia:[a-z0-9-]{1,60})$/.test(String(body.from || '')) ? body.from : '';
   const via = /^[a-z0-9_]{1,20}$/.test(String(body.via || '')) ? body.via : ''; // enlace propio del que vino (p. ej. fup_ia, el correo)
   let r = dummyAnswer(q, from);
   // Con IA (CHAT_AI = "1"): solo cuando las reglas dejan responder (no alarma, no dosis/resultados); si no hay guía clara, la IA

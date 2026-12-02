@@ -165,6 +165,55 @@ html.et .pagobox { padding: 14px; }
 .pagobox.reservada .stiers, .pagobox.reservada #pago-mail, .pagobox.reservada .pg-go, .pagobox.reservada .pg-n { display: none; }
 .stagebox.apuntada > :not(.sbx-ok) { display: none !important; }
 .hchat { max-width: 620px; margin: 18px auto 0; }
+/* Chat de la portada (2 dic, Noza: opción A): bloque con caja que abre una hoja desde abajo */
+.qintro { max-width: 620px; margin: 0 auto; text-align: left; }
+.qtag { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px; font: 600 11px Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #8C4A57; background: var(--rose); border-radius: 999px; padding: 5px 10px; }
+.qtag i { width: 6px; height: 6px; border-radius: 50%; background: #B3566B; box-shadow: 0 0 0 3px rgba(179,86,107,.16); }
+.qopen { display: flex; align-items: center; gap: 8px; width: 100%; margin: 14px 0 0; padding: 6px 6px 6px 14px; border: 1px solid #CFCAC0; border-radius: 12px; background: #fff; text-align: left; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 1px 0 rgba(47,54,49,.04); }
+.qopen .ph { flex: 1; min-width: 0; font-size: 15.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qopen .ic { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 40px; border-radius: 9px; background: var(--plum); color: #fff; }
+.qopen:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.qchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.qchips button { font: 13px Inter, sans-serif; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; background: var(--ivory); color: var(--plum); cursor: pointer; text-align: left; }
+.qchips button:hover { border-color: #CFCAC0; }
+.qfoot { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+/* Burbuja fija y hoja del chat */
+.cbtn { position: fixed; right: 16px; bottom: 20px; z-index: 70; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 11px; border: 0; border-radius: 999px; background: var(--plum); color: #fff; box-shadow: 0 10px 24px rgba(69,87,76,.34); cursor: pointer; font: inherit; }
+.cbtn .ic { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.16); flex: 0 0 auto; }
+.cbtn b { display: block; font: 600 14.5px Inter, sans-serif; }
+.cbtn small { display: block; font: 11.5px Inter, sans-serif; opacity: .82; margin-top: 1px; }
+.cbtn:active { transform: scale(.98); }
+html.hm-open .cbtn { display: none; }
+.cveil { position: fixed; inset: 0; z-index: 80; background: rgba(47,54,49,.42); opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.csheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; height: 88vh; height: 88dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--ivory); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 34px rgba(47,54,49,.24); transform: translateY(102%); visibility: hidden; transition: transform .26s cubic-bezier(.2,.8,.2,1), visibility .26s; }
+body.chat-on .cveil { opacity: 1; pointer-events: auto; }
+body.chat-on .csheet { transform: translateY(0); visibility: visible; }
+body.chat-lock { overflow: hidden; }
+.cgrab { width: 42px; height: 4px; border-radius: 4px; background: #D7D2C7; margin: 8px auto 0; flex: 0 0 auto; }
+.chead { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 16px; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+.clogo { font: 600 20px/1 'Newsreader', Georgia, serif; color: var(--plum); }
+.cwho { flex: 1; min-width: 0; }
+.cwho b { display: block; font: 600 14px Inter, sans-serif; color: var(--plum); }
+.cwho span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.cx { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
+.cbody { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+.cbody .hchat { flex: 1; min-width: 0; max-width: none; margin: 0; display: flex; min-height: 0; }
+.cbody .hc { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; padding: 12px 14px 10px; background: transparent; }
+.cbody .hc-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 4px; }
+.cbody .hc:has(.hc-log:empty) .hc-extra { flex: 1 1 auto; }
+/* Con el límite de preguntas, no hay caja que fijar: se puede recorrer todo el chat para leer la conversación y el aviso. */
+.cbody .hc:has(.hc-row[hidden]) { overflow-y: auto; overscroll-behavior: contain; }
+.cbody .hc:has(.hc-row[hidden]) .hc-log { flex: 0 0 auto; overflow: visible; }
+.cbody .hc:has(.hc-row[hidden]) .hc-extra { flex: 0 0 auto; }
+.cbody .hc-a, .cbody .hc-u { font-size: 15px; }
+.cbody .hc-ft, .cbody .hc-ml { color: #6E6C67; }
+@media (prefers-reduced-motion: reduce) { .csheet, .cveil { transition: none; } }
+@media (min-width: 720px) {
+  .csheet { left: 50%; right: auto; bottom: 24px; width: min(620px, 92vw); height: min(720px, 90vh); border-radius: 20px; transform: translate(-50%, 102%); }
+  body.chat-on .csheet { transform: translate(-50%, 0); }
+  .cbtn { right: 24px; bottom: 24px; }
+}
+#consulta.no-ia .qintro { display: none; }
 .explore { max-width: 620px; margin: 26px auto 0; text-align: left; } .ex-h { margin: 0 0 10px; font-weight: 600; font-size: 15px; color: var(--ink); }
 .explore .lifering { margin: 0 0 12px; } .explore .lifering svg { max-width: 260px; }
 .explore .stages-l { display: flex; flex-wrap: wrap; gap: 8px; } .explore .stages-l a { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; text-decoration: none; color: var(--ink); }
@@ -930,12 +979,19 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   <div class="hero hx qhx" id="consulta">
     <div class="dmw d1" aria-hidden="true"><svg width="134" height="134" viewBox="0 0 134 134"><circle cx="41" cy="14" r="1.3" opacity="0.15"/><circle cx="50" cy="14" r="1.3" opacity="0.19"/><circle cx="59" cy="14" r="1.3" opacity="0.25"/><circle cx="68" cy="14" r="1.3" opacity="0.27"/><circle cx="77" cy="14" r="1.3" opacity="0.24"/><circle cx="86" cy="14" r="1.3" opacity="0.18"/><circle cx="95" cy="14" r="1.3" opacity="0.15"/><circle cx="32" cy="23" r="1.3" opacity="0.18"/><circle cx="41" cy="23" r="1.3" opacity="0.32"/><circle cx="50" cy="23" r="1.3" opacity="0.42"/><circle cx="59" cy="23" r="1.3" opacity="0.48"/><circle cx="68" cy="23" r="1.3" opacity="0.50"/><circle cx="77" cy="23" r="1.3" opacity="0.47"/><circle cx="86" cy="23" r="1.3" opacity="0.40"/><circle cx="95" cy="23" r="1.3" opacity="0.29"/><circle cx="104" cy="23" r="1.3" opacity="0.15"/><circle cx="23" cy="32" r="1.3" opacity="0.18"/><circle cx="32" cy="32" r="1.3" opacity="0.36"/><circle cx="41" cy="32" r="1.3" opacity="0.51"/><circle cx="50" cy="32" r="1.3" opacity="0.61"/><circle cx="59" cy="32" r="1.3" opacity="0.66"/><circle cx="68" cy="32" r="1.3" opacity="0.68"/><circle cx="77" cy="32" r="1.3" opacity="0.66"/><circle cx="86" cy="32" r="1.3" opacity="0.59"/><circle cx="95" cy="32" r="1.3" opacity="0.48"/><circle cx="104" cy="32" r="1.3" opacity="0.33"/><circle cx="113" cy="32" r="1.3" opacity="0.15"/><circle cx="14" cy="41" r="1.3" opacity="0.15"/><circle cx="23" cy="41" r="1.3" opacity="0.32"/><circle cx="32" cy="41" r="1.3" opacity="0.51"/><circle cx="41" cy="41" r="1.3" opacity="0.65"/><circle cx="50" cy="41" r="1.3" opacity="0.75"/><circle cx="59" cy="41" r="1.3" opacity="0.81"/><circle cx="68" cy="41" r="1.3" opacity="0.82"/><circle cx="77" cy="41" r="1.3" opacity="0.80"/><circle cx="86" cy="41" r="1.3" opacity="0.73"/><circle cx="95" cy="41" r="1.3" opacity="0.62"/><circle cx="104" cy="41" r="1.3" opacity="0.47"/><circle cx="113" cy="41" r="1.3" opacity="0.27"/><circle cx="122" cy="41" r="1.3" opacity="0.15"/><circle cx="14" cy="50" r="1.3" opacity="0.19"/><circle cx="23" cy="50" r="1.3" opacity="0.42"/><circle cx="32" cy="50" r="1.3" opacity="0.61"/><circle cx="41" cy="50" r="1.3" opacity="0.75"/><circle cx="50" cy="50" r="1.3" opacity="0.85"/><circle cx="59" cy="50" r="1.3" opacity="0.91"/><circle cx="68" cy="50" r="1.3" opacity="0.92"/><circle cx="77" cy="50" r="1.3" opacity="0.90"/><circle cx="86" cy="50" r="1.3" opacity="0.83"/><circle cx="95" cy="50" r="1.3" opacity="0.72"/><circle cx="104" cy="50" r="1.3" opacity="0.57"/><circle cx="113" cy="50" r="1.3" opacity="0.37"/><circle cx="122" cy="50" r="1.3" opacity="0.15"/><circle cx="14" cy="59" r="1.3" opacity="0.25"/><circle cx="23" cy="59" r="1.3" opacity="0.48"/><circle cx="32" cy="59" r="1.3" opacity="0.66"/><circle cx="41" cy="59" r="1.3" opacity="0.81"/><circle cx="50" cy="59" r="1.3" opacity="0.91"/><circle cx="59" cy="59" r="1.3" opacity="0.97"/><circle cx="68" cy="59" r="1.3" opacity="0.98"/><circle cx="77" cy="59" r="1.3" opacity="0.96"/><circle cx="86" cy="59" r="1.3" opacity="0.89"/><circle cx="95" cy="59" r="1.3" opacity="0.78"/><circle cx="104" cy="59" r="1.3" opacity="0.63"/><circle cx="113" cy="59" r="1.3" opacity="0.43"/><circle cx="122" cy="59" r="1.3" opacity="0.20"/><circle cx="14" cy="68" r="1.3" opacity="0.27"/><circle cx="23" cy="68" r="1.3" opacity="0.50"/><circle cx="32" cy="68" r="1.3" opacity="0.68"/><circle cx="41" cy="68" r="1.3" opacity="0.82"/><circle cx="50" cy="68" r="1.3" opacity="0.92"/><circle cx="59" cy="68" r="1.3" opacity="0.98"/><circle cx="68" cy="68" r="1.3" opacity="1.00"/><circle cx="77" cy="68" r="1.3" opacity="0.97"/><circle cx="86" cy="68" r="1.3" opacity="0.91"/><circle cx="95" cy="68" r="1.3" opacity="0.80"/><circle cx="104" cy="68" r="1.3" opacity="0.64"/><circle cx="113" cy="68" r="1.3" opacity="0.45"/><circle cx="122" cy="68" r="1.3" opacity="0.21"/><circle cx="14" cy="77" r="1.3" opacity="0.24"/><circle cx="23" cy="77" r="1.3" opacity="0.47"/><circle cx="32" cy="77" r="1.3" opacity="0.66"/><circle cx="41" cy="77" r="1.3" opacity="0.80"/><circle cx="50" cy="77" r="1.3" opacity="0.90"/><circle cx="59" cy="77" r="1.3" opacity="0.96"/><circle cx="68" cy="77" r="1.3" opacity="0.97"/><circle cx="77" cy="77" r="1.3" opacity="0.95"/><circle cx="86" cy="77" r="1.3" opacity="0.88"/><circle cx="95" cy="77" r="1.3" opacity="0.77"/><circle cx="104" cy="77" r="1.3" opacity="0.62"/><circle cx="113" cy="77" r="1.3" opacity="0.42"/><circle cx="122" cy="77" r="1.3" opacity="0.19"/><circle cx="14" cy="86" r="1.3" opacity="0.18"/><circle cx="23" cy="86" r="1.3" opacity="0.40"/><circle cx="32" cy="86" r="1.3" opacity="0.59"/><circle cx="41" cy="86" r="1.3" opacity="0.73"/><circle cx="50" cy="86" r="1.3" opacity="0.83"/><circle cx="59" cy="86" r="1.3" opacity="0.89"/><circle cx="68" cy="86" r="1.3" opacity="0.91"/><circle cx="77" cy="86" r="1.3" opacity="0.88"/><circle cx="86" cy="86" r="1.3" opacity="0.81"/><circle cx="95" cy="86" r="1.3" opacity="0.70"/><circle cx="104" cy="86" r="1.3" opacity="0.55"/><circle cx="113" cy="86" r="1.3" opacity="0.36"/><circle cx="122" cy="86" r="1.3" opacity="0.15"/><circle cx="14" cy="95" r="1.3" opacity="0.15"/><circle cx="23" cy="95" r="1.3" opacity="0.29"/><circle cx="32" cy="95" r="1.3" opacity="0.48"/><circle cx="41" cy="95" r="1.3" opacity="0.62"/><circle cx="50" cy="95" r="1.3" opacity="0.72"/><circle cx="59" cy="95" r="1.3" opacity="0.78"/><circle cx="68" cy="95" r="1.3" opacity="0.80"/><circle cx="77" cy="95" r="1.3" opacity="0.77"/><circle cx="86" cy="95" r="1.3" opacity="0.70"/><circle cx="95" cy="95" r="1.3" opacity="0.59"/><circle cx="104" cy="95" r="1.3" opacity="0.44"/><circle cx="113" cy="95" r="1.3" opacity="0.25"/><circle cx="122" cy="95" r="1.3" opacity="0.15"/><circle cx="23" cy="104" r="1.3" opacity="0.15"/><circle cx="32" cy="104" r="1.3" opacity="0.33"/><circle cx="41" cy="104" r="1.3" opacity="0.47"/><circle cx="50" cy="104" r="1.3" opacity="0.57"/><circle cx="59" cy="104" r="1.3" opacity="0.63"/><circle cx="68" cy="104" r="1.3" opacity="0.64"/><circle cx="77" cy="104" r="1.3" opacity="0.62"/><circle cx="86" cy="104" r="1.3" opacity="0.55"/><circle cx="95" cy="104" r="1.3" opacity="0.44"/><circle cx="104" cy="104" r="1.3" opacity="0.29"/><circle cx="113" cy="104" r="1.3" opacity="0.15"/><circle cx="32" cy="113" r="1.3" opacity="0.15"/><circle cx="41" cy="113" r="1.3" opacity="0.27"/><circle cx="50" cy="113" r="1.3" opacity="0.37"/><circle cx="59" cy="113" r="1.3" opacity="0.43"/><circle cx="68" cy="113" r="1.3" opacity="0.45"/><circle cx="77" cy="113" r="1.3" opacity="0.42"/><circle cx="86" cy="113" r="1.3" opacity="0.36"/><circle cx="95" cy="113" r="1.3" opacity="0.25"/><circle cx="104" cy="113" r="1.3" opacity="0.15"/><circle cx="41" cy="122" r="1.3" opacity="0.15"/><circle cx="50" cy="122" r="1.3" opacity="0.15"/><circle cx="59" cy="122" r="1.3" opacity="0.20"/><circle cx="68" cy="122" r="1.3" opacity="0.21"/><circle cx="77" cy="122" r="1.3" opacity="0.19"/><circle cx="86" cy="122" r="1.3" opacity="0.15"/><circle cx="95" cy="122" r="1.3" opacity="0.15"/></svg></div><div class="dmw d2" aria-hidden="true"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="5" r="1.3" opacity="0.15"/><circle cx="32" cy="14" r="1.3" opacity="0.15"/><circle cx="41" cy="14" r="1.3" opacity="0.19"/><circle cx="50" cy="14" r="1.3" opacity="0.28"/><circle cx="59" cy="14" r="1.3" opacity="0.31"/><circle cx="68" cy="14" r="1.3" opacity="0.28"/><circle cx="77" cy="14" r="1.3" opacity="0.19"/><circle cx="86" cy="14" r="1.3" opacity="0.15"/><circle cx="23" cy="23" r="1.3" opacity="0.15"/><circle cx="32" cy="23" r="1.3" opacity="0.31"/><circle cx="41" cy="23" r="1.3" opacity="0.44"/><circle cx="50" cy="23" r="1.3" opacity="0.53"/><circle cx="59" cy="23" r="1.3" opacity="0.56"/><circle cx="68" cy="23" r="1.3" opacity="0.53"/><circle cx="77" cy="23" r="1.3" opacity="0.44"/><circle cx="86" cy="23" r="1.3" opacity="0.31"/><circle cx="95" cy="23" r="1.3" opacity="0.15"/><circle cx="14" cy="32" r="1.3" opacity="0.15"/><circle cx="23" cy="32" r="1.3" opacity="0.31"/><circle cx="32" cy="32" r="1.3" opacity="0.50"/><circle cx="41" cy="32" r="1.3" opacity="0.64"/><circle cx="50" cy="32" r="1.3" opacity="0.72"/><circle cx="59" cy="32" r="1.3" opacity="0.75"/><circle cx="68" cy="32" r="1.3" opacity="0.72"/><circle cx="77" cy="32" r="1.3" opacity="0.64"/><circle cx="86" cy="32" r="1.3" opacity="0.50"/><circle cx="95" cy="32" r="1.3" opacity="0.31"/><circle cx="104" cy="32" r="1.3" opacity="0.15"/><circle cx="14" cy="41" r="1.3" opacity="0.19"/><circle cx="23" cy="41" r="1.3" opacity="0.44"/><circle cx="32" cy="41" r="1.3" opacity="0.64"/><circle cx="41" cy="41" r="1.3" opacity="0.78"/><circle cx="50" cy="41" r="1.3" opacity="0.86"/><circle cx="59" cy="41" r="1.3" opacity="0.89"/><circle cx="68" cy="41" r="1.3" opacity="0.86"/><circle cx="77" cy="41" r="1.3" opacity="0.78"/><circle cx="86" cy="41" r="1.3" opacity="0.64"/><circle cx="95" cy="41" r="1.3" opacity="0.44"/><circle cx="104" cy="41" r="1.3" opacity="0.19"/><circle cx="14" cy="50" r="1.3" opacity="0.28"/><circle cx="23" cy="50" r="1.3" opacity="0.53"/><circle cx="32" cy="50" r="1.3" opacity="0.72"/><circle cx="41" cy="50" r="1.3" opacity="0.86"/><circle cx="50" cy="50" r="1.3" opacity="0.94"/><circle cx="59" cy="50" r="1.3" opacity="0.97"/><circle cx="68" cy="50" r="1.3" opacity="0.94"/><circle cx="77" cy="50" r="1.3" opacity="0.86"/><circle cx="86" cy="50" r="1.3" opacity="0.72"/><circle cx="95" cy="50" r="1.3" opacity="0.53"/><circle cx="104" cy="50" r="1.3" opacity="0.28"/><circle cx="5" cy="59" r="1.3" opacity="0.15"/><circle cx="14" cy="59" r="1.3" opacity="0.31"/><circle cx="23" cy="59" r="1.3" opacity="0.56"/><circle cx="32" cy="59" r="1.3" opacity="0.75"/><circle cx="41" cy="59" r="1.3" opacity="0.89"/><circle cx="50" cy="59" r="1.3" opacity="0.97"/><circle cx="59" cy="59" r="1.3" opacity="1.00"/><circle cx="68" cy="59" r="1.3" opacity="0.97"/><circle cx="77" cy="59" r="1.3" opacity="0.89"/><circle cx="86" cy="59" r="1.3" opacity="0.75"/><circle cx="95" cy="59" r="1.3" opacity="0.56"/><circle cx="104" cy="59" r="1.3" opacity="0.31"/><circle cx="113" cy="59" r="1.3" opacity="0.15"/><circle cx="14" cy="68" r="1.3" opacity="0.28"/><circle cx="23" cy="68" r="1.3" opacity="0.53"/><circle cx="32" cy="68" r="1.3" opacity="0.72"/><circle cx="41" cy="68" r="1.3" opacity="0.86"/><circle cx="50" cy="68" r="1.3" opacity="0.94"/><circle cx="59" cy="68" r="1.3" opacity="0.97"/><circle cx="68" cy="68" r="1.3" opacity="0.94"/><circle cx="77" cy="68" r="1.3" opacity="0.86"/><circle cx="86" cy="68" r="1.3" opacity="0.72"/><circle cx="95" cy="68" r="1.3" opacity="0.53"/><circle cx="104" cy="68" r="1.3" opacity="0.28"/><circle cx="14" cy="77" r="1.3" opacity="0.19"/><circle cx="23" cy="77" r="1.3" opacity="0.44"/><circle cx="32" cy="77" r="1.3" opacity="0.64"/><circle cx="41" cy="77" r="1.3" opacity="0.78"/><circle cx="50" cy="77" r="1.3" opacity="0.86"/><circle cx="59" cy="77" r="1.3" opacity="0.89"/><circle cx="68" cy="77" r="1.3" opacity="0.86"/><circle cx="77" cy="77" r="1.3" opacity="0.78"/><circle cx="86" cy="77" r="1.3" opacity="0.64"/><circle cx="95" cy="77" r="1.3" opacity="0.44"/><circle cx="104" cy="77" r="1.3" opacity="0.19"/><circle cx="14" cy="86" r="1.3" opacity="0.15"/><circle cx="23" cy="86" r="1.3" opacity="0.31"/><circle cx="32" cy="86" r="1.3" opacity="0.50"/><circle cx="41" cy="86" r="1.3" opacity="0.64"/><circle cx="50" cy="86" r="1.3" opacity="0.72"/><circle cx="59" cy="86" r="1.3" opacity="0.75"/><circle cx="68" cy="86" r="1.3" opacity="0.72"/><circle cx="77" cy="86" r="1.3" opacity="0.64"/><circle cx="86" cy="86" r="1.3" opacity="0.50"/><circle cx="95" cy="86" r="1.3" opacity="0.31"/><circle cx="104" cy="86" r="1.3" opacity="0.15"/><circle cx="23" cy="95" r="1.3" opacity="0.15"/><circle cx="32" cy="95" r="1.3" opacity="0.31"/><circle cx="41" cy="95" r="1.3" opacity="0.44"/><circle cx="50" cy="95" r="1.3" opacity="0.53"/><circle cx="59" cy="95" r="1.3" opacity="0.56"/><circle cx="68" cy="95" r="1.3" opacity="0.53"/><circle cx="77" cy="95" r="1.3" opacity="0.44"/><circle cx="86" cy="95" r="1.3" opacity="0.31"/><circle cx="95" cy="95" r="1.3" opacity="0.15"/><circle cx="32" cy="104" r="1.3" opacity="0.15"/><circle cx="41" cy="104" r="1.3" opacity="0.19"/><circle cx="50" cy="104" r="1.3" opacity="0.28"/><circle cx="59" cy="104" r="1.3" opacity="0.31"/><circle cx="68" cy="104" r="1.3" opacity="0.28"/><circle cx="77" cy="104" r="1.3" opacity="0.19"/><circle cx="86" cy="104" r="1.3" opacity="0.15"/><circle cx="59" cy="113" r="1.3" opacity="0.15"/></svg></div>
     <div>
-      <p class="mono k">Respuesta al momento · gratis</p>
-      <h2 class="qh" id="ask-h">¿Tienes una duda?</h2>
-      <p class="lead chat-lead mv-in mv-d2">Pregúntala y te respondemos al momento con las guías de Hera. Si lo necesitas, te pasamos con Gonzalo, Marina o Lucía.</p>
-      <!-- Chat (1 dic, chat/chat.js): de momento con respuestas de prueba sacadas de las guías, sin IA -->
-      <div class="hchat" data-hera-chat data-from="portada" data-chat-ex='["¿Puedo comer jamón estando embarazada?","¿Cuánto dura el sangrado después del parto?","¿Qué hago si mi bebé tiene fiebre?"]'></div>
-      <!-- Guías + chat (1 dic): «O explora por etapa» con el círculo de siempre; la lista la sincroniza tools/build-menu.mjs -->
+      <div class="qintro">
+        <p class="qtag"><i aria-hidden="true"></i>Respuesta al momento · gratis</p>
+        <h2 class="qh" id="ask-h">¿Tienes una duda?</h2>
+        <p class="lead chat-lead mv-in mv-d2">Escríbela como se la contarías a tu matrona. Te respondemos al momento con las guías de Hera y, si lo necesitas, te pasamos con Gonzalo, Marina o Lucía.</p>
+        <button type="button" class="qopen" id="chat-open" aria-haspopup="dialog" aria-controls="chat-sheet" data-cta="clic:chat_caja"><span class="ph">Escribe tu duda…</span><span class="ic" aria-hidden="true">↑</span></button>
+        <div class="qchips">
+          <button type="button" data-q="¿Puedo comer jamón estando embarazada?" data-cta="clic:chat_ejemplo_seccion">¿Puedo comer jamón?</button>
+          <button type="button" data-q="¿Cuánto dura el sangrado después del parto?" data-cta="clic:chat_ejemplo_seccion">¿Cuánto dura el sangrado?</button>
+          <button type="button" data-q="¿Qué hago si mi bebé tiene fiebre?" data-cta="clic:chat_ejemplo_seccion">¿Y si mi bebé tiene fiebre?</button>
+        </div>
+        <p class="qfoot">Gratis · sin registro · no es un diagnóstico</p>
+      </div>
+      <!-- Guías (1 dic): «O explora por etapa» con el círculo de siempre; la lista la sincroniza tools/build-menu.mjs -->
       <div class="explore"><p class="ex-h">O explora por etapa</p>
     <div class="lifering" aria-hidden="true">
       <svg viewBox="0 0 320 320" width="280" height="280">
@@ -1550,7 +1606,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   $('ask-open')?.addEventListener('click', () => { $('consulta').classList.add('ask-open'); ta.focus(); });
   if (/^#(preguntar-|ask)/.test(location.hash) || new URLSearchParams(location.search).has('pago') || store.get('hera-ask-prefill')) $('consulta')?.classList.add('ask-open');
   // Enlace de Lidia (Noza, 2 dic): sin el chat de IA; se ve directamente la consulta por escrito a una profesional
-  if (['lidia'].includes(viaSrc().via || '')) { const c = $('consulta'); c?.classList.add('no-ia', 'ask-open'); const ex = c?.querySelector('.explore'); if (ex) ex.parentElement.appendChild(ex); } // y «explora por etapa» pasa debajo del formulario
+  if (['lidia'].includes(viaSrc().via || '')) { const c = $('consulta'); c?.classList.add('no-ia', 'ask-open'); const ex = c?.querySelector('.explore'); if (ex) ex.parentElement.appendChild(ex); $('chat-bubble')?.remove(); } // y «explora por etapa» pasa debajo del formulario
   // Desde la página del equipo: #preguntar-matrona abre la caja con esa profesional elegida
   const fromHash = /^#preguntar-(gineco|matrona|pediatra)$/.exec(location.hash);
   // Viene de «Enviar mi resultado» de /menopausia/: el resumen del cuestionario ya escrito en la caja (lo revisa y añade su duda)
@@ -2107,6 +2163,64 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     sync();
     return { sync, files, sent, panel, error, off, focus: () => cur.focus({ preventScroll: true }) };
   }
+</script>
+<!-- Chat de la portada (2 dic, Noza: opción A): burbuja fija y hoja que sube desde abajo -->
+<button type="button" class="cbtn" id="chat-bubble" aria-haspopup="dialog" aria-controls="chat-sheet" data-cta="clic:chat_burbuja">
+  <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span>
+  <span><b>Preguntar</b><small>Respuesta al momento</small></span>
+</button>
+<div class="cveil" id="chat-veil"></div>
+<div class="csheet" id="chat-sheet" role="dialog" aria-modal="true" aria-labelledby="chat-sheet-t" aria-hidden="true">
+  <div class="cgrab" aria-hidden="true"></div>
+  <div class="chead"><div class="clogo">hera</div><div class="cwho"><b id="chat-sheet-t">Tu duda, al momento</b><span>Gratis · sin registro · respuesta automática</span></div><button type="button" class="cx" id="chat-close" aria-label="Cerrar">✕</button></div>
+  <div class="cbody"><div class="hchat" data-hera-chat data-from="portada" data-chat-ex='["¿Puedo comer jamón estando embarazada?","¿Cuánto dura el sangrado después del parto?","¿Qué hago si mi bebé tiene fiebre?"]'></div></div>
+</div>
+<script>
+(() => {
+  const sheet = document.getElementById('chat-sheet'), veil = document.getElementById('chat-veil');
+  const bub = document.getElementById('chat-bubble'), card = document.getElementById('chat-open');
+  if (!sheet) return;
+  let back = null;
+  const input = () => sheet.querySelector('textarea');
+  // Mantiene a la vista lo último: el final de la respuesta o, con el límite de preguntas, el aviso para dejar el correo.
+  const stick = () => {
+    const f = sheet.querySelector('.hc-row'), hc = sheet.querySelector('.hc');
+    if (f && f.hidden && hc) { hc.scrollTop = hc.scrollHeight; return; }
+    const l = sheet.querySelector('.hc-log');
+    if (l) l.scrollTop = l.scrollHeight;
+  };
+  const settle = () => { const t = input(); if (t) { t.focus({ preventScroll: true }); const n = t.value.length; try { t.setSelectionRange(n, n); } catch { /* nada */ } } stick(); };
+  new MutationObserver(stick).observe(sheet, { childList: true, subtree: true });
+  const open = (q, from) => {
+    back = from || document.activeElement;
+    if (typeof q === 'string' && q) { const t = input(); if (t) t.value = q; }
+    document.body.classList.add('chat-on', 'chat-lock');
+    sheet.setAttribute('aria-hidden', 'false');
+    setTimeout(settle, 290);
+    // Si viene de una pregunta de ejemplo, se envía sola (como antes en el bloque).
+    if (typeof q === 'string' && q) setTimeout(() => { const f = sheet.querySelector('.hc-row'); if (f && !f.hidden && input()?.value.trim()) f.requestSubmit(); }, 330);
+  };
+  const close = () => {
+    if (!document.body.classList.contains('chat-on')) return;
+    document.body.classList.remove('chat-on', 'chat-lock');
+    if (back && back.focus) back.focus({ preventScroll: true });
+    sheet.setAttribute('aria-hidden', 'true');
+  };
+  bub?.addEventListener('click', () => open('', bub));
+  card?.addEventListener('click', () => open('', card));
+  document.querySelectorAll('.qchips [data-q]').forEach((b) => b.addEventListener('click', () => open(b.dataset.q, card)));
+  document.getElementById('chat-close')?.addEventListener('click', close);
+  veil?.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab' || !document.body.classList.contains('chat-on')) return;
+    const f = [...sheet.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
 </script>
 <script src="chat/chat.js" defer></script>
 <!-- Cloudflare Web Analytics (sin cookies) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "edc55b126e2943d8828e3241ae0c4efd"}'></script><!-- End Cloudflare Web Analytics -->

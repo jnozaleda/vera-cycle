@@ -195,7 +195,7 @@ body.chat-lock { overflow: hidden; }
 .cwho { flex: 1; min-width: 0; }
 .cwho b { display: block; font: 600 14px Inter, sans-serif; color: var(--plum); }
 .cwho span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
-.cx { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
+.cs-x { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); display: grid; place-items: center; padding: 0; cursor: pointer; }
 .cbody { flex: 1; min-height: 0; display: flex; overflow: hidden; }
 .cbody .hchat { flex: 1; min-width: 0; max-width: none; margin: 0; display: flex; min-height: 0; }
 .cbody .hc { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; padding: 12px 14px 10px; background: transparent; }
@@ -2176,7 +2176,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
 <div class="cveil" id="chat-veil"></div>
 <div class="csheet" id="chat-sheet" role="dialog" aria-modal="true" aria-labelledby="chat-sheet-t" aria-hidden="true">
   <div class="cgrab" aria-hidden="true"></div>
-  <div class="chead"><div class="clogo">hera</div><div class="cwho"><b id="chat-sheet-t">Tu duda, al momento</b><span>Gratis · sin registro · respuesta automática</span></div><button type="button" class="cx" id="chat-close" aria-label="Cerrar">✕</button></div>
+  <div class="chead"><div class="clogo">hera</div><div class="cwho"><b id="chat-sheet-t">Tu duda, al momento</b><span>Gratis · sin registro · respuesta automática</span></div><button type="button" class="cs-x" id="chat-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="cbody"><div class="hchat" data-hera-chat data-from="portada" data-chat-ex='["¿Puedo comer jamón estando embarazada?","¿Cuánto dura el sangrado después del parto?","¿Qué hago si mi bebé tiene fiebre?"]'></div></div>
 </div>
 <script>

@@ -1341,7 +1341,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   })();
   const BF = AB === 'bf';
   const PAGO = AB === 'pago'; // sin gratis: escribir gratis y pagar 5 € tras la valoración de la profesional (24 nov)
-  const VAL_SUB = 'Sin tarjeta · Te contesta en menos de 24\u00a0h';
+  const VAL_SUB = 'Gratis · Respuesta en menos de 24\u00a0h'; // Noza, 2 dic (opción C)
   // Consulta prioritaria (Noza, 21 nov): quien llega por la campaña «prioritaria» ve la consulta a 29 € (sin gratis, respuesta en 6 h)
   const PRIO = adSrc().camp === 'prioritaria' || AB === 'prio';
   // Cifras reales (servicio /cifras: 30 días): «79 de 84 respondidas este mes» y horas de media
@@ -1404,11 +1404,11 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   }
   if (PAGO) {
     const a = document.getElementById('annc-t'); if (a) a.innerHTML = 'Envía tu duda gratis · <u>Pregunta ahora</u>';
-    const pk = document.querySelector('.perks li'); if (pk) pk.lastChild.textContent = 'Solo pagas si necesitas más (5 €)';
+    const pk = document.querySelector('.perks li'); if (pk) pk.lastChild.textContent = 'Sin tarjeta';
     // Escribir gratis, pagar después (Noza, 24 nov): enviar es gratis; la profesional dice qué necesita y el precio
-    $('ask-send-t').textContent = 'Enviar mi duda gratis'; $('ask-send-s').textContent = VAL_SUB;
+    $('ask-send-t').textContent = 'Enviar mi duda'; $('ask-send-s').textContent = VAL_SUB;
     { const ld = document.querySelector('.hero .lead:not(.chat-lead)'); if (ld) ld.textContent = 'Cuéntalo como en la consulta. Tu ginecólogo, matrona o pediatra lo lee y te contesta en menos de 24 h. Si es algo rápido, gratis. Si necesita una respuesta más completa, te dirá antes que son 5 €.'; }
-    $('rt-p-t').textContent = '2. Te contesta'; $('rt-p').textContent = 'gratis si es rápido'; $('rt-h').textContent = 'completa, 5 €';
+    $('rt-p-t').textContent = '2. Te contesta'; $('rt-p').textContent = 'en menos de 24 h'; { const rh = $('rt-h'); if (rh) { rh.textContent = 'más, 5 €'; if (rh.previousElementSibling) rh.previousElementSibling.textContent = '3. Si hace falta'; } }
     { const cp = $('cx-price'); if (cp) cp.textContent = 'Gratis'; const bp = $('brief-price'); if (bp) bp.textContent = 'Consulta: gratis si es rápido, 5 € la completa · Acompañamiento: desde 49 € los 3 meses'; }
     $('ask-steps').hidden = false;
     const to0 = $('top-open'); if (to0) { to0.textContent = 'Preguntar'; to0.href = '#ask'; to0.dataset.goask = ''; to0.dataset.cta = 'clic:top_preguntar_pago'; }
@@ -1490,7 +1490,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     const lastSent = (() => { try { const x = JSON.parse(store.get('hera-last-sent') || 'null'); return x && Date.now() - x.at < 29 * 60000 ? x : null; } catch { return null; } })();
     if (opened && !busy && to && lastSent?.to === to) { $('ask-send-t').textContent = `Añadir a tu consulta a ${PROS[to].name}`; $('ask-send-s').textContent = 'No gastas otra consulta'; }
     // El botón dice lo que pasa (23 nov): «Empezar mi consulta» abre el formulario; ya abierto, «Ir al pago»
-    else if (opened && !busy && PAGO) $('ask-send-t').textContent = `Enviar mi duda gratis${to ? ` a ${PROS[to].name}` : ''}`;
+    else if (opened && !busy && PAGO) $('ask-send-t').textContent = `Enviar mi duda${to ? ` a ${PROS[to].name}` : ''}`;
     else if (opened && !busy && (BF || PRIO)) $('ask-send-t').textContent = `Ir al pago · ${PRIO ? '29' : '1'} €`;
     else if (opened && !busy && !BF && !PRIO && !PAGO) $('ask-send-t').textContent = `Enviar${store.get('hera-free-left') === '0' || (to && !['q7m', 'k2v'].includes(viaSrc().via) && (store.get('hera-free-pros') || '').split(',').includes(to)) ? '' : ' gratis'}${to ? ` a ${PROS[to].name}` : ''}`;
     if (opened && !busy && !BF && !PRIO && !PAGO && !(to && lastSent?.to === to)) $('ask-send-s').textContent = `Te ${to ? 'responde' : 'responden'} por correo en menos de 24\u00a0h`;

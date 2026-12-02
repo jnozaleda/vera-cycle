@@ -1409,7 +1409,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     $('ask-send-t').textContent = 'Enviar mi duda'; $('ask-send-s').textContent = VAL_SUB;
     { const ld = document.querySelector('.hero .lead:not(.chat-lead)'); if (ld) ld.textContent = 'Cuéntalo como en la consulta. Tu ginecólogo, matrona o pediatra lo lee y te contesta en menos de 24 h. Enviarla es gratis. Si hace falta una respuesta más completa, te dirá antes que son 5 €.'; }
     $('rt-p-t').textContent = '2. Te contesta'; $('rt-p').textContent = 'en menos de 24 h'; { const rh = $('rt-h'); if (rh) { rh.textContent = 'más, 5 €'; if (rh.previousElementSibling) rh.previousElementSibling.textContent = '3. Si hace falta'; } }
-    { const cp = $('cx-price'); if (cp) cp.textContent = 'Gratis'; const bp = $('brief-price'); if (bp) bp.textContent = 'Consulta: gratis si es rápido, 5 € la completa · Acompañamiento: desde 49 € los 3 meses'; }
+    { const cp = $('cx-price'); if (cp) cp.textContent = 'Gratis'; const bp = $('brief-price'); if (bp) bp.textContent = 'Consulta: enviarla es gratis; si hace falta más, 5 € · Acompañamiento: desde 49 € los 3 meses'; }
     $('ask-steps').hidden = false;
     const to0 = $('top-open'); if (to0) { to0.textContent = 'Preguntar'; to0.href = '#ask'; to0.dataset.goask = ''; to0.dataset.cta = 'clic:top_preguntar_pago'; }
     const pr = document.getElementById('precio');

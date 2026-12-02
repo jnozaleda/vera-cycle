@@ -118,7 +118,7 @@ const body = `${CSS}<div class="w">
     <p class="p-fine">${LOCK}Solo la lee Lucía · Si no te sirve, te devolvemos el dinero</p>
   </div>
   <div class="route" aria-label="Cómo funciona"><div class="track" aria-hidden="true"><span class="ln"></span><span class="st"></span><span class="st s2"></span><span class="halo"></span><span class="st s3"></span><span class="dot"></span></div>
-    <div class="lb"><div><b>1. Envías tu duda</b>sin registro</div><div><b>2. Lucía te contesta</b><span id="p-r2">gratis si es rápido</span></div><div><b>3. Si hace falta más</b><span id="p-r3">5 €</span></div></div></div>
+    <div class="lb"><div><b>1. Envías tu duda</b>sin registro</div><div><b>2. Lucía te contesta</b><span id="p-r2">en menos de 24 h</span></div><div><b>3. Si hace falta más</b><span id="p-r3">5 €</span></div></div></div>
 </div>
 <div class="p-side">
   <p class="p-tag">Ejemplo orientativo</p>

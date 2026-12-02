@@ -7,7 +7,7 @@ import { babyCompare, babyWeek } from '../app/js/baby.js';
 import { pregnancyNormal, pregnancyFaqs, postpartumNormal, postpartumBabyNormal, postpartumFaqs } from '../app/js/today.js';
 import { PREGNANCY_TIMELINE } from '../app/js/pregnancy.js';
 import { MONTHS } from './data/bebe-meses.mjs';
-import { BEBE_EARLY, MENO, FERT } from './data/serie-textos.mjs';
+import { BEBE_EARLY, MENO, FERT, NINOS } from './data/serie-textos.mjs';
 
 const clean = (t) => t.replace(/\s*Hay que ir en ayunas\./g, '');
 const num = (n) => String(n).replace('.', ',');
@@ -74,8 +74,15 @@ const fertilidad = FERT.map((t) => ({
   offer: t.key === 'tiempo' || t.key === 'emocional' ? 'plan' : 'gineco', page: 'https://hera-gine.com/fertilidad/',
 }));
 
+// Niños de 1 a 14 años (BORRADOR, sin activar): 4 edades × 6 temas; recibe los de la edad que elige, uno por semana
+const ninos = NINOS.map((t, i) => ({
+  key: t.key, band: t.band, label: t.label, subject: t.subject, title: t.title, intro: t.intro,
+  blocks: [{ h: 'Qué ayuda', items: t.items }, { h: 'Cuándo consultar', items: t.consulta }],
+  offer: i % 6 === 5 ? 'plan' : 'pediatra', page: 'https://hera-gine.com/pediatria/',
+}));
+
 const out = `// GENERADO por tools/build-serie.mjs: no editar a mano. Contenido de los correos de acompañamiento gratis (BORRADOR).
-export const SERIE = ${JSON.stringify({ embarazo, bebe, menopausia, fertilidad })};
+export const SERIE = ${JSON.stringify({ embarazo, bebe, menopausia, fertilidad, ninos })};
 `;
 writeFileSync('consult-worker/src/serie-data.js', out);
-console.log(`serie: ${embarazo.length} embarazo, ${bebe.length} bebé, ${menopausia.length} menopausia, ${fertilidad.length} buscando embarazo`);
+console.log(`serie: ${embarazo.length} embarazo, ${bebe.length} bebé, ${menopausia.length} menopausia, ${fertilidad.length} buscando embarazo, ${ninos.length} niños`);

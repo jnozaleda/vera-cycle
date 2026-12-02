@@ -20,16 +20,20 @@ export const ETAPAS = {
   bebe: { name: 'Bebé', team: 'Lucía y Marina', faces: ['lucia', 'marina'], firma: 'Lucía, pediatra, y Marina, matrona' },
   menopausia: { name: 'Menopausia', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
   fertilidad: { name: 'Buscando embarazo', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
+  ninos: { name: 'Niños', team: 'Lucía', faces: ['lucia'], firma: 'Lucía, pediatra' }, // BORRADOR (2 dic): sin activar en SERIES hasta que lo revise Lucía
 };
 export const MENO_KEYS = SERIE.menopausia.map((t) => t.key);
 // Etapas por temas (un tema por semana, empezando por el que elige): menopausia y buscando embarazo (29 nov)
-export const TOPICS = { menopausia: MENO_KEYS, fertilidad: SERIE.fertilidad.map((t) => t.key) };
+// Niños: ref = la edad (n1 = 1 a 3 años, n3 = 3 a 6, n6 = 6 a 10, n10 = 10 a 14); recibe los 6 temas de esa edad, uno por semana
+export const NINOS_BANDS = ['n1', 'n3', 'n6', 'n10'];
+export const TOPICS = { menopausia: MENO_KEYS, fertilidad: SERIE.fertilidad.map((t) => t.key), ninos: NINOS_BANDS };
 const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia,fertilidad').split(',').map((s) => s.trim()).includes(etapa);
 
 /** Lista de correos de cada alta, con cuándo toca cada uno */
 export function stepsFor(row) {
   if (row.etapa === 'embarazo') return SERIE.embarazo.map((s) => ({ ...s, due: row.anchor + s.w * WEEK }));
   if (row.etapa === 'bebe') return SERIE.bebe.map((s) => ({ ...s, due: row.anchor + s.day * DAY }));
+  if (row.etapa === 'ninos') { const band = NINOS_BANDS.includes(row.ref) ? row.ref : 'n3'; return SERIE.ninos.filter((t) => t.band === band).map((t, i) => ({ ...t, due: row.anchor + i * WEEK })); }
   const keys = TOPICS[row.etapa] || MENO_KEYS; const list = SERIE[row.etapa] || SERIE.menopausia;
   const first = keys.includes(row.ref) ? row.ref : keys[0];
   const order = [first, ...keys.filter((k) => k !== first)];
@@ -104,7 +108,7 @@ function offerBox(kind, etapa) {
       ? ['¿Tienes una duda tuya o unos resultados?', 'Escríbele a Gonzalo: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco']
       : ['¿Te dan los resultados y quieres entenderlos?', 'Escríbele a Gonzalo lo que pone: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Gonzalo', '/#preguntar-gineco'],
     matrona: ['¿Tienes una duda de esta semana?', 'Escríbele a Marina, matrona: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Marina', '/#preguntar-matrona'],
-    pediatra: ['¿Una duda con tu bebé?', 'Escríbele a Lucía, pediatra: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Lucía', '/#preguntar-pediatra'],
+    pediatra: [etapa === 'ninos' ? '¿Una duda con tu hijo?' : '¿Una duda con tu bebé?', 'Escríbele a Lucía, pediatra: si es algo rápido te responde gratis; la respuesta completa, 5 €. En menos de 24 h.', 'Preguntar a Lucía', '/#preguntar-pediatra'],
     plan: ['¿Quieres que te acompañe una profesional?', `Tus dudas sin límite por WhatsApp o correo con ${ETAPAS[etapa].team}, respuesta en menos de 24 h. 49 € los 3 meses; te escribimos para conocer tu caso antes de cobrar nada.`, 'Quiero que me acompañen', `/consultas/?etapa=${etapa}#seguimiento`],
     parto: ['Prepara el parto con Marina', 'Una videollamada de 30 minutos para resolver tus dudas del parto y la vuelta a casa: 55 €.', 'Reservar la videollamada', '/videollamada/#reservar-matrona'],
     bebe: ['Cuando nazca, seguimos contigo', 'Apúntate a «Bebé» y te escribiremos cada semana los primeros 3 meses, y luego una vez al mes.', 'Apuntarme a Bebé', '/?etapa=bebe'],
@@ -117,7 +121,9 @@ function offerBox(kind, etapa) {
   };
 }
 
-const urgency = (etapa) => etapa === 'bebe'
+const urgency = (etapa) => etapa === 'ninos'
+  ? 'Si a tu hijo le cuesta respirar, está muy decaído o le cuesta despertarse, tiene manchas en la piel que no desaparecen al estirarla o convulsiones, ve a urgencias o llama al 112.'
+  : etapa === 'bebe'
   ? 'Si tu bebé tiene menos de 3 meses y fiebre de 38 °C o más, le cuesta respirar o está muy decaído, ve a urgencias o llama al 112.'
   : etapa === 'embarazo'
   ? 'Si sangras, pierdes líquido, tienes un dolor fuerte o notas que el bebé se mueve menos, ve a urgencias o llama al 112.'
@@ -137,6 +143,7 @@ export function serieEmail(etapa, step, { first = false, gated = false, unsub, r
     bebe: 'Desde hoy te escribiremos cada semana los primeros 3 meses, y luego una vez al mes hasta su primer año: qué hace, qué es normal y cuándo consultar. Si tienes una duda tuya, responde a cualquiera de estos correos.',
     fertilidad: 'Durante las próximas 8 semanas te llegará un correo a la semana sobre un tema: días fértiles, cuánto se tarda, cuándo consultar, pruebas, él también cuenta, hábitos y cómo llevarlo. Empezamos por lo que más te interesa. Si tienes una duda tuya, responde a cualquiera de estos correos.',
     menopausia: 'Durante las próximas 8 semanas te llegará un correo a la semana sobre un tema: sofocos, sueño, regla, ánimo, huesos, intimidad, tratamientos y tu revisión. Empezamos por lo que más te preocupa. Si tienes una duda tuya, responde a cualquiera de estos correos.',
+    ninos: 'Durante las próximas 6 semanas te llegará un correo a la semana con lo más importante para la edad de tu hijo: comida, sueño, desarrollo, salud y cuándo consultar. Si tienes una duda tuya, responde a cualquiera de estos correos y te contesta Lucía.',
   }[etapa];
   if (gated) {
     const subject = `Te has apuntado a Hera · ${E.name}`;

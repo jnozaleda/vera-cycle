@@ -154,4 +154,8 @@ await sendSerieDue(env, deps, Date.now() + 61 * DAY); assert.ok(!rows.has(ana.id
   const nuevos = sent.slice(c0); const orig = nuevos.find((m) => m.to === 'copia-prueba@example.com'); const copia = nuevos.find((m) => m.to === 'equipo@example.com');
   assert.ok(orig && copia, 'llega a la usuaria y una copia al equipo'); assert.match(copia.subject, /^Copia · /); assert.match(copia.html, /copia-prueba@example\.com/);
   assert.match(orig.html, /serie\/baja/); assert.doesNotMatch(copia.html, /serie\/baja/); assert.doesNotMatch(copia.text, /serie\/baja/); }
+// Niños (borrador, sin activar): 6 temas de la edad elegida, uno por semana; la portada no lo ofrece todavía
+{ const st = stepsFor({ etapa: 'ninos', ref: 'n10', anchor: 0 }); assert.equal(st.length, 6); assert.ok(st.every((x) => x.band === 'n10')); assert.equal(st[1].due, 7 * DAY);
+  assert.equal(stepsFor({ etapa: 'ninos', ref: 'raro', anchor: 0 })[0].band, 'n3');
+  const m = serieEmail('ninos', st[0], { first: true, unsub: '#' }); assert.match(m.html, /Lucía, pediatra/); assert.match(m.html, /6 semanas/); assert.match(m.html, /¿Una duda con tu hijo\?|Quiero que me acompañen/); }
 console.log('Acompañamiento gratis por correo: OK');

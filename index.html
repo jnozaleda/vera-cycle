@@ -1417,6 +1417,8 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     if (b && PRIO) b.innerHTML = '<b>6 h</b><span>como máximo para responder</span>';
   }).catch(() => {});
   const abSrc = () => (PRIO ? { ab: 'prio' } : AB ? { ab: AB } : {});
+  // El chat (chat/chat.js) envía la consulta a la profesional con /ask, con el mismo origen y versión de precio que este formulario
+  window.heraAskExtra = () => ({ ...adSrc(), ...abSrc(), ...refSrc(), ...viaSrc() });
   if (PRIO) {
     if (!PARTNER) hit('ab_visita:prio');
     const a = document.getElementById('annc-t'); if (a) a.innerHTML = 'Consulta prioritaria en menos de 6 h · <u>Pregunta</u>';

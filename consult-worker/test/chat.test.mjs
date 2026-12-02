@@ -1,7 +1,7 @@
 // Chat de la web (chat.js): respuestas de prueba, alarma, fuera de las guías, límite diario, correo y seguimiento.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { dummyAnswer, handleChat, handleChatMail, sendChatFollowups } from '../src/chat.js';
+import { dummyAnswer, handleChat, handleChatMail, sendChatFollowups, handleChatDatos, parseDatos } from '../src/chat.js';
 
 const store = new Map();
 const KV = { async get(k, t) { const v = store.get(k); return v == null ? null : t === 'json' ? JSON.parse(v) : v; }, async put(k, v) { store.set(k, v); }, async delete(k) { store.delete(k); },
@@ -78,4 +78,17 @@ await handleChat(aiEnv('x'), req('9.9.9.7'), { q: '¿Hasta cuándo duran las ná
 r = await handleChat(aiEnv('x'), req('9.9.9.8'), { q: '¿Quién ganó el Mundial?' }, deps); assert.equal(r.body.kind, 'offtopic'); assert.match(r.body.text, /salud de la mujer y de los bebés/);
 r = await handleChat(aiEnv('FUERA_TEMA'), req('9.9.9.9'), { q: '¿Puedo comer jamón estando embarazada?' }, deps); assert.equal(r.body.kind, 'offtopic');
 assert.equal(dummyAnswer('¿Puedo ir al gimnasio embarazada?').kind, 'outside', 'de salud pero sin guía: a la profesional');
+// Pasar a la profesional (2 dic): datos que faltan y comprobación de alarma
+{ const q = 'Mi bebé tiene fiebre desde ayer, ¿qué hago?';
+  const dEnv = (out) => ({ ...env, CHAT_AI: '1', AI: { run: async (m, inp) => { assert.match(inp.messages[0].content, /LISTA:/); if (out instanceof Error) throw out; return { response: out }; } } });
+  let d = await handleChatDatos(env, req('7.7.7.1'), { q, pro: 'pediatra' }, deps);
+  assert.equal(d.status, 200); assert.equal(d.body.mode, 'lista'); assert.equal(d.body.preguntas.length, 2); assert.match(d.body.preguntas[0].q, /edad/);
+  d = await handleChatDatos(dEnv('Claro: {"preguntas":[{"q":"¿Qué edad tiene tu bebé?","opts":["Menos de 3 meses","6 a 12 meses"]},{"q":"¿Cuánta fiebre?","opts":[]},{"q":"x","opts":[]},{"q":"¿Una?","opts":["a"]},{"q":"¿Otra más?","opts":[]}]}'), req('7.7.7.2'), { q, pro: 'pediatra' }, deps);
+  assert.equal(d.body.mode, 'ia'); assert.equal(d.body.preguntas.length, 2, 'como mucho 3 y sin preguntas inválidas'); assert.deepEqual(d.body.preguntas[1].opts, []);
+  d = await handleChatDatos(dEnv('{"preguntas":[]}'), req('7.7.7.3'), { q: 'Tengo 30 años y no estoy embarazada, ¿la regla de 40 días es normal?', pro: 'gineco' }, deps); assert.equal(d.body.preguntas.length, 0, 'si no falta nada, ninguna');
+  d = await handleChatDatos(dEnv(new Error('caida')), req('7.7.7.4'), { q, pro: 'pediatra' }, deps); assert.equal(d.body.mode, 'lista', 'si la IA falla, la lista');
+  d = await handleChatDatos(env, req(), { q, pro: 'pediatra', answers: [{ q: '¿Qué edad tiene tu bebé?', a: 'Menos de 3 meses' }] }, deps); assert.ok(d.body.alarm, 'fiebre + menos de 3 meses = urgencias');
+  d = await handleChatDatos(env, req(), { q, pro: 'pediatra', answers: [{ q: '¿Qué edad tiene tu bebé?', a: '6 a 12 meses' }] }, deps); assert.equal(d.body.ok, true);
+  assert.equal((await handleChatDatos(env, req(), { q, pro: 'otro' }, deps)).status, 400);
+  assert.equal(parseDatos('nada'), null); assert.equal(parseDatos('{"preguntas":[{"q":"¿Edad?","opts":["a","b"]}]}}').length, 1, 'con una llave de más'); assert.equal(parseDatos('{"preguntas":[{"q":"¿Edad?","opts":["a","b"]},{"q":"¿Peso?"}]').length, 2, 'con una llave de menos'); assert.equal(parseDatos({ preguntas: [{ q: '¿Qué edad tiene?', opts: ['a', 'b'] }] }).length, 1, 'también si llega como objeto'); }
 console.log('Chat de la web: OK');

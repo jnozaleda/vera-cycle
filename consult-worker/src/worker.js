@@ -42,7 +42,7 @@ const WA_PRICE = eurText(PLANS.whatsapp.eur);
 const waEur = (request) => (request.cf?.country === 'AR' && PLANS.whatsapp.ar ? PLANS.whatsapp.ar.eur : PLANS.whatsapp.eur);
 import { PLANS, VIDEO_PROS, paymentsOn, createCheckout, sessionStatus, handleWebhook, getBalance, spendCredit, markDay, waCode, isAcomp } from './stripe.js';
 import { handleSerie, handleSerieBaja, sendSerieDue } from './serie.js';
-import { handleChat, handleChatMail, sendChatFollowups, chatRulesPage } from './chat.js';
+import { handleChat, handleChatMail, handleChatDatos, sendChatFollowups, chatRulesPage } from './chat.js';
 import { handleFupPage } from './fupia.js';
 import { newThreadId, relayAddress, parseRelayAddress, sealEmail, openEmail, saveThread, loadThread, parseIncoming, isAutomatic } from './relay.js';
 
@@ -1314,6 +1314,7 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     // Reserva de plaza en un programa por etapa (Noza, 27 nov): sin pagar. Correo cifrado en D1 (reservas), aviso al equipo y panel
     // Chat de la web (chat.js, 1 dic): de momento con respuestas de prueba sacadas de las guías, sin IA
     if (url.pathname === '/chat') { const r = await handleChat(env, request, body, { hmac, bump, madridDay, notify: (sub, text) => { const job = Promise.all([notify(env, sub, text, sendMail), sendMail(env, { to: PROS.gineco.email, from: TEAM_FROM, replyTo: 'contacto@hera-gine.com', subject: sub, text, html: `<div style="font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;white-space:pre-wrap;max-width:560px">${esc(text)}</div>` })]); if (ctx?.waitUntil) ctx.waitUntil(job); else return job; } }); if (r.status === 200 && !body.t && r.body?.kind) await record(env, { e: `chat:${r.body.kind}`, p: await personTag(env, request, madridDay(), body.p) }, sendMail, ctx); return reply(r.status, r.body); }
+    if (url.pathname === '/chat/datos') { const r = await handleChatDatos(env, request, body, { hmac, bump, madridDay }); return reply(r.status, r.body); }
     if (url.pathname === '/chat/correo') { const r = await handleChatMail(env, body, { normalizeEmail, sealEmail, sendMail, bump }); return reply(r.status, r.body); }
     // Acompañamiento gratis por correo (28 nov): alta con su permiso; el primer correo sale al momento
     if (url.pathname === '/serie') {
@@ -1531,7 +1532,8 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
           const camp = /^[a-z0-9_]{1,24}$/.test(String(body.camp || '')) ? body.camp : '';
           const fromAd = body.src === 'ads';
           const tag = await personTag(env, request, madridDay(), body.p);
-          await record(env, { e: `consulta:${body.to}`, p: tag, note: [fromAd ? `vino de un anuncio${camp ? ` (${camp})` : ''}` : '', viaName ? `vino desde ${viaName}` : '', paid ? 'consulta pagada' : ''].filter(Boolean).join(', ') }, sendMail, ctx);
+          await record(env, { e: `consulta:${body.to}`, p: tag, note: [fromAd ? `vino de un anuncio${camp ? ` (${camp})` : ''}` : '', viaName ? `vino desde ${viaName}` : '', body.desde === 'chat' ? 'enviada desde el chat' : '', paid ? 'consulta pagada' : ''].filter(Boolean).join(', ') }, sendMail, ctx);
+          if (body.desde === 'chat') await bump(env, 'consulta_desde_chat');
           if (fromAd) await record(env, { e: camp ? `consulta_anuncio:${camp}` : 'consulta_anuncio', p: tag }, sendMail, ctx);
           // Conversión para Google Ads: el código del clic (gclid, de esta misma visita) y la hora, 90 días; Google lo recoge del CSV
           if (fromAd && /^[\w-]{10,200}$/.test(String(body.gclid || ''))) await env.KV.put(`conv:${Date.now()}:${id}`, JSON.stringify({ g: body.gclid, n: 'Consulta enviada' }), { expirationTtl: 90 * 86400 });

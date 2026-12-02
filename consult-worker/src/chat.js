@@ -5,7 +5,7 @@
 // 2 días: su correo, la guía y la profesional. El texto de la conversación no se guarda en Hera.
 // Límite: 30 preguntas al día por persona (huella diaria de IP y navegador), para evitar abusos.
 import { GUIAS } from './chat-index.js';
-import { ALARMAS, ALARMA_TEXTO, NO_RESPONDE, INSTRUCCIONES, AJUSTES, PALABRAS_SALUD, FUERA_DE_TEMA_TEXTO } from './chat-reglas.js';
+import { ALARMAS, ALARMA_TEXTO, NO_RESPONDE, INSTRUCCIONES, AJUSTES, PALABRAS_SALUD, FUERA_DE_TEMA_TEXTO, DATOS_CLAVE, INSTRUCCIONES_DATOS } from './chat-reglas.js';
 
 const DAY = 86400000;
 const WEB = 'https://hera-gine.com';
@@ -94,6 +94,67 @@ async function aiAnswer(env, q, prev, from) {
   if (/FUERA_TEMA/.test(text)) return { offtopic: true, g: ctx[0], usage };
   if (!text || /NO_ESTA/.test(text)) return { no: true, g: ctx[0], usage };
   return { text: text.slice(0, 1200), g: ctx[0], usage };
+}
+
+// Pasar a la profesional desde el chat (Noza, 2 dic: «implementa»). POST /chat/datos:
+//  - sin answers: qué datos faltan (0 a 3 preguntas con opciones). Con IA si está; si no, o si falla, las 2 primeras de la lista.
+//  - con answers: comprueba las señales de alarma con la duda y lo que ha contestado (p. ej. «menos de 3 meses» + fiebre).
+// La consulta se envía después con /ask, como la del formulario, con la duda, los datos y lo que le respondió el chat.
+const cleanQs = (list) => (Array.isArray(list) ? list : []).slice(0, 3).map((x) => ({
+  q: String(x?.q || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+  opts: (Array.isArray(x?.opts) ? x.opts : []).map((o) => String(o || '').replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean).slice(0, 5),
+})).filter((x) => x.q.length > 3 && x.q.includes('?')).map((x) => (x.opts.length === 1 ? { ...x, opts: [] } : x));
+const tryParse = (x) => { try { const o = JSON.parse(x); return Array.isArray(o.preguntas) ? cleanQs(o.preguntas) : null; } catch { return null; } };
+export function parseDatos(text) {
+  // Workers AI a veces devuelve el JSON ya convertido en objeto
+  if (text && typeof text === 'object') return Array.isArray(text.preguntas) ? cleanQs(text.preguntas) : null;
+  // El primer objeto JSON completo (contando llaves): la IA a veces añade texto o una llave de más al final
+  const t = String(text || ''); const i = t.indexOf('{'); if (i < 0) return null;
+  let depth = 0, inStr = false, esc2 = false;
+  for (let j = i; j < t.length; j++) {
+    const c = t[j];
+    if (inStr) { if (esc2) esc2 = false; else if (c === '\\') esc2 = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true; else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return tryParse(t.slice(i, j + 1));
+  }
+  // Le faltan llaves al final (también pasa): se cierran y se intenta
+  return depth > 0 && !inStr ? tryParse(t.slice(i).trimEnd() + '}'.repeat(depth)) : null;
+}
+export async function handleChatDatos(env, request, body, deps) {
+  const pro = DATOS_CLAVE[body.pro] ? body.pro : '';
+  const q = String(body.q || '').trim().slice(0, 600);
+  if (!pro || q.length < 3) return { status: 400, body: { error: 'bad' } };
+  const team = body.t === 1;
+  // Comprobación de alarma con lo contestado
+  if (Array.isArray(body.answers)) {
+    const all = norm(`${q} ${body.answers.slice(0, 3).map((x) => `${String(x?.q || '').slice(0, 120)} ${String(x?.a || '').slice(0, 120)}`).join(' ')}`);
+    if (ALARM.some((re) => re.test(all))) { if (!team) await deps.bump(env, 'chat_pasa_alarma'); return { status: 200, body: { alarm: ALARMA_TEXTO } }; }
+    return { status: 200, body: { ok: true } };
+  }
+  // Mismo límite diario que las preguntas del chat
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const key = `chatq:${(await deps.hmac(env.HASH_SALT, `${deps.madridDay()}:${ip}:${request.headers.get('user-agent') || ''}`)).slice(0, 20)}`;
+  const n = Number(await env.KV.get(key)) || 0;
+  if (n >= AJUSTES.preguntasAlDia && !team) return { status: 429, body: { error: 'limit' } };
+  await env.KV.put(key, String(n + 1), { expirationTtl: 2 * 86400 });
+  const fallback = DATOS_CLAVE[pro].slice(0, 2).map(({ q: x, opts }) => ({ q: x, opts: [...opts] }));
+  let preguntas = fallback, mode = 'lista';
+  if (env.CHAT_AI === '1' && env.AI) {
+    try {
+      const lista = DATOS_CLAVE[pro].map((x) => `- ${x.q}${x.opts.length ? ` (${x.opts.join(' / ')})` : ''}`).join('\n');
+      const a = String(body.a || '').slice(0, 1200);
+      const messages = [{ role: 'system', content: `${INSTRUCCIONES_DATOS}\n\nPROFESIONAL: ${PRO_NAME[pro]} (${pro === 'gineco' ? 'ginecólogo' : pro})\nLISTA:\n${lista}` },
+        { role: 'user', content: `DUDA: ${q}${a ? `\n\nLO QUE YA LE RESPONDIÓ EL CHAT: ${a}` : ''}` }];
+      const run = env.AI.run(AJUSTES.modelo, { messages, max_tokens: 300, temperature: 0.1 });
+      const out = await Promise.race([run, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), AJUSTES.segundosMaximo * 1000))]);
+      await deps.bump(env, 'chat_ia_llamada');
+      if (out?.usage) { await deps.bump(env, 'chat_ia_tok_in', undefined, Number(out.usage.prompt_tokens) || 0); await deps.bump(env, 'chat_ia_tok_out', undefined, Number(out.usage.completion_tokens) || 0); }
+      const parsed = parseDatos(out?.response);
+      if (parsed) { preguntas = parsed; mode = 'ia'; } else await env.KV.put('chat:datos:raw', JSON.stringify({ at: Date.now(), out: typeof out?.response === 'string' ? out.response.slice(0, 600) : out?.response ?? null }).slice(0, 1200), { expirationTtl: 86400 }).catch(() => {}); // para ver por qué no se entendió
+    } catch (e) { console.log(`chat datos ${e.message}`); await deps.bump(env, 'chat_ia_fallo'); }
+  }
+  if (!team) { await deps.bump(env, 'chat_pasa'); await deps.bump(env, `chat_pasa:${pro}`); if (!preguntas.length) await deps.bump(env, 'chat_pasa_sin_datos'); }
+  return { status: 200, body: { preguntas, mode } };
 }
 
 /** POST /chat */

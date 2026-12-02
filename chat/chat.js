@@ -19,7 +19,7 @@
   const isEmail = (e) => /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,24}$/i.test(e.trim());
   const CSS = `.hc{background:#fff;border:1px solid #E5E1D8;border-radius:14px;padding:14px;text-align:left;font-family:Inter,system-ui,sans-serif;color:#2F3631}
 .hc-ex{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hc-ex button{font:13px Inter,sans-serif;border:1px solid #E5E1D8;border-radius:999px;padding:7px 11px;color:#45574C;background:#FAF9F4;cursor:pointer;text-align:left}
-.hc-log{display:grid;gap:8px}.hc-log:empty{display:none}.hc-u{justify-self:end;max-width:88%;background:#45574C;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.hc-log{display:grid;gap:8px;align-content:start}.hc-log:empty{display:none}.hc-u{justify-self:end;max-width:88%;background:#45574C;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
 .hc-a{max-width:94%;background:#F3F1EA;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;line-height:1.5}.hc-a p{margin:0}.hc-tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:#6E6C67;background:#E8E4DA;border-radius:5px;padding:2px 6px;margin-bottom:6px}
 .hc-beta{font-size:12.5px;color:#8A7045;margin:0 0 6px!important}.hc-src{margin-top:6px!important;font-size:13px;color:#6E6C67}.hc-src a{color:#45574C;font-weight:600}.hc-al{background:#FCEAE6;color:#8C1D18;font-weight:600}.hc-wait{color:#6E6C67;font-size:14px}
 .hc-row{display:flex;gap:8px;margin-top:10px}.hc-row textarea{flex:1;min-width:0;font:16px/1.4 Inter,sans-serif;border:1px solid #CFCAC0;border-radius:10px;padding:11px 12px;resize:none;height:48px;background:#fff;color:#2F3631}
@@ -35,7 +35,11 @@
 .hc-pq{font-weight:600;font-size:14px;margin:10px 0 6px!important}.hc-pq:first-of-type{margin-top:6px!important}.hc-ch{display:flex;flex-wrap:wrap;gap:6px}.hc-ch button{font:13.5px Inter,sans-serif;border:1px solid #D9D3C3;background:#fff;color:#2F3631;border-radius:999px;padding:7px 11px;cursor:pointer}.hc-ch button[aria-pressed=true]{background:#45574C;border-color:#45574C;color:#fff}
 .hc-a input[type=text],.hc-a input[type=email]{font:16px Inter,sans-serif;border:1px solid #CFCAC0;border-radius:10px;padding:10px 12px;width:100%;background:#fff;min-height:44px;color:#2F3631;box-sizing:border-box}.hc-a input.bad{border-color:#B3261E}
 .hc-a .hc-go{width:100%;margin-top:12px;display:grid;justify-items:center;padding:10px 16px}.hc-a .hc-go small{font-weight:400;font-size:12.5px;opacity:.85}.hc-a .hc-x{display:block;margin:8px auto 0}.hc-a .hc-ok{margin-top:10px}
-.hc-pa{max-width:100%!important}.hc [hidden]{display:none!important}
+.hc-pa{max-width:100%!important}
+.hc-hl{display:flex;align-items:center;gap:8px;width:calc(100% + 24px);margin:10px -12px -10px;padding:9px 12px;border:0;border-top:1px solid #E5E1D8;background:none;border-radius:0 0 14px 4px;font:600 14.5px Inter,sans-serif;color:#45574C;cursor:pointer;text-align:left}.hc-hl img{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}.hc-hl em{margin-left:auto;font-style:normal}.hc-hl:hover{background:#ECE9E0}
+.hc-row textarea{border-radius:24px!important;padding:11px 16px!important}.hc-row button{width:48px;padding:0!important;border-radius:50%!important;display:grid;place-items:center;flex:none}
+.hc-ft{text-align:center;font-size:11.5px!important;margin-top:7px!important}.hc-tail .hc-ml{margin:0 0 8px}
+.hc [hidden]{display:none!important}
 .hc-ft{margin:10px 0 0;font-size:12px;color:#8A8A8E;line-height:1.45}.hc-done{background:#DCEBE4;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}.hc-err{color:#B3261E;font-size:13.5px;margin:6px 0 0}`;
 
   function mount(el) {
@@ -47,19 +51,20 @@
     let st = ss.get(KEY) || { convo: [], pro: el.dataset.pro || '', mailed: false, mailDismissed: false };
     const save = () => ss.set(KEY, st);
     const hasMail = () => st.mailed || !!ls.get('hera-chat-mail');
-    el.innerHTML = `<div class="hc">${ex.length ? `<div class="hc-ex">${ex.map((q) => `<button type="button">${esc(q)}</button>`).join('')}</div>` : ''}<div class="hc-log" aria-live="polite"></div><div class="hc-extra"></div>
-<form class="hc-row"><label class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tu duda</label><textarea maxlength="600" placeholder="Escribe tu duda…" enterkeyhint="send"></textarea><button type="submit">Enviar</button></form>
-<div class="hc-tail"></div><p class="hc-err" hidden></p><p class="hc-ft">Respuesta automática a partir de las guías de Hera: no es un diagnóstico. Si es urgente, llama al 112. No guardamos tu pregunta.</p></div>`;
+    el.innerHTML = `<div class="hc">${ex.length ? `<div class="hc-ex">${ex.map((q) => `<button type="button">${esc(q)}</button>`).join('')}</div>` : ''}<div class="hc-tail"></div><div class="hc-log" aria-live="polite"></div><div class="hc-extra"></div>
+<form class="hc-row"><label class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tu duda</label><textarea maxlength="600" placeholder="Escribe tu duda…" enterkeyhint="send"></textarea><button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<p class="hc-err" hidden></p><p class="hc-ft">No es un diagnóstico · Urgencias: 112</p></div>`;
     const log = el.querySelector('.hc-log'), extra = el.querySelector('.hc-extra'), form = el.querySelector('.hc-row'), ta = form.querySelector('textarea'), btn = form.querySelector('button'), errEl = el.querySelector('.hc-err'), exEl = el.querySelector('.hc-ex'), tail = el.querySelector('.hc-tail');
-    const bubble = (x) => {
+    const bubble = (x, hand) => {
       const u = `<div class="hc-u">${esc(x.q)}</div>`;
       if (!x.a) return u;
       if (x.kind === 'alarm') return `${u}<div class="hc-a hc-al"><p>${esc(x.a)}</p></div>`;
       const tag = x.kind === 'offtopic' ? 'SOLO PREGUNTAS DE SALUD' : x.kind === 'outside' ? 'NO LO TENEMOS EN LAS GUÍAS' : x.beta ? 'BETA · TEXTO DE LA GUÍA' : 'SEGÚN LAS GUÍAS DE HERA';
-      return `${u}<div class="hc-a"><span class="hc-tag">${tag}</span>${x.beta ? '<p class="hc-beta">El asistente está en pruebas: esta vez te mostramos lo que dice la guía.</p>' : ''}<p>${esc(x.a)}</p>${x.src ? `<p class="hc-src">Fuente: <a href="${esc(x.src.url)}">${esc(x.src.title)}</a></p>` : ''}</div>`;
+      return `${u}<div class="hc-a"><span class="hc-tag">${tag}</span>${x.beta ? '<p class="hc-beta">El asistente está en pruebas: esta vez te mostramos lo que dice la guía.</p>' : ''}<p>${esc(x.a)}</p>${x.src ? `<p class="hc-src">Fuente: <a href="${esc(x.src.url)}">${esc(x.src.title)}</a></p>` : ''}${hand ? handLine() : ''}</div>`;
     };
     const ROLE = { gineco: 'Ginecólogo', matrona: 'Matrona', pediatra: 'Pediatra' };
-    const handBtn = () => { const p = st.pro || 'gineco'; return `<button type="button" class="hc-hand"><img src="/portada/equipo/${IMG[p]}.jpg?v=3" alt="" width="38" height="38"><span><b>¿Quieres que te lo mire ${NAME[p]}?</b>${ROLE[p]} · te responde por escrito en menos de 24 h</span><em aria-hidden="true">→</em></button><a class="hc-direct" href="/?web=1&amp;desde=chat#preguntar-${p}">Prefiero escribir directamente a una profesional</a>`; };
+    // Chat más limpio (Noza, 2 dic): pasar a la profesional es una línea al pie de la última respuesta
+    const handLine = () => { const p = st.pro || 'gineco'; return `<button type="button" class="hc-hl"><img src="/portada/equipo/${IMG[p]}.jpg?v=3" alt="" width="24" height="24"><span>¿Quieres que te lo mire ${NAME[p]}?</span><em aria-hidden="true">→</em></button>`; };
     // Pasar a la profesional dentro del chat (Noza, 2 dic): datos que faltan → correo → enviar con /ask, como el formulario
     const lastQA = () => [...st.convo].reverse().find((x) => x.a && x.kind !== 'offtopic' && x.kind !== 'alarm') || st.convo[st.convo.length - 1] || {};
     const handHtml = () => {
@@ -84,38 +89,40 @@
       const ans = x.a ? `\n\nLo que ya le respondió el chat de Hera (${x.beta ? 'texto de la guía' : 'según las guías'}):\n${x.a}` : '';
       return (head + ans).slice(0, 1990);
     };
-    const mailCard = (gate) => `<div class="hc-card ${gate ? 'hc-gate' : 'hc-mail'}"><b>${gate ? 'Para seguir, déjanos tu correo' : '¿Te lo mandamos al correo?'}</b><span>${gate ? 'Te mandamos la conversación y puedes seguir preguntando.' : 'Para tenerlo a mano. En 2 días te preguntamos una sola vez qué tal.'}</span><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label><button type="button" class="hc-go">${gate ? 'Seguir' : 'Enviármelo'}</button>${gate ? '' : '<button type="button" class="hc-x">Ahora no</button>'}</div>`;
+    const mailCard = (gate) => `<div class="hc-card ${gate ? 'hc-gate' : 'hc-mail'}"><b>${gate ? 'Para seguir, déjanos tu correo' : 'Te mandamos la conversación'}</b><span>${gate ? 'Te mandamos la conversación y puedes seguir preguntando.' : 'Para tenerlo a mano. En 2 días te preguntamos una sola vez qué tal.'}</span><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label><button type="button" class="hc-go">${gate ? 'Seguir' : 'Enviármelo'}</button>${gate ? '' : '<button type="button" class="hc-x">Ahora no</button>'}</div>`;
     // Correo, versión compacta (1 dic, Noza): una línea bajo la caja de escribir; el correo y la casilla solo al pulsarla
     const mailLine = () => (st.mailOpen
       ? `<div class="hc-mc hc-card"><div class="hc-mrow"><input type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" value="${esc(ls.get('hera-ask-email'))}"><button type="button" class="hc-go">Mandar</button></div><label class="hc-ok"><input type="checkbox"><span>Acepto que Hera me envíe esta conversación y un correo de seguimiento. <a href="/privacy.html#chat">Privacidad</a></span></label></div>`
       : '<p class="hc-ml">¿Te lo mandamos al correo? <button type="button" class="hc-ml-b">Enviármelo</button></p>');
+    const mailBtns = () => document.querySelectorAll(`[data-hc-mail="${from}"]`);
     const render = () => {
-      log.innerHTML = st.convo.map(bubble).join('');
       if (exEl) exEl.hidden = st.convo.length > 0;
       const asked = st.convo.filter((x) => x.a).length;
       const gate = !hasMail() && asked >= FREE;
-      form.hidden = gate;
-      let h = '';
-      if (asked && st.mailed) h += '<p class="hc-done">Te hemos mandado la conversación al correo.</p>';
-      if (gate) h += mailCard(true);
-      if (st.hand) h += `<div class="hc-log">${handHtml()}</div>`;
-      else if (asked && st.convo.some((x) => x.a && x.kind !== 'offtopic')) h += handBtn();
-      if (st.hand && ['cargando', 'datos', 'correo'].includes(st.hand.step)) form.hidden = true;
-      extra.innerHTML = h;
       const handBusy = st.hand && ['cargando', 'datos', 'correo'].includes(st.hand.step);
-      tail.innerHTML = asked && !gate && !hasMail() && !handBusy ? mailLine() : '';
+      form.hidden = gate || !!handBusy;
+      // Última respuesta donde ofrecer a la profesional (no en alarmas ni preguntas que no son de salud)
+      let hi = -1; if (!st.hand) st.convo.forEach((x, i) => { if (x.a && x.kind !== 'alarm' && x.kind !== 'offtopic') hi = i; });
+      let h = st.convo.map((x, i) => bubble(x, i === hi)).join('');
+      if (asked && st.mailed) h += '<p class="hc-done">Te hemos mandado la conversación al correo.</p>';
+      if (st.hand) h += handHtml();
+      if (gate) h += mailCard(true);
+      else if (st.mailOpen && !hasMail()) h += mailCard(false);
+      log.innerHTML = h;
+      // Sobre para mandarse la conversación: botón de fuera (cabecera de la hoja) o, si no hay, un enlace pequeño arriba
+      const canMail = asked > 0 && !hasMail() && !gate;
+      const ext = mailBtns(); ext.forEach((b) => { b.hidden = !canMail; b.setAttribute('aria-pressed', String(!!st.mailOpen)); });
+      tail.innerHTML = !ext.length && canMail && !st.mailOpen ? '<p class="hc-ml"><button type="button" class="hc-ml-b">Mandarme la conversación por correo</button></p>' : '';
       wire();
     };
+    const openMail = () => { if (!st.convo.some((x) => x.a) || hasMail()) return; st.mailOpen = !st.mailOpen; save(); render(); if (st.mailOpen) { hit('clic:chat_correo'); const c = log.querySelector('.hc-mail'); c?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); c?.querySelector('input[type=email]')?.focus({ preventScroll: true }); } };
+    mailBtns().forEach((b) => b.addEventListener('click', openMail));
     function wire() {
-      extra.querySelector('.hc-hand')?.addEventListener('click', () => startHand());
-      extra.querySelector('.hc-direct')?.addEventListener('click', () => {
-        hit('clic:chat_directo');
-        const txt = `Le he preguntado al chat de Hera:\n${st.convo.map((x) => `- ${x.q}`).join('\n')}\n\nMi caso: `;
-        ls.set('hera-ask-prefill', JSON.stringify({ text: txt.slice(0, 1800), at: Date.now() }));
-      });
+      log.querySelector('.hc-hl')?.addEventListener('click', () => startHand());
       wireHand();
-      tail.querySelector('.hc-ml-b')?.addEventListener('click', () => { st.mailOpen = true; save(); render(); hit('clic:chat_correo'); tail.querySelector('input[type=email]')?.focus(); });
-      const card = extra.querySelector('.hc-card.hc-gate, .hc-card.hc-mail') || tail.querySelector('.hc-card');
+      tail.querySelector('.hc-ml-b')?.addEventListener('click', openMail);
+      log.querySelector('.hc-mail .hc-x')?.addEventListener('click', () => { st.mailOpen = false; save(); render(); });
+      const card = log.querySelector('.hc-card.hc-gate, .hc-card.hc-mail');
       if (!card) return;
       const mail = card.querySelector('input[type=email]'), ok = card.querySelector('.hc-ok input'), go = card.querySelector('.hc-go');
       ok.addEventListener('change', () => ok.closest('.hc-ok').classList.remove('bad'));
@@ -146,15 +153,15 @@
       } catch { st.hand.preguntas = []; }
       st.hand.answers = st.hand.preguntas.map((pq) => ({ q: pq.q, a: '' }));
       st.hand.step = st.hand.preguntas.length ? 'datos' : 'correo';
-      save(); render(); extra.querySelector('.hc-datos, .hc-pa')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      save(); render(); log.querySelector('.hc-datos, .hc-pa')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     function wireHand() {
       const h = st.hand; if (!h) return;
-      extra.querySelectorAll('.hc-ch button').forEach((b) => b.addEventListener('click', () => {
+      log.querySelectorAll('.hc-ch button').forEach((b) => b.addEventListener('click', () => {
         const i = Number(b.dataset.i); h.answers[i].a = h.answers[i].a === b.textContent ? '' : b.textContent; save();
         b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && !!h.answers[i].a)));
       }));
-      extra.querySelectorAll('.hc-datos input[type=text]').forEach((inp) => inp.addEventListener('input', () => { h.answers[Number(inp.dataset.i)].a = inp.value.trim().slice(0, 80); save(); }));
+      log.querySelectorAll('.hc-datos input[type=text]').forEach((inp) => inp.addEventListener('input', () => { h.answers[Number(inp.dataset.i)].a = inp.value.trim().slice(0, 80); save(); }));
       const next = async (skip) => {
         if (skip) h.answers.forEach((x) => { x.a = ''; });
         hit(skip ? 'clic:chat_pasa_sin_datos' : 'clic:chat_pasa_datos');
@@ -165,11 +172,11 @@
             if (j.alarm) { h.alarm = j.alarm; h.step = 'alarma'; save(); render(); return; }
           } catch { /* sin comprobación: sigue */ }
         }
-        h.step = 'correo'; save(); render(); extra.querySelector('.hc-pa input[type=email]')?.focus();
+        h.step = 'correo'; save(); render(); log.querySelector('.hc-pa input[type=email]')?.focus();
       };
-      extra.querySelector('.hc-seguir')?.addEventListener('click', () => next(false));
-      extra.querySelector('.hc-saltar')?.addEventListener('click', () => next(true));
-      const go = extra.querySelector('.hc-enviar'); if (!go) return;
+      log.querySelector('.hc-seguir')?.addEventListener('click', () => next(false));
+      log.querySelector('.hc-saltar')?.addEventListener('click', () => next(true));
+      const go = log.querySelector('.hc-enviar'); if (!go) return;
       const mail = go.parentElement.querySelector('input[type=email]'), ok = go.parentElement.querySelector('.hc-ok input');
       ok.addEventListener('change', () => ok.closest('.hc-ok').classList.remove('bad'));
       go.addEventListener('click', async () => {

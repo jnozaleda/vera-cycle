@@ -191,7 +191,8 @@ body.chat-on .csheet { transform: translateY(0); visibility: visible; }
 body.chat-lock { overflow: hidden; }
 .cgrab { width: 42px; height: 4px; border-radius: 4px; background: #D7D2C7; margin: 8px auto 0; flex: 0 0 auto; }
 .chead { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 16px; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
-.clogo { font: 600 20px/1 'Newsreader', Georgia, serif; color: var(--plum); }
+.clogo { width: 30px; height: auto; flex: none; }
+.cs-x[hidden] { display: none; } .cs-mail[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
 .cwho { flex: 1; min-width: 0; }
 .cwho b { display: block; font: 600 14px Inter, sans-serif; color: var(--plum); }
 .cwho span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
@@ -2176,7 +2177,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
 <div class="cveil" id="chat-veil"></div>
 <div class="csheet" id="chat-sheet" role="dialog" aria-modal="true" aria-labelledby="chat-sheet-t" aria-hidden="true">
   <div class="cgrab" aria-hidden="true"></div>
-  <div class="chead"><div class="clogo">hera</div><div class="cwho"><b id="chat-sheet-t">Tu duda, al momento</b><span>Gratis · sin registro · respuesta automática</span></div><button type="button" class="cs-x" id="chat-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="chead"><img class="clogo" src="/app/brand/hera-symbol.svg" alt="Hera" width="30" height="26"><div class="cwho"><b id="chat-sheet-t">Tu duda, al momento</b><span>Gratis · respuesta automática</span></div><button type="button" class="cs-x cs-mail" data-hc-mail="portada" aria-label="Mandarme la conversación por correo" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button><button type="button" class="cs-x" id="chat-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="cbody"><div class="hchat" data-hera-chat data-from="portada" data-chat-ex='["¿Puedo comer jamón estando embarazada?","¿Cuánto dura el sangrado después del parto?","¿Qué hago si mi bebé tiene fiebre?"]'></div></div>
 </div>
 <script>

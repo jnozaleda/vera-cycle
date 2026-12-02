@@ -14,7 +14,7 @@ export function fupEmail() {
   const faces = ['gonzalo', 'marina', 'lucia'].map((f) => `<img src="${WEB}/portada/equipo/${f}.jpg?v=3" alt="" width="34" height="34" style="border-radius:50%;vertical-align:middle;margin-right:2px">`).join('');
   const html = `<div style="display:none;max-height:0;overflow:hidden">Respuesta al momento, gratis y sin registro. Y si hace falta, te pasamos con Gonzalo, Marina o Lucía.</div>
 <div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55"><div style="max-width:520px;margin:0 auto">
-<div style="font-family:Georgia,serif;font-size:28px;color:#45574C;margin-bottom:18px">Hera</div>
+<img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:18px">
 <div style="font-family:Georgia,serif;font-size:25px;color:#45574C;line-height:1.2;margin-bottom:10px">Ahora puedes resolver tus dudas al momento, gratis</div>
 <p>Hola. Hace unos días nos escribiste una consulta en Hera. Queremos contarte una novedad: ya puedes preguntar tus dudas de regla, embarazo, posparto, tu bebé o menopausia y te respondemos <b>al momento</b>, gratis y sin registro.</p>
 <p style="margin:20px 0"><a href="${URL_IA}" style="display:inline-block;background:#45574C;color:#ffffff;text-decoration:none;font-weight:600;border-radius:8px;padding:13px 20px;font-size:16px">Preguntar mi duda</a></p>

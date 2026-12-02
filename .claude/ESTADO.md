@@ -20,6 +20,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-12-02
+- **Logo nuevo de Hera** (Noza: «dale», icono A). Símbolo de hoja con punto y dos pétalos + «hera» en Newsreader, redibujado en vectorial desde su imagen. Cambia en: cabecera, pie y menú de todas las páginas (`tools/web-shell.mjs`, `tools/menu.mjs`, portada, equipo, privacidad, soporte, opinión), icono de pestaña y de móvil (`favicon.ico`, `app/icons/*`), la app (icono, carga y cabecera; caché `vera-web-v138`), los correos (`app/brand/hera-logo-correo.png`) y la imagen al compartir enlaces (`portada/compartir.jpg?v=2`). Versiones por etapa en `app/brand/hera-logo-{regla,embarazo,posparto,menopausia}.svg`. También: las pruebas de Black Friday del servicio van con el reloj del 30 nov (terminó el 1 dic y fallaban por la fecha). Servicio desplegado. Estado: publicado.
+
 ### 2026-12-01
 - **Fin de Black Friday (revisión programada, 1 dic 23:59).** Anuncios: todas las campañas de Hera siguen en pausa y ningún anuncio menciona «1 €» ni «Black Friday» (los antiguos en pausa siguen diciendo «2 consultas gratis», «Desde 7 €» y «9 €»: no reactivarlos sin cambiarlos). Web: el código de Black Friday de `index.html` ya no se activa (la oferta terminó el 22 nov y `BF_END` ha pasado); el precio visible es el actual (gratis si es rápido, 5 € la completa). Consultas guardadas a 1 €: 3, las 3 abrieron el pago y ninguna pagó (caducadas; el contador marca 4 caducadas, una repetida o de prueba).
 - **Instagram de Hera en la web** (Noza: «ya tenemos perfil de IG»). Enlace «Instagram» a instagram.com/heragine en el pie de todas las páginas (portada, equipo, privacidad, soporte y las generadas con `tools/web-shell.mjs`) y `sameAs` en los datos de Hera para Google. Estado: publicado.

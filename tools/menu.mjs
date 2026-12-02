@@ -15,7 +15,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 export const MENU_BUTTON = '<button type="button" class="hm-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="hm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
 
 export const MENU_PANEL = `<div class="hm" id="hm" hidden><div class="hm-bg" data-hm-close></div><nav class="hm-p" role="dialog" aria-modal="true" aria-label="Menú">
-<div class="hm-h"><a class="hm-wm" href="/">Hera</a><button type="button" class="hm-x" aria-label="Cerrar el menú" data-hm-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="hm-h"><a class="hm-wm" href="/" aria-label="Hera, inicio"><img src="/app/brand/hera-logo-compact.svg" alt="Hera" width="101" height="28" style="display:block"></a><button type="button" class="hm-x" aria-label="Cerrar el menú" data-hm-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="hm-l">${MENU_ITEMS.map(([g, items]) => `<p class="hm-g">${g}</p><ul>${items.map(([h, t, k]) => `<li><a href="${h}" data-hm="${k}"><span>${t}</span>${chev}</a></li>`).join('')}</ul>`).join('')}</div>
 <div class="hm-f"><a class="hm-cta" href="/pregunta/" data-hm="cta_preguntar">Pregunta tu duda</a></div></nav></div>`;
 

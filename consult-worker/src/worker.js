@@ -89,7 +89,7 @@ const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
 function shell(inner) {
   return `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55">
 <div style="max-width:520px;margin:0 auto">
-<div style="font-family:Georgia,serif;font-size:28px;color:#45574C;margin-bottom:18px">Hera</div>${inner}
+<img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:18px">${inner}
 <p style="font-size:12px;color:#8A8A8E;margin-top:24px;border-top:1px solid #E5E1D8;padding-top:12px">Hera · Salud de la mujer, con profesionales · <a href="https://hera-gine.com" style="color:#45574C">hera-gine.com</a></p></div></div>`;
 }
 
@@ -909,7 +909,7 @@ const handler = {
         const fuera = !EU_COUNTRIES.has(String(request.cf?.country || 'ES'));
         const li = (path, txt) => `<li style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45574C" stroke-width="1.8" style="flex:0 0 20px;margin-top:2px">${path}</svg><span>${txt}</span></li>`;
         return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hera · Respuesta completa</title><body style="font:16px/1.5 -apple-system,Segoe UI,sans-serif;max-width:30em;margin:0 auto;padding:28px 18px 40px;color:#2F3631;background:#FAF9F4">
-<div style="font:400 26px Georgia,serif;color:#45574C;margin-bottom:20px">Hera</div>
+<img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:20px">
 <div style="display:flex;gap:14px;align-items:center"><img src="https://hera-gine.com/portada/equipo/${foto}.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b style="display:block">${esc(pro.name)}</b><span style="font-size:14px;color:#6E6C67">${esc(pro.role[0].toUpperCase() + pro.role.slice(1))} · más de 15 años de experiencia</span></div></div>
 <h1 style="font:400 25px/1.25 Georgia,serif;margin:22px 0 6px">${esc(pro.short)} ya ha leído tu consulta y te responde entera</h1>
 <ul style="list-style:none;padding:0;margin:0 0 18px">

@@ -24,7 +24,7 @@ export function feedbackEmail(pro, id, sig) {
   const btn = (r, solid) => `<a href="${link(`r=${r}`)}" style="display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px;padding:12px;margin:0 0 8px;border:1.5px solid #45574C;${solid ? 'background:#45574C;color:#ffffff' : 'background:#ffffff;color:#45574C'}">${RATING[r]}</a>`;
   const html = `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631">
 <div style="max-width:460px;margin:0 auto">
-<div style="font-family:Georgia,serif;font-size:28px;color:#45574C;margin-bottom:18px">Hera</div>
+<img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:18px">
 <p style="font-size:15px;line-height:1.5;margin:0 0 12px">Hola,</p>
 <p style="font-size:15px;line-height:1.5;margin:0 0 16px">Ayer <b>${esc(pro.short)}</b>, ${esc(pro.role)} de Hera, respondió a tu consulta. Nos ayudaría mucho saber si te sirvió: es un toque.</p>
 <p style="font-family:Georgia,serif;font-size:21px;color:#45574C;margin:0 0 12px">¿Te ayudó su respuesta?</p>

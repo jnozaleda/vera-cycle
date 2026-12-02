@@ -78,7 +78,7 @@ export function serieEmail(etapa, step, { first = false, gated = false, unsub, r
   }[etapa];
   if (gated) {
     const subject = `Te has apuntado a Hera · ${E.name}`;
-    const html = `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55"><div style="max-width:520px;margin:0 auto"><div style="font-family:Georgia,serif;font-size:28px;color:#45574C;margin-bottom:18px">Hera</div><div style="font-family:Georgia,serif;font-size:24px;color:#45574C;line-height:1.2;margin-bottom:10px">Ya estás dentro</div><p>${esc(welcome)}</p><p>Tu primer correo te llegará en los próximos días.</p><p style="margin-top:16px">${faces} <span style="color:#6E6C67;font-size:13.5px">${esc(E.firma)}, de Hera</span></p>${footer}</div></div>`;
+    const html = `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55"><div style="max-width:520px;margin:0 auto"><img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:18px"><div style="font-family:Georgia,serif;font-size:24px;color:#45574C;line-height:1.2;margin-bottom:10px">Ya estás dentro</div><p>${esc(welcome)}</p><p>Tu primer correo te llegará en los próximos días.</p><p style="margin-top:16px">${faces} <span style="color:#6E6C67;font-size:13.5px">${esc(E.firma)}, de Hera</span></p>${footer}</div></div>`;
     return { subject, html, text: `${welcome}\n\nTu primer correo te llegará en los próximos días.\n\n${E.firma}, de Hera\n\nDarme de baja: ${unsub}` };
   }
   const toca = etapa === 'embarazo' ? (first ? step.tocaAll : step.toca) || [] : [];
@@ -87,7 +87,7 @@ export function serieEmail(etapa, step, { first = false, gated = false, unsub, r
   const stats = step.stats ? `<table role="presentation" width="100%" cellspacing="6" cellpadding="0" style="margin:6px -6px 4px"><tr>${step.stats.map(([v, l]) => `<td style="background:#DCEBE4;border-radius:10px;padding:10px 6px;text-align:center"><div style="font-family:Georgia,serif;font-size:19px;color:#45574C">${esc(v)}</div><div style="font-size:11.5px;color:#6E6C67">${esc(l)}</div></td>`).join('')}</tr></table>` : '';
   const hi = first ? `<p style="background:#fff;border:1px solid #E5E1D8;border-radius:10px;padding:12px 14px;font-size:14.5px"><b>Bienvenida.</b> ${esc(welcome)}</p>` : '';
   const html = `<div style="background:#FAF9F4;padding:24px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;font-size:15px;line-height:1.55"><div style="max-width:520px;margin:0 auto">
-<div style="font-family:Georgia,serif;font-size:28px;color:#45574C;margin-bottom:18px">Hera</div>${hi}
+<img src="https://hera-gine.com/app/brand/hera-logo-correo.png" alt="Hera" width="120" height="33" style="display:block;border:0;width:120px;height:33px;margin-bottom:18px">${hi}
 <div style="font-family:Georgia,serif;font-size:25px;color:#45574C;line-height:1.2;margin:4px 0 10px">${esc(step.title)}</div>
 <p>${esc(step.intro)}</p>${stats}
 ${step.blocks.map((b) => H(b.h) + list(b.items)).join('')}

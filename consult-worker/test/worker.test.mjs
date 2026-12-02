@@ -800,6 +800,7 @@ console.log('consultas: OK');
 
 // Prueba Black Friday: con ab=bf y de anuncio, la consulta se guarda hasta pagar 1 € (sin gastar gratis)
 {
+  const RN0 = Date.now, sh = RN0() - Date.parse('2026-11-30T12:00:00+01:00'); if (sh > 0) Date.now = () => RN0() - sh; // Black Friday terminó el 1 dic: esta prueba va con el reloj del 30 nov
   const P0 = env.PAYMENTS, K0 = env.STRIPE_SECRET_KEY, R0 = env.RELAY;
   env.PAYMENTS = 'on'; env.STRIPE_SECRET_KEY = 'sk_test_x'; env.RELAY = '1';
   const DB0 = env.DB;
@@ -815,6 +816,7 @@ console.log('consultas: OK');
   assert.ok(nb.j.ok, 'sin anuncio, gratis');
   env.PAYMENTS = P0; env.STRIPE_SECRET_KEY = K0; env.RELAY = R0; env.DB = DB0;
   console.log('Prueba Black Friday: OK');
+  Date.now = RN0;
 }
 
 // Evento de la prueba Black Friday aceptado por /hit
@@ -909,14 +911,16 @@ console.log('consultas: OK');
 
 // Recordatorios de pago pendiente (21 nov): el 1.º a la hora, el 2.º (último) a las 24 h, y ninguno más
 {
+  const RN0 = Date.now, sh = RN0() - Date.parse('2026-11-30T12:00:00+01:00'); if (sh > 0) Date.now = () => RN0() - sh; // Black Friday terminó el 1 dic: esta prueba va con el reloj del 30 nov
   const { remindHolds } = await import('../src/worker.js');
   const P0 = env.PAYMENTS, K0 = env.STRIPE_SECRET_KEY;
   env.PAYMENTS = 'on'; env.STRIPE_SECRET_KEY = 'sk_test_x';
   const DB0 = env.DB;
   env.DB = { prepare: (sql) => { const st = DB0.prepare(sql); return { ...st, bind: (...a) => { const b = st.bind(...a); return Object.assign(Object.create(Object.getPrototypeOf(b) || Object.prototype), b, { first: b.first ? b.first.bind(b) : async () => null }); } }; } };
+  const before = new Set(store.keys());
   const r = await call('/ask', { email: 'recordar@example.com', to: 'gineco', text: 'Duda para los recordatorios', context: '', src: 'ads', camp: 'gineco', ab: 'bf' });
   assert.ok(r.j.held, JSON.stringify(r.j));
-  const key = [...store.keys()].filter((k) => k.startsWith('hold:')).sort((a, b) => JSON.parse(store.get(b)).at - JSON.parse(store.get(a)).at)[0];
+  const key = [...store.keys()].find((k) => k.startsWith('hold:') && !before.has(k)); // la que acaba de crear esta prueba
   for (const k of [...store.keys()].filter((k) => k.startsWith('hold:') && k !== key)) store.delete(k); // solo esta
   const set = (o) => store.set(key, JSON.stringify({ ...JSON.parse(store.get(key)), ...o }));
   const mails = () => sent.filter((m) => m.to[0] === 'recordar@example.com');
@@ -937,6 +941,7 @@ console.log('consultas: OK');
   const { default: h } = await import('../src/worker.js'); await h.scheduled({ cron: '*/15 * * * *', scheduledTime: Date.UTC(2026, 10, 21, 20, 30) }, env);
   env.PAYMENTS = P0; env.STRIPE_SECRET_KEY = K0; env.DB = DB0;
   console.log('Recordatorios de pago: OK');
+  Date.now = RN0;
 }
 
 // Se le olvidó algo (21 nov): al mismo profesional en 30 min y sin respuesta → se añade a su consulta, sin gastar otra
@@ -967,6 +972,7 @@ console.log('consultas: OK');
 
 // Sin consultas gratis (22 nov, NO_FREE): todas se guardan hasta pagar (1 € hasta el 1 dic), salvo enlaces de profesionales y amigas
 {
+  const RN0 = Date.now, sh = RN0() - Date.parse('2026-11-30T12:00:00+01:00'); if (sh > 0) Date.now = () => RN0() - sh; // Black Friday terminó el 1 dic: esta prueba va con el reloj del 30 nov
   const P0 = env.PAYMENTS, K0 = env.STRIPE_SECRET_KEY, R0 = env.RELAY;
   env.PAYMENTS = 'on'; env.STRIPE_SECRET_KEY = 'sk_test_x'; env.RELAY = '1'; env.NO_FREE = '1';
   const DB0 = env.DB;
@@ -986,6 +992,7 @@ console.log('consultas: OK');
   assert.match(holdEmail(PROS.gineco, 'x', { suelta: 's', bono: 'b', mensual: 'm' }, false, '', 'pago').html, /Cada consulta por escrito cuesta 5 €/);
   delete env.NO_FREE; env.PAYMENTS = P0; env.STRIPE_SECRET_KEY = K0; env.RELAY = R0; env.DB = DB0;
   console.log('Sin consultas gratis: OK');
+  Date.now = RN0;
 }
 
 // Grupo de Maite (g8w, FREE_VIA): con NO_FREE y la prueba 9 € / 29 €, sigue con 2 gratis, una por profesional
@@ -1050,6 +1057,7 @@ console.log('consultas: OK');
 
 // Fin del 1 € (22 nov): sin gratis y pasado BF_OFFER_END, la consulta nueva se guarda a 9 € (las guardadas antes siguen a 1 €)
 {
+  const RN0 = Date.now, sh = RN0() - Date.parse('2026-11-30T12:00:00+01:00'); if (sh > 0) Date.now = () => RN0() - sh; // Black Friday terminó el 1 dic: esta prueba va con el reloj del 30 nov
   const P0 = env.PAYMENTS, K0 = env.STRIPE_SECRET_KEY, R0 = env.RELAY, B0 = env.BF_OFFER_END_MS;
   env.PAYMENTS = 'on'; env.STRIPE_SECRET_KEY = 'sk_test_x'; env.RELAY = '1'; env.NO_FREE = '1'; env.BF_OFFER_END_MS = String(Date.now() - 1000);
   const DB0 = env.DB;
@@ -1067,6 +1075,7 @@ console.log('consultas: OK');
   assert.ok(q.j.held && q.j.prio, 'con PRICE_AB, 29 €');
   delete env.PRICE_AB; delete env.NO_FREE; env.BF_OFFER_END_MS = B0; env.PAYMENTS = P0; env.STRIPE_SECRET_KEY = K0; env.RELAY = R0; env.DB = DB0;
   console.log('Fin del 1 € y prueba de precio: OK');
+  Date.now = RN0;
 }
 
 // Precio de 29 € que falta en Stripe: el servicio lo crea solo (22 nov)

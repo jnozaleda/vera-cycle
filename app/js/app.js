@@ -2569,7 +2569,7 @@ function mainView() {
   }
   return `<div class="shell">
     <header class="app-header">
-      <div><h1 class="brand"><img src="brand/hera-logo-compact.svg" alt="Hera" width="113" height="34"></h1><div class="brand-tag">${MODE_TAG[mode]}</div></div>
+      <div><h1 class="brand"><img src="brand/hera-logo-compact.svg" alt="Hera" width="123" height="34"></h1><div class="brand-tag">${MODE_TAG[mode]}</div></div>
       <div class="row gap-8 center">
         <button class="ask-pill" data-action="open-ask" data-ctx="" data-src="cabecera" aria-label="Pregunta a tu ginecólogo, a tu matrona o a tu pediatra" title="Pregunta a tu equipo">${consultPair('sm')}<span class="ask-label">Pregúntanos</span></button>
         ${(() => { const warn = sync.enabled && (sync.status === 'needs-auth' || sync.status === 'error');

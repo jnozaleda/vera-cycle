@@ -22,6 +22,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-02
+- **Acompañamiento «Buscando embarazo» activado** (Noza: Gonzalo ha validado los correos). `SERIES` incluye `fertilidad` (`consult-worker/wrangler.toml`): quien se apunte recibe el primer correo al momento y luego uno por semana (8 temas). No había nadie esperando. Desplegado. Estado: hecho. vera-backlog#97: cerrar la parte de los correos (sin acceso a ese repositorio desde esta sesión).
 - **Mismo tono en `/pediatria/`** (tras el cambio de texto de la consulta). El paso «2. Lucía te contesta» decía «gratis si es rápido»: ahora «en menos de 24 h», como en la portada. Se corrige en `tools/build-pediatria.mjs` y en la página generada; queda igual el resto. (publicado)
 - **Mismo tono en las otras frases de la consulta** (Noza: «dale»). «Gratis si es rápido» pasa a «Enviarla es gratis; si hace falta más, 5 €» en el enlace bajo el chat, el texto encima del formulario y el de los anuncios por profesional. Las preguntas frecuentes y la sección de precios siguen explicándolo entero. Estado: publicado.
 - **Texto de la consulta por escrito: menos «todo gratis»** (Noza, opción C con «Gratis»). Botón «Enviar mi duda» (antes «Enviar mi duda gratis») con «Gratis · Respuesta en menos de 24 h»; debajo «Sin tarjeta · Sin registro» (antes «Solo pagas si necesitas más (5 €)»); pasos «1. Envías tu duda · 2. Te contesta en menos de 24 h · 3. Si hace falta más, 5 €». `index.html`. Estado: publicado.

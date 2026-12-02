@@ -24,7 +24,7 @@ export const ETAPAS = {
 export const MENO_KEYS = SERIE.menopausia.map((t) => t.key);
 // Etapas por temas (un tema por semana, empezando por el que elige): menopausia y buscando embarazo (29 nov)
 export const TOPICS = { menopausia: MENO_KEYS, fertilidad: SERIE.fertilidad.map((t) => t.key) };
-const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia').split(',').map((s) => s.trim()).includes(etapa);
+const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia,fertilidad').split(',').map((s) => s.trim()).includes(etapa);
 
 /** Lista de correos de cada alta, con cuándo toca cada uno */
 export function stepsFor(row) {

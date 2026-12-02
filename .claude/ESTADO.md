@@ -23,6 +23,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-02
+- **Portada: «Empezar gratis» de la cabecera se oculta mientras se ve la tarjeta «¿En qué etapa estás?»** (Noza). Vuelve al bajar; la cabecera no se mueve (se oculta sin quitar su sitio). `index.html` (`#top-ask.off`). Estado: publicado.
 - **Portada: los puntos decorativos vuelven al título de arriba** (Noza). Las dos manchas de puntos (`.dmw d1/d2`) seguían en «¿Tienes una duda?», que fue el héroe de la portada hasta que se puso encima «Contigo toda la etapa»; ahora están en ese héroe (`#etapa`) y la sección de la duda queda limpia. Estado: publicado.
 - **Chat más limpio** (Noza: «dale», borrador aprobado). Debajo de cada respuesta solo queda una línea al pie de la última: «¿Quieres que te lo mire Gonzalo? →» con su foto (antes, tarjeta grande + enlace al formulario + «¿Te lo mandamos al correo?» + aviso largo). Mandarse la conversación: icono de sobre en la cabecera de la hoja de la portada (`data-hc-mail`), o enlace pequeño arriba del chat en /pregunta/ y guías. Caja de escribir abajo con flecha redonda; aviso en una línea («No es un diagnóstico · Urgencias: 112»). Sin «Prefiero escribir directamente…» dentro del chat. Cabecera de la hoja con el símbolo del logo nuevo. `chat/chat.js`, `index.html`. Estado: publicado.
 - **Chat de la portada: la X de cerrar, centrada** (Noza). El botón compartía la clase `.cx` con la tarjeta de consulta (que le ponía `display: grid` y `gap`); ahora es `.cs-x` con icono dibujado. Estado: publicado.

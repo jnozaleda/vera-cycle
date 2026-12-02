@@ -13,3 +13,7 @@ CREATE TABLE IF NOT EXISTS opiniones (id INTEGER PRIMARY KEY AUTOINCREMENT, ts I
 -- Pagos (src/stripe.js, vera-backlog#56). Solo la huella del correo, nunca el correo ni la consulta.
 CREATE TABLE IF NOT EXISTS pagos (session TEXT PRIMARY KEY, h TEXT NOT NULL, plan TEXT NOT NULL, live INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS saldo (h TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, until TEXT, sub TEXT, sub_until TEXT, day TEXT);
+
+-- Correo único del día siguiente (1 dic): 0 = alta anterior (no lo recibe), >0 = programado, -1 = enviado o no procede.
+-- Migración aplicada en hera-metrics:
+-- ALTER TABLE serie ADD COLUMN intro_at INTEGER NOT NULL DEFAULT 0;

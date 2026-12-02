@@ -957,7 +957,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
         <a href="bebe/" data-cta="clic:etapa_bebe"><span class="ep-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM9.5 8.5h.01M14.5 8.5h.01M10 11c.6.6 1.3.9 2 .9s1.4-.3 2-.9M6 20c1.2-2.5 3.4-4 6-4s4.8 1.5 6 4"/></svg></span><span class="ep-txt"><b>Posparto y bebé</b><span>Mes a mes</span></span></a>
         <a href="menopausia/" data-cta="clic:etapa_menopausia"><span class="ep-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><span class="ep-txt"><b>Menopausia</b><span>Síntomas y cuestionario</span></span></a></div><!-- /menu:etapas -->
       <p class="ex-all"><a href="etapas/" data-cta="clic:explora_todas">Todas las guías y calculadoras →</a></p></div>
-      <p class="ask-alt"><button type="button" id="ask-open" data-cta="clic:abrir_consulta">¿Prefieres escribir directamente a una profesional? →</button><span>Por escrito en menos de 24 h: gratis si es rápido, 5 € la respuesta completa.</span></p>
+      <p class="ask-alt"><button type="button" id="ask-open" data-cta="clic:abrir_consulta">¿Prefieres escribir directamente a una profesional? →</button><span>Por escrito, en menos de 24 h. Enviarla es gratis; si hace falta más, 5 €.</span></p>
 
       <div class="askwrap">
       <div class="ask" id="ask">
@@ -1407,7 +1407,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     const pk = document.querySelector('.perks li'); if (pk) pk.lastChild.textContent = 'Sin tarjeta';
     // Escribir gratis, pagar después (Noza, 24 nov): enviar es gratis; la profesional dice qué necesita y el precio
     $('ask-send-t').textContent = 'Enviar mi duda'; $('ask-send-s').textContent = VAL_SUB;
-    { const ld = document.querySelector('.hero .lead:not(.chat-lead)'); if (ld) ld.textContent = 'Cuéntalo como en la consulta. Tu ginecólogo, matrona o pediatra lo lee y te contesta en menos de 24 h. Si es algo rápido, gratis. Si necesita una respuesta más completa, te dirá antes que son 5 €.'; }
+    { const ld = document.querySelector('.hero .lead:not(.chat-lead)'); if (ld) ld.textContent = 'Cuéntalo como en la consulta. Tu ginecólogo, matrona o pediatra lo lee y te contesta en menos de 24 h. Enviarla es gratis. Si hace falta una respuesta más completa, te dirá antes que son 5 €.'; }
     $('rt-p-t').textContent = '2. Te contesta'; $('rt-p').textContent = 'en menos de 24 h'; { const rh = $('rt-h'); if (rh) { rh.textContent = 'más, 5 €'; if (rh.previousElementSibling) rh.previousElementSibling.textContent = '3. Si hace falta'; } }
     { const cp = $('cx-price'); if (cp) cp.textContent = 'Gratis'; const bp = $('brief-price'); if (bp) bp.textContent = 'Consulta: gratis si es rápido, 5 € la completa · Acompañamiento: desde 49 € los 3 meses'; }
     $('ask-steps').hidden = false;
@@ -1613,7 +1613,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
       // 23 nov: cada versión dice su precio y su plazo (antes la de 29 € decía «2 gratis» y «24 h»)
       if (lead) lead.textContent = PRIO ? page[1].replace('en menos de 24 h', 'en menos de 6 h').replace('Tus 2 primeras consultas, gratis.', 'Consulta prioritaria, 29 €.')
         : BF ? page[1].replace('Tus 2 primeras consultas, gratis.', 'Black Friday: cada consulta a 1 €.')
-        : PAGO ? page[1].replace('te responde por escrito en menos de 24 h', 'te contesta en menos de 24 h').replace('Tus 2 primeras consultas, gratis.', 'Si es algo rápido, gratis; la respuesta completa, 5 €.')
+        : PAGO ? page[1].replace('te responde por escrito en menos de 24 h', 'te contesta en menos de 24 h').replace('Tus 2 primeras consultas, gratis.', 'Enviarla es gratis; si hace falta más, 5 €.')
         : FRIEND ? page[1].replace('Tus 2 primeras consultas, gratis.', `Con la invitación de ${FRIEND}, tus 5 primeras consultas son gratis.`)
         : page[1].replace('Tus 2 primeras consultas, gratis.', 'Tus 2 primeras consultas son gratis: una con cada profesional.');
       const who = document.querySelector('#ask-form .who');

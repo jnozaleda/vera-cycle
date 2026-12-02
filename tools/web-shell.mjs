@@ -49,7 +49,7 @@ details p{padding:0 0 14px}details a{color:#45574C;font-weight:600;white-space:n
 export const shell = ({ title, desc, path, ld, body }) => `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${path}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/portada/compartir.jpg?v=2"><meta property="og:type" content="article"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/portada/compartir.jpg?v=3"><meta property="og:type" content="article"><meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#FAF9F4"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/app/brand/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="/app/icons/favicon-96.png"><link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}
 .top>nav{margin-left:auto}.topbar{position:sticky;top:0;z-index:20;background:#FAF9F4;border-bottom:1px solid #ECE9E1}.topbar .top{padding-top:12px;padding-bottom:12px}[id]{scroll-margin-top:84px}${MENU_CSS}</style></head><body>

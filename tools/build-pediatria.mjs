@@ -13,14 +13,16 @@ const UPDATED = '2026-11-23';
 const ico = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const CHEV = ico('<path d="m9 6 6 6-6 6"/>', 16);
 const LOCK = ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 13);
-// Ejemplos para empezar (los temas de las guías del bebé). Al tocarlos se escriben en la caja.
+// Ejemplos para empezar: de bebé y de niños mayores (Lucía atiende hasta los 14 años; Noza, 2 dic). Al tocarlos se escriben en la caja.
 const CHIPS = [
   ['Tiene fiebre', 'Tiene fiebre: '],
+  ['Tos que no se va', 'Tiene tos desde hace '],
+  ['Le duele el oído', 'Le duele el oído: '],
   ['Llora mucho, ¿son cólicos?', 'Llora mucho y no sé si son cólicos: '],
-  ['No hace caca', 'No hace caca desde hace '],
-  ['Le están saliendo los dientes', 'Le están saliendo los dientes y '],
-  ['Granitos en la cara', 'Le han salido granitos en la cara: '],
+  ['Vómitos o diarrea', 'Tiene vómitos o diarrea desde '],
   ['No quiere comer', 'No quiere comer: '],
+  ['Granitos o manchas', 'Le han salido granitos o manchas: '],
+  ['Piojos', 'Tiene piojos y '],
 ];
 // Señales de urgencia: sacadas de las guías del bebé (tools/data/guias-bebe.mjs). Pendientes de revisión de Lucía (vera-backlog#88).
 const URG = [
@@ -109,7 +111,7 @@ const body = `${CSS}<div class="w">
   <p class="ey">Pediatría · Por escrito y sin cita</p>
   <h1>Pregunta a una pediatra lo que te preocupa de tu hijo</h1>
   <p class="p-lead">La Dra. Lucía Carrascón lee tu duda y te contesta <span id="p-plazo">en menos de 24 h</span>. <span id="p-precio">Si es algo rápido, gratis; si necesita una respuesta completa, 5 €.</span></p>
-  <div class="p-doc"><img src="/portada/equipo/lucia-grande.jpg" alt="" width="84" height="84"><span><b>Dra. Lucía Carrascón</b><span>Pediatra · Hospital Gregorio Marañón</span><span>Más de 15 años con bebés y niños · Colegiada</span></span></div>
+  <div class="p-doc"><img src="/portada/equipo/lucia-grande.jpg" alt="" width="84" height="84"><span><b>Dra. Lucía Carrascón</b><span>Pediatra de 0 a 14 años · Hospital Gregorio Marañón</span><span>Más de 15 años con bebés y niños · Colegiada</span></span></div>
   <div class="p-box" id="duda">
     <label for="p-ta">¿Qué le pasa?</label>
     <textarea id="p-ta" maxlength="1800" placeholder="Cuéntalo como en la consulta: edad, qué le pasa y desde cuándo."></textarea>

@@ -70,6 +70,8 @@ export const EVENTS = {
   enviada_consultas: ['Envió una consulta desde la página de consultas', false],
   consulta_guardada: ['Envió la consulta y aún no ha pagado, para', false],
   valorada: ['La profesional valoró una consulta (aún sin pagar):', false],
+  serie: ['Se apuntó al acompañamiento gratis por correo', false], // sin aviso: ya llega el del alta con el correo
+  chat: ['Preguntó al chat', false], // sin aviso: ya llega el de la primera pregunta
   reserva: ['Reservó plaza (sin pagar) en el programa', false], // sin aviso de actividad: ya llega el de la reserva con el correo (Noza, 27 nov)
   programas_vistos: ['Vio los programas de la portada', false],
   consulta_sin_texto: ['Envió una consulta sin escribir nada (le pedimos su duda por correo), para', false],
@@ -115,6 +117,7 @@ export const EVENTS = {
 };
 
 const VALUE_LABEL = {
+  answer: 'respondida', alarm: 'a urgencias', outside: 'pasa a la profesional', offtopic: 'no era de salud',
   bf: 'Black Friday 1 €', gratis: 'la de siempre (2 gratis)', bf1: 'consulta Black Friday (1 €)', prio: 'consulta prioritaria (29 €)', prio29: 'consulta prioritaria (29 €)',
   ig_hera: 'Instagram de Hera', ig_marina: 'Instagram de Marina', reddit_gonzalo: 'Reddit de Gonzalo', x4d: 'enlace de Gonzalo', p9t: 'enlace de Lucía', q7m: 'enlace de Maite', g8w: 'grupo de Maite', k2v: 'enlace de Noza',
   pregnancy: 'embarazo', postpartum: 'posparto', cycle: 'ciclo', regular: 'regular', irregular: 'irregular',

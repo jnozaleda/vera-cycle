@@ -111,7 +111,7 @@
       try {
         const prev = st.convo.slice(0, -1).filter((x) => x.a && x.kind === 'answer').slice(-2).map(({ q: pq, a }) => ({ q: pq, a }));
         const first = !st.convo.slice(0, -1).some((x) => x.a);
-        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, prev, ...(via ? { via } : {}), ...(first ? { first: 1 } : {}), ...(team ? { t: 1 } : {}) }) });
+        const r = await fetch(`${API}/chat`, { method: 'POST', body: JSON.stringify({ q, from, prev, ...(via ? { via } : {}), ...(/^[0-9A-F]{4}$/.test(window.heraP || '') ? { p: window.heraP } : {}), ...(first ? { first: 1 } : {}), ...(team ? { t: 1 } : {}) }) });
         const j = await r.json().catch(() => ({}));
         if (r.status === 429) throw Object.assign(new Error(), { msg: 'Has llegado al límite de preguntas de hoy. Si quieres, pásaselo a la profesional.' });
         if (!r.ok || !j.kind) throw new Error();

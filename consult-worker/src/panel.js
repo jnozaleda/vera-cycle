@@ -514,6 +514,11 @@ ${chatChart}<p class="mute" style="margin-top:4px">Personas distintas por día. 
     const [n2, v2 = ''] = e.split(':');
     if (n2 === 'consulta' && PRO_NAME[v2]) return `<b>envió a ${PRO_NAME[v2]}</b>`;
     if (n2 === 'consulta_guardada' && PRO_NAME[v2]) return `<b>envió a ${PRO_NAME[v2]} sin pagar</b>`;
+    // Noza, 2 dic: apuntarse al acompañamiento (gratis o de pago) y preguntar al chat, en negrita como las consultas
+    const ETAPA_N = { embarazo: 'embarazo', bebe: 'bebé', menopausia: 'menopausia', fertilidad: 'buscando embarazo', regla: 'regla' };
+    if (n2 === 'serie') return `<b>se apuntó al acompañamiento gratis${ETAPA_N[v2] ? ` (${ETAPA_N[v2]})` : ''}</b>`;
+    if (n2 === 'reserva') return `<b>reservó el acompañamiento de pago${ETAPA_N[v2] ? ` (${ETAPA_N[v2]})` : ''}</b>`;
+    if (n2 === 'chat') return `<b>preguntó al chat${v2 === 'alarm' ? ' (le mandó a urgencias)' : v2 === 'offtopic' ? ' (no era de salud)' : ''}</b>`;
     return ({ pregunta_portada: 'escribió', consulta_escribe: 'escribió', ejemplo_duda: 'tocó un ejemplo', consulta_ejemplo: 'tocó un ejemplo', correo_portada: 'puso el correo', consulta_correo: 'puso el correo',
       adjunto_portada: 'adjuntó un archivo', consulta_adjunto: 'adjuntó un archivo', elige_pro: 'cambió de profesional', intento_portada: 'pulsó enviar', consulta_intento: 'pulsó enviar',
       consulta_abierta: 'abrió la consulta en la app', apertura: 'abrió la app', instalada: 'instaló la app', video_pagina: 'vio la videollamada', consultas_pagina: 'vio la página de consultas', video_reserva: 'pulsó reservar videollamada', pago_hecho: '<b>pagó</b>', pago_elegido: 'eligió pagar', pago_abierto: '<b>fue a Stripe</b>', pago_cancelado: 'volvió de Stripe sin pagar', pago_caducado: 'dejó el pago a medias',
@@ -526,13 +531,13 @@ ${chatChart}<p class="mute" style="margin-top:4px">Personas distintas por día. 
     if (p.src === 'inv') return ['Invitación', 'own'];
     return ['Sin etiqueta', 'ot'];
   };
-  const trips = people.filter((p) => has(p.v, ['portada', 'apertura', 'video_pagina', 'consultas_pagina'])).map((p) => {
+  const trips = people.filter((p) => has(p.v, ['portada', 'apertura', 'video_pagina', 'consultas_pagina', 'serie', 'reserva', 'chat'])).map((p) => {
     const seq = [...p.v].reverse();
     const steps = []; for (const r of seq) { const s2 = STEP(r.e); if (s2 && steps[steps.length - 1] !== s2) steps.push(s2); }
     const secs = Math.max(0, ...seq.filter((r) => r.e.startsWith('tiempo:')).map((r) => Number(r.e.slice(7)) || 0));
     const scr = Math.max(0, ...seq.filter((r) => r.e.startsWith('scroll:')).map((r) => Number(r.e.slice(7)) || 0));
     const tail = [secs ? `${secs} s` : '', scr >= 50 ? `bajó al ${scr} %` : ''].filter(Boolean).join(', ');
-    const sent = nCons(p.v) > 0 || has(p.v, ['pago_hecho']) || p.v.some((r) => r.e.startsWith('consulta_guardada'));
+    const sent = nCons(p.v) > 0 || has(p.v, ['pago_hecho', 'serie', 'reserva', 'chat']) || p.v.some((r) => r.e.startsWith('consulta_guardada'));
     const txt = steps.length ? `${steps.join(' → ')}${sent ? '' : ' → se fue'}${tail ? ` · ${tail}` : ''}` : `entró${tail ? ` · ${tail}` : ''} y se fue`;
     const dv = seq.find((r) => r.d)?.d; const [sl, sc] = SRC_LABEL(p);
     // Prueba Black Friday (20 nov): qué versión vio

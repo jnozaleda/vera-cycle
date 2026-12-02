@@ -1313,11 +1313,13 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
     // WhatsApp «Próximamente» (19 nov): quien pulsa «Avísame» deja su correo cifrado para avisarla cuando vuelva (12 meses como mucho)
     // Reserva de plaza en un programa por etapa (Noza, 27 nov): sin pagar. Correo cifrado en D1 (reservas), aviso al equipo y panel
     // Chat de la web (chat.js, 1 dic): de momento con respuestas de prueba sacadas de las guías, sin IA
-    if (url.pathname === '/chat') { const r = await handleChat(env, request, body, { hmac, bump, madridDay, notify: (sub, text) => { const job = Promise.all([notify(env, sub, text, sendMail), sendMail(env, { to: PROS.gineco.email, from: TEAM_FROM, replyTo: 'contacto@hera-gine.com', subject: sub, text, html: `<div style="font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;white-space:pre-wrap;max-width:560px">${esc(text)}</div>` })]); if (ctx?.waitUntil) ctx.waitUntil(job); else return job; } }); return reply(r.status, r.body); }
+    if (url.pathname === '/chat') { const r = await handleChat(env, request, body, { hmac, bump, madridDay, notify: (sub, text) => { const job = Promise.all([notify(env, sub, text, sendMail), sendMail(env, { to: PROS.gineco.email, from: TEAM_FROM, replyTo: 'contacto@hera-gine.com', subject: sub, text, html: `<div style="font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#2F3631;white-space:pre-wrap;max-width:560px">${esc(text)}</div>` })]); if (ctx?.waitUntil) ctx.waitUntil(job); else return job; } }); if (r.status === 200 && !body.t && r.body?.kind) await record(env, { e: `chat:${r.body.kind}`, p: await personTag(env, request, madridDay(), body.p) }, sendMail, ctx); return reply(r.status, r.body); }
     if (url.pathname === '/chat/correo') { const r = await handleChatMail(env, body, { normalizeEmail, sealEmail, sendMail, bump }); return reply(r.status, r.body); }
     // Acompañamiento gratis por correo (28 nov): alta con su permiso; el primer correo sale al momento
     if (url.pathname === '/serie') {
       const r = await handleSerie(env, body, { normalizeEmail, hmac, sealEmail, openEmail, sendMail, bump, notify: (e, sub, text) => notify(e, sub, text, sendMail) });
+      // Últimas visitas (Noza, 2 dic): que se vea en la línea de la persona que se apuntó
+      if (r.status === 200 && !r.body?.ya && !body.t && /^[a-z]{3,12}$/.test(String(body.etapa || ''))) await record(env, { e: `serie:${body.etapa}`, p: await personTag(env, request, madridDay(), body.p) }, sendMail, ctx);
       return reply(r.status, r.body);
     }
     if (url.pathname === '/reserva') {

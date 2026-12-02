@@ -26,7 +26,7 @@ const DB = { async batch(list) { const out = []; for (const st of list) out.push
   if (sql.startsWith('INSERT OR IGNORE INTO reservas')) { if (reservas.some((r) => r.prog === a[1] && r.h === a[2])) return { meta: { changes: 0 } }; reservas.push({ ts: a[0], prog: a[1], h: a[2], u: a[3], src: a[4], plan: a[5], sem: a[6] }); return { meta: { changes: 1 } }; }
   if (sql.startsWith('INSERT OR IGNORE')) { const k = a.join('|'); if (visitors.has(k)) return { meta: { changes: 0 } }; visitors.add(k); return { meta: { changes: 1 } }; }
   return { meta: { changes: 0 } }; },
-  async all() { if (sql.includes('FROM reservas')) return { results: reservas }; if (sql.includes('FROM taps')) return { results: taps.filter((t) => t.pg === a[0] && t.ts > a[1]) }; if (sql.includes('FROM opiniones')) return { results: opiniones }; if (sql.includes('FROM activity')) return { results: activity.filter((r) => r.ts > a[0] && r.ts <= a[1]) }; return { results: [...counts].map(([k, n]) => ({ day: k.split('|')[0], k: k.split('|')[1], n })) }; } }; } }; } };
+  async all() { if (sql.includes('FROM reservas')) return { results: reservas }; if (sql.includes('FROM taps')) return { results: taps.filter((t) => t.pg === a[0] && t.ts > a[1]) }; if (sql.includes('FROM opiniones')) return { results: opiniones }; if (sql.includes('FROM activity')) return { results: activity.filter((r) => r.ts > a[0] && (a[1] == null || r.ts <= a[1])).sort((x, y) => y.ts - x.ts) }; return { results: [...counts].map(([k, n]) => ({ day: k.split('|')[0], k: k.split('|')[1], n })) }; } }; } }; } };
 const env = { KV, DB, PANEL_CODE: 'panel', COPY_TO: 'copia@example.com', HASH_SALT: 'sal', ADMIN_TOKEN: 'adm', ALLOWED_ORIGINS: 'https://hera-gine.com', FROM: 'Hera <consultas@hera-gine.com>', FREE_LIMIT: '2', DRY_RUN: '0', RELAY: '1', RESEND_API_KEY: 'k', ADD_WINDOW_MIN: '0', BF_OFFER_END_MS: String(Date.parse('2026-12-01T23:59:59+01:00')) }; // las pruebas de Black Friday siguen como si estuviera en marcha // 0: sin «añadir a la consulta» salvo en su prueba
 let rid = 0;
 globalThis.fetch = async (u, o) => {
@@ -1138,4 +1138,15 @@ console.log('consultas: OK');
   assert.ok(pm, 'el correo a la profesional va como prioritario'); assert.match(pm.html, /Acompañamiento mensual/);
   env.DB = DB0; env.KV = KV0; env.STRIPE_SECRET_KEY = K0;
   console.log('Acompañamiento: consulta prioritaria: OK');
+}
+
+// Últimas visitas (2 dic): apuntarse al acompañamiento gratis y preguntar al chat salen en negrita en la línea de la persona
+{
+  const h = { 'CF-Connecting-IP': '8.8.4.4', 'User-Agent': 'visitas' };
+  await call('/hit', { e: 'portada' }, h);
+  const sr = await call('/serie', { etapa: 'embarazo', email: 'visitas-serie@example.com', ref: 20, consent: true }, h); assert.equal(sr.s, 200, JSON.stringify(sr.j));
+  const cr = await call('/chat', { q: '¿Puedo comer jamón estando embarazada?', from: 'portada' }, h); assert.equal(cr.s, 200, JSON.stringify(cr.j));
+  const ph = await (await worker.fetch(new Request('https://w/panel?k=dk&d=1'), env)).text();
+  assert.match(ph, /<b>se apuntó al acompañamiento gratis \(embarazo\)<\/b>/); assert.match(ph, /<b>preguntó al chat<\/b>/);
+  console.log('Últimas visitas con acompañamiento y chat: OK');
 }

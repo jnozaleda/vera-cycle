@@ -13,6 +13,7 @@ export const ICONOS = {
   ciclo: ic('M7 3v4M17 3v4M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 10h18M12 14v4M10 16h4'),
   guias: ic('M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5'),
   pediatria: ic('M12 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 21v-5.5L6 12.5M16 21v-5.5l2-3M8.5 11.5h7l.5 4h-8z'),
+  ninos: ic('M12 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 21v-5.5L6 12.5M16 21v-5.5l2-3M8.5 11.5h7l.5 4h-8z'),
   calculadoras: ic('M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2'),
 };
 
@@ -22,6 +23,7 @@ export const SELECTOR = [
   { slug: 'bebe', name: 'Bebé', sub: 'El primer año' },
   { slug: 'menopausia', name: 'Menopausia', sub: '8 semanas, 8 temas' },
   { slug: 'fertilidad', name: 'Buscando embarazo', sub: '8 semanas, 8 temas' },
+  { slug: 'ninos', name: 'Niños', sub: 'De 1 a 14 años' },
 ];
 
 export const ETAPAS = [

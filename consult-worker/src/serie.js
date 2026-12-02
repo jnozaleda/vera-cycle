@@ -20,14 +20,14 @@ export const ETAPAS = {
   bebe: { name: 'Bebé', team: 'Lucía y Marina', faces: ['lucia', 'marina'], firma: 'Lucía, pediatra, y Marina, matrona' },
   menopausia: { name: 'Menopausia', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
   fertilidad: { name: 'Buscando embarazo', team: 'Gonzalo', faces: ['gonzalo'], firma: 'Gonzalo, ginecólogo' },
-  ninos: { name: 'Niños', team: 'Lucía', faces: ['lucia'], firma: 'Lucía, pediatra' }, // BORRADOR (2 dic): sin activar en SERIES hasta que lo revise Lucía
+  ninos: { name: 'Niños', team: 'Lucía', faces: ['lucia'], firma: 'Lucía, pediatra' }, // validada por Lucía el 2 dic
 };
 export const MENO_KEYS = SERIE.menopausia.map((t) => t.key);
 // Etapas por temas (un tema por semana, empezando por el que elige): menopausia y buscando embarazo (29 nov)
 // Niños: ref = la edad (n1 = 1 a 3 años, n3 = 3 a 6, n6 = 6 a 10, n10 = 10 a 14); recibe los 6 temas de esa edad, uno por semana
 export const NINOS_BANDS = ['n1', 'n3', 'n6', 'n10'];
 export const TOPICS = { menopausia: MENO_KEYS, fertilidad: SERIE.fertilidad.map((t) => t.key), ninos: NINOS_BANDS };
-const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia,fertilidad').split(',').map((s) => s.trim()).includes(etapa);
+const enabled = (env, etapa) => String(env.SERIES ?? 'embarazo,bebe,menopausia,fertilidad,ninos').split(',').map((s) => s.trim()).includes(etapa);
 
 /** Lista de correos de cada alta, con cuándo toca cada uno */
 export function stepsFor(row) {
@@ -332,5 +332,5 @@ export async function serieCard(env, openEmail, madrid) {
   const by = (e) => rows.filter((r) => r.etapa === e).length;
   const label = (r) => (r.etapa === 'embarazo' ? `semana ${esc(r.ref)}` : r.etapa === 'bebe' ? `nació ${esc(r.ref)}` : esc((SERIE[r.etapa] || []).find((t) => t.key === r.ref)?.label || r.ref));
   const last = await Promise.all(rows.slice(0, 25).map(async (r) => `<tr><td>${madrid(r.ts, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${ETAPAS[r.etapa]?.name || esc(r.etapa)} · ${label(r)}</td><td>${esc((await openEmail(env, r.u).catch(() => '')) || '—')}</td><td class="mute">${r.next_at ? `${r.idx} enviados` : 'terminada'}${r.src ? ` · ${esc(r.src)}` : ''}</td></tr>`));
-  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')} · Buscando embarazo ${by('fertilidad')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe,menopausia')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Correo del día siguiente: ${rows.filter((r) => r.intro_at === -1).length} enviados · ${rows.filter((r) => r.intro_at > 0).length} pendientes. Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
+  return `<div class="card" id="serie"><h2>Acompañamiento gratis por correo</h2><p class="mute" style="margin-bottom:8px">Apuntadas ahora: <b>${rows.length}</b> · Embarazo ${by('embarazo')} · Bebé ${by('bebe')} · Menopausia ${by('menopausia')} · Buscando embarazo ${by('fertilidad')} · Niños ${by('ninos')}. Etapas que envían: ${esc(env.SERIES ?? 'embarazo,bebe,menopausia')}.</p>${last.length ? `<table>${last.join('')}</table>` : ''}<p class="mute" style="margin-top:6px">Correo del día siguiente: ${rows.filter((r) => r.intro_at === -1).length} enviados · ${rows.filter((r) => r.intro_at > 0).length} pendientes. Con su permiso expreso; baja en un clic; se borra 60 días después del último correo.</p></div>`;
 }

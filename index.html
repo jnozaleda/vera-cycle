@@ -171,6 +171,7 @@ html.et .pagobox { padding: 14px; }
 .explore .stages-l .ep-txt b { font: 500 14px Inter, sans-serif; } .explore .stages-l .ep-txt span, .explore .stages-l svg.ep-go, .explore .stages-l .ep-chev { display: none; } .explore .stages-l .ep-ic { width: 30px; height: 30px; } .explore .stages-l .ep-ic svg { width: 16px; height: 16px; }
 .ex-all { margin: 12px 0 0; font-size: 14.5px; } .ex-all a { color: var(--plum); font-weight: 600; }
 #consulta:not(.ask-open) .askwrap, #consulta:not(.ask-open) .route, #consulta:not(.ask-open) #cifras { display: none; } #consulta.ask-open .ask-alt { display: none; }
+#consulta.no-ia .k, #consulta.no-ia .chat-lead, #consulta.no-ia .hchat { display: none; }
 .ask-alt button { background: none; border: 0; padding: 0; font: 600 15px Inter, sans-serif; color: var(--plum); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .ask-alt span { display: block; margin-top: 4px; font-size: 13.5px; }
 /* Correo, permiso y botón solo después de elegir etapa (Noza, 1 dic: menos fricción a la vista) */
 #stagebox:not(.picked) > #prog-mail, #stagebox:not(.picked) > .sok, #stagebox:not(.picked) > .sbx-go, #stagebox:not(.picked) > .sbx-n { display: none; }
@@ -1548,6 +1549,8 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   // La caja de consulta está plegada bajo el chat (1 dic): se abre con su botón, con #preguntar-…/#ask, al volver de un pago o con un texto ya escrito
   $('ask-open')?.addEventListener('click', () => { $('consulta').classList.add('ask-open'); ta.focus(); });
   if (/^#(preguntar-|ask)/.test(location.hash) || new URLSearchParams(location.search).has('pago') || store.get('hera-ask-prefill')) $('consulta')?.classList.add('ask-open');
+  // Enlace de Lidia (Noza, 2 dic): sin el chat de IA; se ve directamente la consulta por escrito a una profesional
+  if (['lidia'].includes(viaSrc().via || '')) { const c = $('consulta'); c?.classList.add('no-ia', 'ask-open'); const ex = c?.querySelector('.explore'); if (ex) ex.parentElement.appendChild(ex); } // y «explora por etapa» pasa debajo del formulario
   // Desde la página del equipo: #preguntar-matrona abre la caja con esa profesional elegida
   const fromHash = /^#preguntar-(gineco|matrona|pediatra)$/.exec(location.hash);
   // Viene de «Enviar mi resultado» de /menopausia/: el resumen del cuestionario ya escrito en la caja (lo revisa y añade su duda)

@@ -804,6 +804,7 @@ main.frame section h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.06; 
 .cta-row { margin: 22px 0 0; }
 /* héroe centrado */
 .hero.hx { grid-template-columns: minmax(0, 1fr) !important; justify-items: center; text-align: center; padding: 72px 0 56px; position: relative; }
+#etapa.hero.hx { padding-top: 28px; } @media (min-width: 900px) { #etapa.hero.hx { padding-top: 48px; } } /* Noza, 2 dic: menos aire entre la cabecera y la etiqueta */
 .hero.hx > div:not(.dmw) { width: 100%; max-width: 720px; position: relative; z-index: 1; }
 .hx h1 { font-size: clamp(48px, 9vw, 104px) !important; line-height: .98 !important; letter-spacing: -.03em !important; margin: 24px auto 18px; max-width: 12ch; }
 .hx .lead { margin: 0 auto; max-width: 36em; }
@@ -1427,7 +1428,9 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   // El chat (chat/chat.js) envía la consulta a la profesional con /ask, con el mismo origen y versión de precio que este formulario
   // «Empezar gratis» de la cabecera sobra mientras se ve la tarjeta «¿En qué etapa estás?» (Noza, 2 dic)
   { const ta = document.getElementById('top-ask'), sb = document.getElementById('stagebox');
-    if (ta && sb && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => ta.classList.toggle('off', e.isIntersecting), { threshold: 0.25 }).observe(sb); }
+    // Con el scroll y el tamaño de la ventana (más fiable que IntersectionObserver en Safari con la ventana partida)
+    const chk = () => { const r = sb.getBoundingClientRect(), vh = innerHeight || document.documentElement.clientHeight; const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0); ta.classList.toggle('off', seen > Math.min(r.height, vh) * 0.25); };
+    if (ta && sb) { chk(); addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); addEventListener('load', chk); } }
   window.heraAskExtra = () => ({ ...adSrc(), ...abSrc(), ...refSrc(), ...viaSrc() });
   if (PRIO) {
     if (!PARTNER) hit('ab_visita:prio');

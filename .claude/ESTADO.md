@@ -21,6 +21,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-02
+- **Copia al equipo de cada correo del acompañamiento gratis** (Noza). Cada correo de la serie que recibe una usuaria llega también a `COPY_TO` como correo aparte, con el asunto «Copia · …», una nota con el correo de la usuaria y la etapa, y el enlace de baja desactivado (para no darla de baja por error). `consult-worker/src/serie.js`. Desplegado. Estado: hecho.
 - **Logo nuevo de Hera** (Noza: «dale», icono A). Símbolo de hoja con punto y dos pétalos + «hera» en Newsreader, redibujado en vectorial desde su imagen. Cambia en: cabecera, pie y menú de todas las páginas (`tools/web-shell.mjs`, `tools/menu.mjs`, portada, equipo, privacidad, soporte, opinión), icono de pestaña y de móvil (`favicon.ico`, `app/icons/*`), la app (icono, carga y cabecera; caché `vera-web-v138`), los correos (`app/brand/hera-logo-correo.png`) y la imagen al compartir enlaces (`portada/compartir.jpg?v=2`). Versiones por etapa en `app/brand/hera-logo-{regla,embarazo,posparto,menopausia}.svg`. También: las pruebas de Black Friday del servicio van con el reloj del 30 nov (terminó el 1 dic y fallaban por la fecha). Servicio desplegado. Estado: publicado.
 
 ### 2026-12-01

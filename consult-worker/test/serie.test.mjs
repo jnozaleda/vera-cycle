@@ -105,4 +105,10 @@ assert.match(card, /Acompañamiento gratis por correo/); assert.match(card, /ana
 const last = rows.get(ana.id); last.idx = 38; last.next_at = Date.now(); last.last_ts = Date.now();
 await sendSerieDue(env, deps, Date.now() + 1000); assert.equal(rows.get(ana.id).next_at, null);
 await sendSerieDue(env, deps, Date.now() + 61 * DAY); assert.ok(!rows.has(ana.id));
+// Copia para el equipo (COPY_TO): un correo aparte, con el asunto marcado y sin el enlace de baja de la usuaria
+{ const e2 = { ...env, COPY_TO: 'equipo@example.com' }; const c0 = sent.length;
+  assert.equal((await handleSerie(e2, { etapa: 'embarazo', email: 'copia-prueba@example.com', ref: 12, consent: true }, deps)).status, 200);
+  const nuevos = sent.slice(c0); const orig = nuevos.find((m) => m.to === 'copia-prueba@example.com'); const copia = nuevos.find((m) => m.to === 'equipo@example.com');
+  assert.ok(orig && copia, 'llega a la usuaria y una copia al equipo'); assert.match(copia.subject, /^Copia · /); assert.match(copia.html, /copia-prueba@example\.com/);
+  assert.match(orig.html, /serie\/baja/); assert.doesNotMatch(copia.html, /serie\/baja/); assert.doesNotMatch(copia.text, /serie\/baja/); }
 console.log('Acompañamiento gratis por correo: OK');

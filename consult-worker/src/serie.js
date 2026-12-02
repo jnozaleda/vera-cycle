@@ -116,6 +116,12 @@ async function sendStep(env, deps, row, idx, first) {
   const mail = serieEmail(row.etapa, steps[idx], { first, gated, unsub });
   const sent = await deps.sendMail(env, { to, replyTo: 'contacto@hera-gine.com', ...mail });
   if (!sent) return null;
+  // Copia de cada correo para el equipo (Noza, 2 dic), en un correo aparte y sin el enlace de baja (pulsarlo daría de baja a la usuaria)
+  if (env.COPY_TO && String(env.COPY_TO).toLowerCase() !== String(to).toLowerCase()) {
+    const off = (x) => String(x || '').split(unsub).join('https://hera-gine.com/');
+    const note = `Copia para el equipo del correo que acaba de recibir ${to} (acompañamiento de ${row.etapa}). El enlace de baja está desactivado en esta copia.`;
+    await deps.sendMail(env, { to: env.COPY_TO, replyTo: 'contacto@hera-gine.com', subject: `Copia · ${mail.subject}`, html: `<p style="font:13px -apple-system,sans-serif;color:#6E6C67;background:#F0EDE6;padding:8px 12px;border-radius:8px">${note.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>${off(mail.html)}`, text: `${note}\n\n${off(mail.text)}` }).catch(() => null);
+  }
   const now = Date.now();
   if (gated) return { ...row, idx, next_at: now, last_ts: now }; // aún sin envíos: se queda esperando a que se active
   const next = idx + 1;

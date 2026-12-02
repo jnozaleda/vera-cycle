@@ -53,7 +53,7 @@ export function dummyAnswer(q, from = '') {
   const t = norm(q);
   if (ALARM.some((re) => re.test(t))) return { kind: 'alarm', text: ALARMA_TEXTO, source: null, pro: suggestPro(q) };
   const hit = bestGuide(q, from);
-  // No es de salud (ni palabras de salud ni ninguna guía parecida): servicio de salud de la mujer y los bebés
+  // No es de salud (ni palabras de salud ni ninguna guía parecida): servicio de salud de la mujer y de los niños
   if (!hit && !isOutside(t) && !PALABRAS_SALUD.test(t)) return { kind: 'offtopic', text: FUERA_DE_TEMA_TEXTO, source: null, pro: 'gineco' };
   if (isOutside(t) || !hit) {
     const pro = suggestPro(q, hit?.g);
@@ -192,7 +192,7 @@ export async function handleChat(env, request, body, deps) {
   }
   // Aviso al equipo cuando alguien empieza a usar el chat (Noza, 1 dic: «aunque sea del equipo»): su primera pregunta
   if (body.first === 1 && deps.notify) {
-    const how = r.kind === 'alarm' ? 'alarma: le hemos dicho que vaya a urgencias' : r.kind === 'offtopic' ? 'no es de salud: le hemos dicho que solo respondemos preguntas de salud de la mujer y los bebés' : r.kind === 'outside' ? `no responde: le proponemos a ${PRO_NAME[r.pro]}` : mode === 'ia' ? 'respondida con IA' : 'respondida con el texto de la guía';
+    const how = r.kind === 'alarm' ? 'alarma: le hemos dicho que vaya a urgencias' : r.kind === 'offtopic' ? 'no es de salud: le hemos dicho que solo respondemos preguntas de salud de la mujer y de los niños' : r.kind === 'outside' ? `no responde: le proponemos a ${PRO_NAME[r.pro]}` : mode === 'ia' ? 'respondida con IA' : 'respondida con el texto de la guía';
     const where = from === 'portada' ? 'la portada' : from === 'pregunta' ? '/pregunta/' : from.startsWith('guia:') ? `la guía ${from.slice(5)}` : 'la web';
     await deps.notify(`Chat · alguien ha empezado a preguntar${team ? ' (equipo)' : ''}`, `Alguien ha empezado a usar el chat desde ${where}${team ? ' (en modo equipo)' : ''}.\n\nPrimera pregunta: «${q}»\n\nQué ha hecho el chat: ${how}.\n\nRespuesta que ha visto:\n${r.text}${mode !== 'ia' && r.kind === 'answer' && env.CHAT_AI === '1' ? '\n(Plan B: texto de la guía, marcado como beta)' : ''}${r.source ? `\n\nGuía: ${r.source.title}\n${r.source.url}` : ''}\n\nSolo te avisamos de la primera pregunta de cada conversación. En el panel, «Chat de la web».`);
   }

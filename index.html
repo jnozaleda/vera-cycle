@@ -1290,7 +1290,9 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
   // Canales (?via=ig_marina, wa_guia…): de qué enlace llega; queda 30 días en este dispositivo y viaja con la consulta
   const VIA_KEY = 'hera-via';
   const via0 = (new URLSearchParams(location.search).get('via') || '').toLowerCase();
-  if (/^[a-z0-9_]{1,20}$/.test(via0)) { store.set(VIA_KEY, JSON.stringify({ v: via0, at: Date.now() })); hit(`via_visita:${via0}`); }
+  // ?via=reset borra el canal guardado en este dispositivo (el enlace de Lidia oculta el chat 30 días; así se quita)
+  if (via0 === 'reset') store.set(VIA_KEY, 'null');
+  else if (/^[a-z0-9_]{1,20}$/.test(via0)) { store.set(VIA_KEY, JSON.stringify({ v: via0, at: Date.now() })); hit(`via_visita:${via0}`); }
   const viaSrc = () => { try { const r = JSON.parse(store.get(VIA_KEY) || 'null'); return r && Date.now() - r.at < 30 * 86400000 ? { via: r.v } : {}; } catch { return {}; } };
   // Enlace de amigas (q7m, de Maite): 5 consultas gratis hasta el 31 dic (el servicio aplica lo mismo)
   const FRIEND = { q7m: 'Maite', k2v: 'Noza' }[viaSrc().via || ''];

@@ -1399,7 +1399,7 @@ header.top .wrap>.nav,header.top .wrap>.top-cta,header.top .wrap>.btn,header.top
     if (NO_FREE) {
       let v = Date.now() < BF_OFFER_END ? 'bf' : 'pago';
       if (v === 'pago' && PRICE_AB) { v = store.get('hera-ab-precio'); if (v !== 'pago' && v !== 'prio') { v = Math.random() < 0.5 ? 'pago' : 'prio'; store.set('hera-ab-precio', v); } }
-      hit(`ab_visita:${v}`); return v;
+      return v; // ya no se anota «ab_visita» (Noza, 3 dic): todos ven el mismo precio
     }
     if (!adSrc().src || Date.now() >= BF_END) return '';
     // Noza, 21 nov: ya no se reparte al azar. Los anuncios de siempre prometen «2 consultas gratis», así que quien llega por

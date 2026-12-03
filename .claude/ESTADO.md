@@ -23,6 +23,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-03
+- **Panel: fuera la etiqueta «Vio 9 € / 5 €»** (Noza). Era de las pruebas de precio de noviembre; desde el 24 nov todos ven el mismo precio y la etiqueta salía en casi todas las visitas. Ya no se muestra en Últimas visitas y la portada deja de anotar `ab_visita`. Desplegado. Estado: hecho.
 - **Primer envío real del correo del día siguiente.** Salió a las 9:00 de Madrid a **1 persona** de la etapa «bebé» (`serie_intro:bebe` = 1 en el panel; 0 pendientes). Las 4 altas de «bebé» anteriores al cambio tienen la columna a 0 y no lo reciben, como estaba previsto. «Buscando embarazo» no tenía ninguna alta. Comprobado con una consulta de lectura a D1. Estado: hecho.
 
 ### 2026-12-02

@@ -183,7 +183,10 @@ export async function handleChat(env, request, body, deps) {
       if (a?.usage) { await deps.bump(env, 'chat_ia_tok_in', undefined, Number(a.usage.prompt_tokens) || 0); await deps.bump(env, 'chat_ia_tok_out', undefined, Number(a.usage.completion_tokens) || 0); }
       if (a?.offtopic) { r = { kind: 'offtopic', text: FUERA_DE_TEMA_TEXTO, source: null, pro: 'gineco' }; mode = 'ia'; }
       else if (a?.text) { r = { ...r, text: a.text, source: { title: a.g.title, url: a.g.url } }; mode = 'ia'; }
-      else mode = a?.no ? 'beta_noesta' : 'beta';
+      // La IA dice que no está en las guías (NO_ESTA): mejor «no lo tenemos» y pasar a la profesional que enseñar el texto de una
+      // guía que quizá no tiene nada que ver (4 dic: «mi hijo de 3 años ha vomitado» salía con la guía de los dientes)
+      else if (a?.no) { const pro = r.pro || suggestPro(q); r = { kind: 'outside', text: `No lo tenemos en las guías de Hera, así que prefiero no responderte a ciegas. Pregúntaselo a ${PRO_NAME[pro]}: te contesta por escrito en menos de 24 h.`, source: null, pro }; mode = 'noesta'; }
+      else mode = 'beta';
     } catch (e) {
       console.log(`chat ia ${e.message}`); mode = 'beta';
       await deps.bump(env, 'chat_ia_fallo');

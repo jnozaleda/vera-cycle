@@ -22,6 +22,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-12-04
+- **Chat: ajustes tras la respuesta de Lucía a un caso de vómitos y gases** (Noza). El chat había mandado a urgencias por un vómito suelto amarillo; Lucía respondió que no era urgente (cólicos, no cambiar la leche, probiótico, señales de alarma). Cambios: (1) nueva nota de Lucía para el chat, en general y sin datos de nadie (`tools/data/chat-notas.mjs`, entra en `chat-index.js` con `tools/build-guias.mjs`); los textos de los correos de niños también; (2) instrucciones de la IA (`chat-reglas.js`): solo manda a urgencias si la duda describe una señal de alarma de las guías, no recomienda cambiar de leche ni medicación, y explica según la edad si no la dicen; (3) si la IA dice que no está en las guías, ahora responde «no lo tenemos» y ofrece a la profesional, en vez de enseñar el texto de una guía que puede no tener nada que ver. Probado con la IA real: el caso de la familia ya responde como Lucía. Desplegado. Estado: hecho.
+
 ### 2026-12-03
 - **Panel: fuera la etiqueta «Vio 9 € / 5 €»** (Noza). Era de las pruebas de precio de noviembre; desde el 24 nov todos ven el mismo precio y la etiqueta salía en casi todas las visitas. Ya no se muestra en Últimas visitas y la portada deja de anotar `ab_visita`. Desplegado. Estado: hecho.
 - **Primer envío real del correo del día siguiente.** Salió a las 9:00 de Madrid a **1 persona** de la etapa «bebé» (`serie_intro:bebe` = 1 en el panel; 0 pendientes). Las 4 altas de «bebé» anteriores al cambio tienen la columna a 0 y no lo reciben, como estaba previsto. «Buscando embarazo» no tenía ninguna alta. Comprobado con una consulta de lectura a D1. Estado: hecho.

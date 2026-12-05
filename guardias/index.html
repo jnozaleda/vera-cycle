@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuadrante de guardias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning tool for hospital service heads, calm and exact
+   IDEA the paper "cuadrante" pinned on the service board: people in rows, days in columns
+   PICTURE the live cuadrante itself, editable, guards filled in scrub green, festive columns in calendar red
+   COLOUR white ground, scrub green #0b6e69 band and guards, calendar red #d0342c for festivos, rose for "no puede"
+   TYPE Public Sans 800 titles + Public Sans text
+   LAYOUT green band with title, settings and four figures; cuadrante full width; calendar; load list + rules side by side; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#10201f,#e4efed);--mut:light-dark(#566664,#9db3b0);--band:light-dark(#0b6e69,#0a4a46);--bink:#ffffff;--g:light-dark(#0b6e69,#2fa59c);--gs:light-dark(#d9ecea,#173733);--red:light-dark(#d0342c,#ff6b5f);--fest:light-dark(#fdecea,#2a1715);--off:light-dark(#f6c9c6,#5a2723);--line:light-dark(#d5dfdd,#25403d);--panel:light-dark(#f3f8f7,#111f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bink)}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+.lede{max-width:62ch;margin:0 0 18px;font-size:17px}
+.set{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+.set label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea,button{font:inherit;font-size:16px}
+.set input,.set select{height:44px;border:1px solid #ffffff80;background:#ffffff14;color:#fff;border-radius:6px;padding:0 10px}
+.set select option{color:#10201f}
+.btn{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--g);background:var(--g);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--g)}
+header .btn{background:#fff;color:#0b6e69;border-color:#fff}
+header .btn.ghost{background:transparent;color:#fff;border-color:#ffffff90}
+.btn:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:#ffffff40;margin-top:22px;border:1px solid #ffffff40}
+.figs div{background:var(--band);padding:12px 14px}
+.figs b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;opacity:.9}
+.scroll{overflow-x:auto}
+.grid{border-collapse:separate;border-spacing:0;font-size:13px}
+.grid th,.grid td{padding:0;text-align:center;border-bottom:1px solid var(--line)}
+.grid thead th{font-weight:600;color:var(--mut);padding:4px 0;vertical-align:bottom}
+.grid thead th.f{color:var(--red)}
+.grid .who{text-align:left;padding-right:8px;white-space:nowrap}
+.who input{border:0;background:transparent;color:var(--ink);width:9.5em;font-size:14px;padding:6px 4px;border-radius:4px}
+.who input:hover{background:var(--panel)}
+.del{border:0;background:none;color:var(--mut);cursor:pointer;width:28px;height:28px;border-radius:4px}
+.del:hover{color:var(--red)}
+.dh{border:0;background:none;color:inherit;font:inherit;cursor:pointer;width:30px;padding:2px 0;line-height:1.25;border-radius:4px}
+.dh b{display:block;font-size:14px;color:var(--ink)}
+th.f .dh b{color:var(--red)}
+td.f{background:var(--fest)}
+.cell{width:30px;height:32px;border:0;background:transparent;cursor:pointer;color:var(--ink);font-size:12px;font-weight:600;border-radius:3px;display:block;margin:1px auto}
+.cell:hover{box-shadow:inset 0 0 0 1px var(--mut)}
+.cell.g{background:var(--g);color:#fff}
+.cell.w{background:var(--g);color:#fff;box-shadow:inset 0 0 0 2px var(--bg),0 0 0 2px var(--g)}
+.cell.s{background:var(--gs);color:var(--g)}
+.cell.o{background:var(--off);color:var(--red)}
+.cell.bad{box-shadow:0 0 0 2px var(--red)}
+.grid .n{font-variant-numeric:tabular-nums;min-width:48px;padding:0 6px;font-weight:600;font-size:14px}
+.grid .n.hi{color:var(--red)}
+tr.empty td{color:var(--red);font-weight:600;border-bottom:0;padding-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:10px 0 14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px}
+.warn{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--fest);font-size:15px}
+.warn:empty{display:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:84px;padding:6px 8px;font-size:14px}
+.cal .wd{min-height:0;font-weight:600;color:var(--mut);font-size:13px}
+.cal .f{background:var(--fest)}
+.cal .num{font-weight:800}
+.cal .f .num{color:var(--red)}
+.chip{display:block;margin-top:4px;padding:2px 6px;border-radius:3px;background:var(--g);color:#fff;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
+.chip.no{background:var(--off);color:var(--red)}
+.cal.hl .chip:not(.on){opacity:.25}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);background:var(--panel)}
+textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.small{font-size:14px;color:var(--mut)}
+ol{padding-left:1.2em;margin:8px 0}
+ol li{margin-bottom:8px}
+#msg{font-size:14px;color:var(--g);font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.cal>div{min-height:64px;padding:4px}.chip{font-size:12px;padding:1px 3px}}
+@media(prefers-reduced-motion:reduce){.chip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Cuadrante de guardias</h1>
+  <p class="lede">Marca los días que cada persona no puede y el cuadrante reparte las guardias de 24 horas: nadie trabaja el día siguiente, las repeticiones quedan separadas y los fines de semana y festivos se reparten por igual.</p>
+  <div class="set">
+   <label>Mes<input type="month" id="mes"></label>
+   <label>Personas por guardia<select id="per"><option>1</option><option>2</option><option>3</option></select></label>
+   <label>Mínimo de días entre guardias<select id="gap"></select></label>
+   <button class="btn" id="otra" type="button"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg>Otra propuesta</button>
+   <button class="btn ghost" id="undo" type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Deshacer</button>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="resumen">Reparto del mes</h2>
+  <div class="legend">
+   <span><i style="background:var(--g)"></i>Guardia</span>
+   <span><i style="background:var(--g);box-shadow:inset 0 0 0 2px var(--bg)"></i>Guardia pedida (fija)</span>
+   <span><i style="background:var(--gs)"></i>Saliente, libra</span>
+   <span><i style="background:var(--off)"></i>No puede</span>
+   <span><i style="background:var(--fest);border:1px solid var(--red)"></i>Sábado, domingo o festivo</span>
+  </div>
+  <p class="small">Toca una casilla para cambiarla: libre, no puede, pide guardia ese día. Toca el número de un día laborable para marcarlo como festivo. Los datos de ejemplo son inventados.</p>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+  <div class="row"><button class="btn ghost" id="add" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir persona</button></div>
+  <div class="warn" id="warn"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Calendario</h2>
+  <p class="small">Pasa el ratón o toca un nombre del cuadrante para ver solo sus guardias.</p>
+  <div class="cal" id="cal"></div>
+  <div class="row">
+   <button class="btn" id="cpd" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar por días</button>
+   <button class="btn ghost" id="cpp" type="button">Copiar por persona</button>
+   <span id="msg"></span>
+  </div>
+  <textarea id="fallback" hidden readonly></textarea>
+ </div>
+</section>
+
+<section class="band two">
+ <div>
+  <h2>Cargar la lista</h2>
+  <p class="small">Una persona por línea: nombre, dos puntos y los días que no puede del mes elegido. Para pedir guardia un día, ponlo con +. Sirve pegar desde Excel o subir un archivo .csv o .txt.</p>
+  <textarea id="txt" spellcheck="false"></textarea>
+  <div class="row">
+   <button class="btn" id="load" type="button">Cargar y repartir</button>
+   <label class="btn ghost" for="file">Subir archivo</label><input type="file" id="file" accept=".csv,.txt,text/plain" hidden>
+  </div>
+ </div>
+ <div>
+  <h2>Cómo decide</h2>
+  <ol>
+   <li><b>Reglas que nunca rompe.</b> Nadie hace guardia un día que no puede, ni dos días seguidos: el día después es saliente y libra.</li>
+   <li><b>Separación mínima.</b> Entre dos guardias de la misma persona deja al menos los días que elijas. Si las restricciones no lo permiten, lo avisa en rojo.</li>
+   <li><b>Reparto igual.</b> Busca que todos hagan el mismo número de guardias y de festivos (sábados, domingos y festivos marcados), con una de diferencia como mucho.</li>
+   <li><b>Lo más separadas posible.</b> Con lo anterior cumplido, aleja las guardias de cada persona todo lo que puede.</li>
+  </ol>
+  <p class="small">Prueba decenas de miles de combinaciones en tu navegador y se queda con la mejor. Al cambiar una casilla intenta mover lo mínimo. «Otra propuesta» busca un reparto distinto igual de justo. Nada sale de este dispositivo.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=q=>document.querySelector(q);
+const WD=['L','M','X','J','V','S','D'];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const NAT=['01-01','01-06','05-01','08-15','10-12','11-01','12-06','12-08','12-25'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=n=>{const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[1][0]+'.':p[0]||'?'};
+
+const SAMPLE=[['Ana Ruiz','1-5'],['Carlos Martín','15-17'],['Elena Soto','8 9'],['Javier Gil','23 24'],['Marta Vidal','12-14'],['Pablo Herrero','1-3'],['Sara Molina','27'],['David Cano','18-22'],['Irene Lozano','30 31'],['Raúl Ortega','5-7'],['Beatriz Navas','10'],['Tomás Calvo','+20'],['Nuria Peña','2 3 25'],['Óscar Fuentes','']];
+const sample=()=>{const s={y:2027,m:0,per:1,gap:4,fx:[],fr:[],docs:[]};SAMPLE.forEach(([n,t])=>s.docs.push(parseDays(n,t,2027,0)));return s};
+function parseDays(n,t,y,m){
+ const dim=new Date(y,m+1,0).getDate(),d={n,off:[],want:[]};
+ for(const tok of t.split(/[\s,;]+/)){
+  if(!tok)continue;const w=tok[0]==='+',r=(w?tok.slice(1):tok).match(/^(\d{1,2})(?:-(\d{1,2}))?$/);if(!r)continue;
+  const a=+r[1],b=r[2]?+r[2]:a;for(let k=Math.max(1,a);k<=Math.min(dim,b);k++)(w?d.want:d.off).push(iso(y,m,k));
+ }
+ return d;
+}
+
+let st,sol=null,seed=7,hist=[];
+try{st=JSON.parse(localStorage.getItem('guardias-v1'))}catch(e){}
+if(!st||!Array.isArray(st.docs))st=sample();
+const save=()=>{try{localStorage.setItem('guardias-v1',JSON.stringify(st))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()};
+
+let days=[];
+function build(){
+ const dim=new Date(st.y,st.m+1,0).getDate();
+ days=[];for(let d=1;d<=dim;d++){const i=iso(st.y,st.m,d),wd=(new Date(st.y,st.m,d).getDay()+6)%7,we=wd>4;
+  const hol=(NAT.includes(i.slice(5))||st.fx.includes(i))&&!st.fr.includes(i);days.push({d,iso:i,wd,we,fest:we||hol})}
+}
+
+function solve(prev){
+ const P=st.per,G=st.gap,docs=st.docs,N=docs.length,D=days.length;
+ let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const A=days.map(()=>Array(P).fill(-1)),L=days.map(()=>Array(P).fill(false));
+ const av=docs.map(dc=>{const o=new Set(dc.off);return days.map(x=>!o.has(x.iso))});
+ docs.forEach((dc,i)=>dc.want.forEach(w=>{const d=days.findIndex(x=>x.iso===w);if(d<0)return;const k=A[d].indexOf(-1);if(k>=0){A[d][k]=i;L[d][k]=true}}));
+ const fd=days.filter(x=>x.fest).length,tgt=N?D*P/N:0,ftg=N?fd*P/N:0,ideal=N/P;
+ if(!N)return{A,L,tgt,ftg};
+ const ok=(i,d)=>av[i][d]&&!A[d].includes(i)&&!(d>0&&A[d-1].includes(i))&&!(d<D-1&&A[d+1].includes(i));
+ if(prev&&prev.A.length===D&&prev.A[0].length===P)
+  for(let d=0;d<D;d++)for(let k=0;k<P;k++){const i=prev.A[d][k];if(!L[d][k]&&i>=0&&i<N&&ok(i,d))A[d][k]=i}
+ const cnt=Array(N).fill(0),fc=Array(N).fill(0),pos=docs.map(()=>[]);
+ A.forEach((a,d)=>a.forEach(i=>{if(i>=0){cnt[i]++;if(days[d].fest)fc[i]++;pos[i].push(d)}}));
+ const order=days.map((x,d)=>d).sort((a,b)=>(days[a].fest?0:1)-(days[b].fest?0:1)||av.filter(v=>v[a]).length-av.filter(v=>v[b]).length);
+ for(const d of order)for(let k=0;k<P;k++){
+  if(A[d][k]>=0)continue;let bi=-1,bs=Infinity;
+  for(let i=0;i<N;i++){if(!ok(i,d))continue;let md=Infinity;for(const p of pos[i])md=Math.min(md,Math.abs(p-d));
+   const sc=4*(cnt[i]-tgt)+(days[d].fest?8*(fc[i]-ftg):0)+(md<G?50:Math.max(0,ideal-md)*.5)+r()*.3;if(sc<bs){bs=sc;bi=i}}
+  if(bi>=0){A[d][k]=bi;cnt[bi]++;if(days[d].fest)fc[bi]++;pos[bi].push(d)}
+ }
+ const cost=()=>{let c=0;const ds=docs.map(()=>[]);
+  for(let d=0;d<D;d++)for(const i of A[d]){if(i<0)c+=5000;else ds[i].push(d)}
+  for(const l of ds){const n=l.length;let f=0;for(const d of l)if(days[d].fest)f++;c+=10*(n-tgt)**2+25*(f-ftg)**2;
+   for(let k=1;k<n;k++){const g=l[k]-l[k-1];if(g<G)c+=400*(G-g);if(g<ideal)c+=1.5*(ideal-g)**2}}
+  return c};
+ const free=[];for(let d=0;d<D;d++)for(let k=0;k<P;k++)if(!L[d][k])free.push([d,k]);
+ let cur=cost(),best=cur,bA=A.map(a=>a.slice());const IT=40000,T0=prev?2:8;
+ for(let it=0;it<IT&&free.length;it++){
+  const T=T0*Math.pow(.004,it/IT),[d,k]=free[r()*free.length|0],x=A[d][k];let e=-1,t=-1,y;
+  if(r()<.5){y=r()*N|0;if(y===x)continue;A[d][k]=-1;if(!ok(y,d)){A[d][k]=x;continue}A[d][k]=y}
+  else{[e,t]=free[r()*free.length|0];y=A[e][t];if(e===d||x===y)continue;A[d][k]=-1;A[e][t]=-1;
+   if(y>=0&&!ok(y,d)){A[d][k]=x;A[e][t]=y;continue}A[d][k]=y;
+   if(x>=0&&!ok(x,e)){A[d][k]=x;A[e][t]=y;continue}A[e][t]=x}
+  const c=cost();
+  if(c<=cur||r()<Math.exp((cur-c)/T)){cur=c;if(c<best){best=c;bA=A.map(a=>a.slice())}}
+  else{A[d][k]=x;if(e>=0)A[e][t]=y}
+ }
+ return{A:bA,L,tgt,ftg};
+}
+
+function stats(){
+ const N=st.docs.length,ds=st.docs.map(()=>[]),empty=[];
+ sol.A.forEach((a,d)=>a.forEach(i=>{if(i<0)empty.push(d);else ds[i].push(d)}));
+ const per=ds.map(l=>{let mg=Infinity;for(let k=1;k<l.length;k++)mg=Math.min(mg,l[k]-l[k-1]);return{l,n:l.length,f:l.filter(d=>days[d].fest).length,mg}});
+ return{per,empty,N};
+}
+const range=a=>{if(!a.length)return'0';const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?''+lo:lo+'–'+hi};
+const fair=(v,t)=>v>=Math.floor(t+1e-9)&&v<=Math.ceil(t-1e-9);
+
+function render(){
+ const S=stats(),G=st.gap,N=S.N;
+ const mg=Math.min(...S.per.map(p=>p.mg));
+ $('#resumen').textContent=MES[st.m][0].toUpperCase()+MES[st.m].slice(1)+' '+st.y+': '+days.length*st.per+' guardias entre '+N+' personas';
+ $('#figs').innerHTML=[[range(S.per.map(p=>p.n)),'guardias por persona'],[range(S.per.map(p=>p.f)),'festivos por persona ('+days.filter(x=>x.fest).length+' en el mes)'],[isFinite(mg)?mg+' días':'–','separación más corta'],[S.empty.length,S.empty.length===1?'guardia sin cubrir':'guardias sin cubrir']]
+  .map(([b,s])=>'<div><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+ const head='<thead><tr><th class="who">Persona</th>'+days.map((x,d)=>'<th class="'+(x.fest?'f':'')+'"><button type="button" class="dh" data-h="'+d+'"'+(x.we?' disabled':'')+' title="'+(x.we?'Fin de semana':'Marcar o quitar festivo')+'">'+WD[x.wd]+'<b>'+x.d+'</b></button></th>').join('')+'<th class="n">Total</th><th class="n">Fest.</th><th class="n">Sep.</th></tr></thead>';
+ const body=st.docs.map((dc,i)=>{
+  const off=new Set(dc.off),want=new Set(dc.want),g=new Set(S.per[i].l),p=S.per[i];
+  return '<tr data-i="'+i+'"><td class="who"><button type="button" class="del" data-del="'+i+'" aria-label="Quitar a '+esc(dc.n)+'">×</button><input data-n="'+i+'" value="'+esc(dc.n)+'" aria-label="Nombre"></td>'+days.map((x,d)=>{
+   let c='',t='';if(g.has(d)){c=want.has(x.iso)?'w':'g';t='G';if(g.has(d-1)||[...g].some(o=>o!==d&&Math.abs(o-d)<G))c+=' bad'}
+   else if(off.has(x.iso)){c='o';t='×'}else if(g.has(d-1)){c='s';t='S'}
+   return '<td'+(x.fest?' class="f"':'')+'><button type="button" class="cell '+c+'" data-c="'+i+','+d+'" aria-label="'+esc(dc.n)+', día '+x.d+'">'+t+'</button></td>'}).join('')+
+   '<td class="n'+(fair(p.n,sol.tgt)?'':' hi')+'">'+p.n+'</td><td class="n'+(fair(p.f,sol.ftg)?'':' hi')+'">'+p.f+'</td><td class="n'+(p.mg<G?' hi':'')+'">'+(isFinite(p.mg)?p.mg:'–')+'</td></tr>'}).join('');
+ const foot=S.empty.length?'<tr class="empty"><td class="who">Sin cubrir</td>'+days.map((x,d)=>'<td>'+(S.empty.includes(d)?'!':'')+'</td>').join('')+'<td></td><td></td><td></td></tr>':'';
+ $('#grid').innerHTML=head+'<tbody>'+body+foot+'</tbody>';
+ const lead=days[0].wd;
+ $('#cal').innerHTML=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(w=>'<div class="wd">'+w+'</div>').join('')+'<div></div>'.repeat(lead)+days.map((x,d)=>
+  '<div class="'+(x.fest?'f':'')+'"><span class="num">'+x.d+'</span>'+sol.A[d].map(i=>i<0?'<span class="chip no">Sin cubrir</span>':'<span class="chip" data-i="'+i+'">'+esc(short(st.docs[i].n))+'</span>').join('')+'</div>').join('');
+ const w=[];
+ S.empty.forEach(d=>w.push('El día '+days[d].d+' no tiene a nadie disponible.'));
+ S.per.forEach((p,i)=>{for(let k=1;k<p.l.length;k++){const g=p.l[k]-p.l[k-1];if(g<G)w.push(st.docs[i].n+': guardias los días '+days[p.l[k-1]].d+' y '+days[p.l[k]].d+(g===1?', seguidas (las ha pedido).':', solo '+g+' días entre ellas.'))}});
+ S.per.forEach((p,i)=>{if(!fair(p.n,sol.tgt))w.push(st.docs[i].n+' hace '+p.n+' guardias; lo justo serían '+Math.floor(sol.tgt)+(Math.ceil(sol.tgt)>Math.floor(sol.tgt)?' o '+Math.ceil(sol.tgt):'')+'. Suele deberse a muchos días marcados como «no puede».')});
+ $('#warn').innerHTML=w.length?'<b>Revisa:</b> '+w.map(esc).join(' '):'';
+ if(document.activeElement!==$('#txt'))$('#txt').value=toText();
+ $('#mes').value=st.y+'-'+pad(st.m+1);$('#per').value=st.per;$('#gap').value=st.gap;$('#undo').disabled=!hist.length;
+}
+
+function toText(){
+ const day=s=>+s.slice(8),pre=st.y+'-'+pad(st.m+1);
+ const rg=a=>{const v=a.filter(s=>s.startsWith(pre)).map(day).sort((x,y)=>x-y),o=[];for(let k=0;k<v.length;){let j=k;while(j+1<v.length&&v[j+1]===v[j]+1)j++;o.push(j>k?v[k]+'-'+v[j]:''+v[k]);k=j+1}return o};
+ return st.docs.map(dc=>dc.n+': '+rg(dc.off).concat(rg(dc.want).map(x=>'+'+x)).join(', ')).join('\n');
+}
+
+function run(warm){sol=solve(warm?sol:null);save();render()}
+function change(fn,warm=true){snap();fn();build();run(warm)}
+
+$('#gap').innerHTML=[2,3,4,5,6,7,8,10,12].map(n=>'<option value="'+n+'">'+n+' días</option>').join('');
+$('#grid').addEventListener('click',ev=>{
+ const c=ev.target.closest('[data-c]'),h=ev.target.closest('[data-h]'),dl=ev.target.closest('[data-del]');
+ if(c){const[i,d]=c.dataset.c.split(',').map(Number),dc=st.docs[i],x=days[d].iso;
+  change(()=>{if(dc.want.includes(x))dc.want=dc.want.filter(v=>v!==x);else if(dc.off.includes(x)){dc.off=dc.off.filter(v=>v!==x);dc.want.push(x)}else dc.off.push(x)});
+  const b=document.querySelector('[data-c="'+i+','+d+'"]');if(b)b.focus()}
+ else if(h){const x=days[+h.dataset.h].iso,nat=NAT.includes(x.slice(5));
+  change(()=>{if(days[+h.dataset.h].fest){if(nat)st.fr.push(x);st.fx=st.fx.filter(v=>v!==x)}else{st.fr=st.fr.filter(v=>v!==x);if(!nat)st.fx.push(x)}})}
+ else if(dl){change(()=>st.docs.splice(+dl.dataset.del,1),false)}
+});
+$('#grid').addEventListener('change',ev=>{const i=ev.target.dataset.n;if(i!==undefined){snap();st.docs[+i].n=ev.target.value.trim()||'Sin nombre';save();render()}});
+const hl=i=>{const c=$('#cal');c.classList.toggle('hl',i!==null);c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.i===String(i)))};
+$('#grid').addEventListener('mouseover',ev=>{const tr=ev.target.closest('tr[data-i]');hl(tr?+tr.dataset.i:null)});
+$('#grid').addEventListener('mouseleave',()=>hl(null));
+$('#grid').addEventListener('focusin',ev=>{const tr=ev.target.closest('tr[data-i]');if(tr)hl(+tr.dataset.i)});
+$('#mes').addEventListener('change',ev=>{const[y,m]=ev.target.value.split('-').map(Number);if(y&&m)change(()=>{st.y=y;st.m=m-1;sol=null},false)});
+$('#per').addEventListener('change',ev=>change(()=>{st.per=+ev.target.value;sol=null},false));
+$('#gap').addEventListener('change',ev=>change(()=>st.gap=+ev.target.value));
+$('#otra').addEventListener('click',()=>{seed=1+Math.floor(Math.random()*2e9);run(false)});
+$('#undo').addEventListener('click',()=>{if(!hist.length)return;st=JSON.parse(hist.pop());build();run(true)});
+$('#add').addEventListener('click',()=>change(()=>st.docs.push({n:'Persona '+(st.docs.length+1),off:[],want:[]})));
+$('#load').addEventListener('click',()=>{
+ const docs=$('#txt').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+  let k=l.search(/[:;\t]/);if(k<0)k=l.indexOf(',');const n=(k<0?l:l.slice(0,k)).replace(/^"|"$/g,'').trim(),t=k<0?'':l.slice(k+1).replace(/"/g,'');
+  return parseDays(n,t,st.y,st.m)}).filter(d=>d.n&&!/^nombre$/i.test(d.n));
+ if(!docs.length){$('#msg').textContent='';return}
+ change(()=>{st.docs=docs;sol=null},false);$('#txt').value=toText();
+});
+$('#file').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{$('#txt').value=t;$('#load').click()});ev.target.value=''});
+const copy=t=>{const m=$('#msg'),fb=$('#fallback');
+ const done=()=>{m.textContent='Copiado. Pégalo en Excel o en un correo.';fb.hidden=true};
+ const fail=()=>{fb.hidden=false;fb.value=t;fb.select();m.textContent='Selecciónalo y cópialo desde aquí.'};
+ try{navigator.clipboard.writeText(t).then(done,fail)}catch(e){fail()}};
+$('#cpd').addEventListener('click',()=>copy('Fecha\tDía\tFestivo\tGuardia\n'+days.map((x,d)=>pad(x.d)+'/'+pad(st.m+1)+'/'+st.y+'\t'+['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][x.wd]+'\t'+(x.fest?'sí':'no')+'\t'+sol.A[d].map(i=>i<0?'SIN CUBRIR':st.docs[i].n).join(' / ')).join('\n')));
+$('#cpp').addEventListener('click',()=>{const S=stats();copy('Persona\tGuardias\tFestivos\tDías\n'+st.docs.map((dc,i)=>dc.n+'\t'+S.per[i].n+'\t'+S.per[i].f+'\t'+S.per[i].l.map(d=>days[d].d).join(', ')).join('\n'))});
+
+build();run(false);
+}
+</script>
+</body>
+</html>

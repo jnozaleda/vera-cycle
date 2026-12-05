@@ -22,6 +22,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-12-05
+- **Rebotes: solo cuentan los correos de Hera** (Noza). La cuenta de Resend la comparte otro proyecto de Noza (Contesta), y el aviso de rebotes de Hera (`bounces.js`) recogía también los suyos: llegó una alerta «correo rebotado» de un correo que no era de Hera, apareció en «Correos que no han llegado» y sumó en la estadística. Ahora se ignora todo evento cuyo remitente no sea `@hera-gine.com` (prueba en `worker.test.mjs`). Quitado ese rebote del panel (`fail:`) y del contador `correo_rebotado` del 5 dic. Ojo: los 5 `correo_retrasado` del 5 dic probablemente también eran de ese proyecto (no se han tocado). Desplegado. Estado: hecho.
+
 ### 2026-12-04
 - **Chat: ajustes tras la respuesta de Lucía a un caso de vómitos y gases** (Noza). El chat había mandado a urgencias por un vómito suelto amarillo; Lucía respondió que no era urgente (cólicos, no cambiar la leche, probiótico, señales de alarma). Cambios: (1) nueva nota de Lucía para el chat, en general y sin datos de nadie (`tools/data/chat-notas.mjs`, entra en `chat-index.js` con `tools/build-guias.mjs`); los textos de los correos de niños también; (2) instrucciones de la IA (`chat-reglas.js`): solo manda a urgencias si la duda describe una señal de alarma de las guías, no recomienda cambiar de leche ni medicación, y explica según la edad si no la dicen; (3) si la IA dice que no está en las guías, ahora responde «no lo tenemos» y ofrece a la profesional, en vez de enseñar el texto de una guía que puede no tener nada que ver. Probado con la IA real: el caso de la familia ya responde como Lucía. Desplegado. Estado: hecho.
 

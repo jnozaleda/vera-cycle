@@ -26,6 +26,8 @@ export async function handleResendWebhook(env, request, { notify, bump }) {
   let ev; try { ev = JSON.parse(body); } catch { return 400; }
   const d = ev.data || {}; const eid = String(d.email_id || '');
   if (!/^[0-9a-f-]{36}$/.test(eid)) return 200;
+  // La cuenta de Resend la comparten otros proyectos (p. ej. Contesta): solo cuenta lo que sale de hera-gine.com
+  if (d.from && !/@hera-gine\.com>?\s*$/i.test(String(d.from))) return 200;
   if (ev.type === 'email.delivered') { await env.KV.delete(`fail:${eid}`); return 200; }
   const kind = TYPES[ev.type];
   if (!kind) return 200;

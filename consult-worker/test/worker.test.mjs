@@ -597,6 +597,14 @@ console.log('consultas: OK');
   const fd = new FormData(); fd.set('k', 'dk'); fd.set('eid', eid);
   const r = await worker.fetch(new Request('https://w/panel/fallo', { method: 'POST', body: fd }), env);
   assert.equal(r.status, 303); assert.equal(await env.KV.get(`fail:${eid}`), null);
+  // Rebotes de otros proyectos de la misma cuenta de Resend: ni aviso, ni panel, ni estadística
+  const eid3 = '77777777-2222-4333-8444-555555555555';
+  assert.equal((await hook({ type: 'email.bounced', data: { email_id: eid3, from: 'Noza · Contesta <hola@contesta.via-spain.com>', to: ['contacto@ejemplo.mx'], subject: '¿Cotizaciones sin respuesta?', bounce: { message: 'no existe' } } })).status, 200);
+  assert.equal(await env.KV.get(`fail:${eid3}`), null, 'un rebote de otro dominio no entra en Hera');
+  const eid4 = '88888888-2222-4333-8444-555555555555';
+  await hook({ type: 'email.bounced', data: { email_id: eid4, from: 'Consulta #ABCDEFGH · Hera <consultas@hera-gine.com>', to: ['y@gmail.co'], subject: 'Tu consulta · Hera #ABCDEFGH' } });
+  assert.ok(await env.KV.get(`fail:${eid4}`), 'los de hera-gine.com siguen entrando');
+  await env.KV.delete(`fail:${eid4}`);
   console.log('correos que no han llegado: OK');
 }
 

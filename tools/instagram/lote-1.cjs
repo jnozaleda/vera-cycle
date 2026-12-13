@@ -43,7 +43,7 @@ const POSTS = [
     (i, n) => `<div class="pad">${head(PAL.embarazo, 'Embarazo')}<h2>Lo que sí puedes tomar</h2><ul><li>Jamón de york y pechuga de pavo (son cocidos).</li><li>Curados cocinados: en lentejas, un cocido o una pizza.</li><li>Croquetas de jamón, bien hechas y calientes por dentro.</li></ul>${foot(i, n)}</div>`,
     (i, n) => `<div class="pad">${head(PAL.embarazo, 'Embarazo')}<h2>¿Y si lo congelo?</h2><div class="warn">Congelar los curados reduce el riesgo de toxoplasmosis, pero <b>no elimina la listeria</b>. Si no eres inmune, mejor evitarlos crudos.</div>${foot(i, n)}</div>`,
     cta(PAL.embarazo, 'marina', 'Marina', 'Matrona'),
-  ], caption: `¿Jamón en el embarazo? Depende de una sola cosa: si eres inmune a la toxoplasmosis 🔎
+  ], caption: `¿Jamón en el embarazo? Depende de una sola cosa: si eres inmune a la toxoplasmosis.
 
 Si lo eres, sin problema. Si no, evita los curados crudos (jamón, chorizo, salchichón, lomo). El jamón de york, el pavo y los curados cocinados sí se pueden tomar. Ojo: congelarlos no elimina la listeria.
 
@@ -58,7 +58,7 @@ Información general: no sustituye la consulta con tu profesional.
     (i, n) => `<div class="pad">${head(PAL.bebe, 'Tu bebé')}<h2>Según su edad</h2><div class="card"><div class="row"><b>Menos de 3 meses</b><span>Siempre a urgencias, aunque parezca estar bien.</span></div><div class="row"><b>3 a 6 meses</b><span>Consulta con su pediatra ese mismo día.</span></div><div class="row"><b>Más de 6 meses</b><span>Mira cómo está: si juega y come entre los picos, puedes vigilarlo en casa.</span></div></div>${foot(i, n)}</div>`,
     (i, n) => `<div class="pad">${head(PAL.bebe, 'Tu bebé')}<h2>Consulta enseguida si…</h2><ul><li>Está muy decaído o le cuesta despertarse.</li><li>Respira con dificultad.</li><li>Le salen manchas que no desaparecen al estirar la piel.</li><li>Rechaza las tomas o la fiebre dura más de 48 horas.</li></ul>${foot(i, n)}</div>`,
     cta(PAL.bebe, 'lucia', 'Lucía', 'Pediatra de 0 a 14 años'),
-  ], caption: `Mi bebé tiene fiebre, ¿qué hago? 🌡️ Lo primero es su edad.
+  ], caption: `Mi bebé tiene fiebre, ¿qué hago? Lo primero es su edad.
 
 Es fiebre a partir de 38 °C (en la axila, con termómetro digital).
 · Menos de 3 meses: siempre a urgencias, aunque parezca estar bien.
@@ -78,7 +78,7 @@ Información general: no sustituye la consulta. Si es urgente, llama al 112.
     (i, n) => `<div class="pad">${head(PAL.meno, 'Menopausia')}<h2>Qué ayuda</h2><ul><li>Ropa por capas, un abanico cerca y algo fresco para beber.</li><li>Ejercicio con regularidad.</li><li>No fumar.</li><li>Apuntar cuándo te dan: alcohol, café, picante, calor o estrés los desencadenan.</li></ul>${foot(i, n)}</div>`,
     (i, n) => `<div class="pad">${head(PAL.meno, 'Menopausia')}<h2>Si te quitan el sueño o el día a día</h2><p class="lead">Hay tratamientos eficaces, con y sin hormonas. Coméntalo con tu ginecólogo.</p><div class="warn">Consulta si tienes sudores muy intensos de noche con fiebre o pérdida de peso, palpitaciones fuertes, dolor en el pecho o mareo.</div>${foot(i, n)}</div>`,
     cta(PAL.meno, 'gonzalo', 'Gonzalo', 'Ginecólogo · Hospital Gregorio Marañón'),
-  ], caption: `Sofocos: qué ayuda de verdad 🌿
+  ], caption: `Sofocos: qué ayuda de verdad.
 
 Son el síntoma más frecuente de la menopausia: un calor repentino en la cara y el pecho que suele durar unos minutos.
 
@@ -97,7 +97,7 @@ Información general: no sustituye la consulta con tu ginecólogo.
     (i, n) => `<div class="pad">${head(PAL.bebe, 'Tu bebé')}<h2>¿Cambio la leche?</h2><p class="lead">Si los síntomas llevan poco tiempo, mejor no cambiarla de momento: lo normal es que se resuelvan pronto.</p><p class="lead">Para los cólicos, un probiótico (L. reuteri, sin receta) puede mejorar algo los síntomas.</p>${foot(i, n)}</div>`,
     (i, n) => `<div class="pad">${head(PAL.bebe, 'Tu bebé')}<h2>Que lo vean en persona si…</h2><ul><li>Vomita a menudo y mucha cantidad.</li><li>Está muy irritable y no consigues calmarlo.</li><li>Está decaído.</li><li>Tiene fiebre o diarrea intensa.</li></ul>${foot(i, n)}</div>`,
     cta(PAL.bebe, 'lucia', 'Lucía', 'Pediatra de 0 a 14 años'),
-  ], caption: `Gases, cólicos y algún vómito en un bebé de pocos meses: ¿es normal? 👶
+  ], caption: `Gases, cólicos y algún vómito en un bebé de pocos meses: ¿es normal?
 
 Muchas veces sí: su sistema digestivo está madurando. Si está bien entre medias, no suele ser motivo de urgencias. Si los síntomas llevan poco tiempo, mejor no cambiar la leche de fórmula de momento.
 
@@ -112,22 +112,22 @@ Información general: no sustituye la consulta. Con menos de 3 meses y fiebre, s
     (i, n) => `<div class="pad">${head(PAL.hera, 'Hera')}<h1>No es un buscador. Es tu ginecólogo, tu matrona y el pediatra de tus hijos.</h1>${foot(i, n)}</div>`,
     ...[['gonzalo', 'Gonzalo Nozaleda', 'Ginecólogo · Hospital Gregorio Marañón', 'Regla, embarazo, fertilidad y menopausia.'], ['marina', 'Marina Fernández', 'Matrona · Atención primaria', 'Embarazo, parto, posparto y lactancia.'], ['lucia', 'Lucía Carrascón', 'Pediatra de 0 a 14 años · Hospital Gregorio Marañón', 'Fiebre, sueño, alimentación, piel y desarrollo.']].map(([k, name, role, what]) => (i, n) => `<div class="pad">${head(PAL.hera, 'El equipo')}<img src="${PH[k]}" style="width:100%;height:640px;object-fit:cover;object-position:center 22%;border-radius:36px;margin-top:40px"><h2 style="margin:40px 0 10px">${name}</h2><p class="lead" style="color:#45574C;margin:0 0 14px">${role}</p><p class="lead">${what}</p>${foot(i, n)}</div>`),
     (i, n) => `<div class="pad">${head(PAL.hera, 'Hera')}<h2>Cómo funciona</h2><div class="card"><div class="row"><b>Al momento</b><span>Pregunta en la web y te respondemos con nuestras guías. Gratis.</span></div><div class="row"><b>Por escrito</b><span>Tu profesional ve tu caso en menos de 24 h.</span></div><div class="row"><b>Acompañamiento</b><span>Tus dudas sin límite durante 3 meses.</span></div></div><div class="cta">hera-gine.com · enlace en la bio</div>${foot(i, n)}</div>`,
-  ], caption: `No es un buscador. Es tu ginecólogo, tu matrona y el pediatra de tus hijos 💚
+  ], caption: `No es un buscador. Es tu ginecólogo, tu matrona y el pediatra de tus hijos.
 
-👩‍⚕️ Gonzalo Nozaleda, ginecólogo (Hospital Gregorio Marañón)
-👩‍⚕️ Marina Fernández, matrona (atención primaria)
-👩‍⚕️ Lucía Carrascón, pediatra de 0 a 14 años (Hospital Gregorio Marañón)
+Gonzalo Nozaleda, ginecólogo (Hospital Gregorio Marañón)
+Marina Fernández, matrona (atención primaria)
+Lucía Carrascón, pediatra de 0 a 14 años (Hospital Gregorio Marañón)
 
 Pregunta tu duda en hera-gine.com y te respondemos al momento, gratis. Si lo necesitas, tu profesional ve tu caso por escrito en menos de 24 h.
 
 #saludfemenina #ginecologo #matrona #pediatra #embarazo #maternidad #menopausia` },
   { slug: '06-pregunta-al-momento', pal: 'hera', label: 'Hera', slides: [
     () => `<div class="pad">${head(PAL.hera, 'Hera')}<h2 style="margin:70px 0 50px">¿Tienes una duda de salud?</h2><div style="display:flex;flex-direction:column;gap:22px"><div class="bub u">¿Puedo comer jamón estando embarazada?</div><div class="bub a">Depende de si eres inmune a la toxoplasmosis. Si no lo eres, evita los curados crudos; el jamón de york sí puedes tomarlo.</div></div><p class="lead" style="margin-top:56px">Pregúntala y te respondemos <b>al momento</b>. Gratis y sin registro.</p><div class="cta">hera-gine.com · enlace en la bio</div><div class="foot"><img src="${LOGO}" style="height:60px"><span>Ginecólogo · matrona · pediatra</span></div></div>`,
-  ], caption: `¿Tienes una duda de salud? Pregúntala y te respondemos al momento ⚡️
+  ], caption: `¿Tienes una duda de salud? Pregúntala y te respondemos al momento.
 
 Embarazo, regla, posparto, tu bebé, tus hijos hasta los 14 años o la menopausia. Gratis y sin registro, con las guías de Gonzalo, Marina y Lucía. Y si lo necesitas, te pasamos con ellos.
 
-👉 hera-gine.com (enlace en la bio)
+hera-gine.com (enlace en la bio)
 
 Respuesta automática: no es un diagnóstico. Si es urgente, llama al 112.
 

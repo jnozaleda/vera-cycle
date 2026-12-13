@@ -6,6 +6,7 @@ const R = path.resolve(__dirname, '../..'); // raíz del repositorio
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString('base64');
 const SYM = b64(R + '/app/brand/hera-symbol.svg', 'image/svg+xml');
 const LOGO = b64(R + '/app/brand/hera-logo-compact.svg', 'image/svg+xml');
+const LOGOV = b64(R + '/app/brand/hera-logo.svg', 'image/svg+xml');
 const PH = { gonzalo: b64(R + '/portada/equipo/gonzalo-grande.jpg', 'image/jpeg'), marina: b64(R + '/portada/equipo/marina-grande.jpg', 'image/jpeg'), lucia: b64(R + '/portada/equipo/lucia-grande.jpg', 'image/jpeg') };
 const PAL = {
   embarazo: { bg: '#DDE9E0', ink: '#2F4B3B', acc: '#3F6B55', soft: '#F3F7F3' },
@@ -37,6 +38,24 @@ const foot = (i, n, txt = 'Desliza →') => `<div class="foot"><span>${i === n ?
 const cta = (p, pro, who, role) => (i, n) => `<div class="pad">${head(p, 'Hera')}<h2>¿Tienes otra duda?</h2><p class="lead">Pregúntala en hera-gine.com y te respondemos al momento, gratis. Si lo necesitas, ${who} ve tu caso por escrito.</p><div class="doc"><img src="${PH[pro]}"><div><b>${who}</b><span>${role}</span></div></div><div class="cta">Enlace en la bio</div>${foot(i, n)}</div>`;
 
 const POSTS = [
+  { slug: '00-presentacion', pal: 'hera', label: 'Hera', slides: [
+    (i, n) => `<div class="pad" style="align-items:center;text-align:center"><div style="margin:auto 0 0"><img src="${LOGOV}" style="width:520px;display:block;margin:0 auto"></div><p class="lead" style="font-size:46px;margin:56px 0 0;color:#45574C">Tu ginecólogo, tu matrona<br>y tu pediatra. Por escrito.</p><div class="foot" style="width:100%"><span>Desliza →</span><span class="pg">${i}/${n}</span></div></div>`,
+    (i, n) => `<div class="pad">${head(PAL.hera, 'Qué es Hera')}<h2>Un servicio de salud para ti y para tus hijos</h2><p class="lead">Con tres profesionales de verdad, que te contestan por escrito:</p><div style="display:grid;gap:26px;margin-top:10px">${[['gonzalo', 'Gonzalo', 'Ginecólogo'], ['marina', 'Marina', 'Matrona'], ['lucia', 'Lucía', 'Pediatra de 0 a 14 años']].map(([k, nm, r]) => `<div style="display:flex;gap:26px;align-items:center"><img src="${PH[k]}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 25%"><div><b style="display:block;font:500 46px Newsreader,serif">${nm}</b><span style="font-size:32px;opacity:.8">${r}</span></div></div>`).join('')}</div>${foot(i, n)}</div>`,
+    (i, n) => `<div class="pad">${head(PAL.hera, 'Qué hace Hera')}<p style="font:500 120px/1 Newsreader,serif;color:#45574C;margin:0 0 6px">1</p><h2 style="margin-top:0">Resuelve tu duda al momento</h2><p class="lead">Escríbela en hera-gine.com y te respondemos al momento con las guías de nuestras profesionales.</p><p class="lead"><b>Gratis y sin registro.</b></p>${foot(i, n)}</div>`,
+    (i, n) => `<div class="pad">${head(PAL.hera, 'Qué hace Hera')}<p style="font:500 120px/1 Newsreader,serif;color:#45574C;margin:0 0 6px">2</p><h2 style="margin-top:0">Tu profesional ve tu caso</h2><p class="lead">Si lo necesitas, Gonzalo, Marina o Lucía te contestan por escrito en menos de 24 h.</p><p class="lead">Enviarla es gratis; si hace falta una respuesta más completa, 5 €.</p>${foot(i, n)}</div>`,
+    (i, n) => `<div class="pad">${head(PAL.hera, 'Qué hace Hera')}<p style="font:500 120px/1 Newsreader,serif;color:#45574C;margin:0 0 6px">3</p><h2 style="margin-top:0">Te acompañamos cada semana, gratis</h2><p class="lead">Un correo a la semana con lo que toca en tu etapa:</p><ul><li>Embarazo, semana a semana.</li><li>Buscando embarazo.</li><li>Tu bebé, el primer año.</li><li>Niños de 1 a 14 años.</li><li>Menopausia.</li></ul>${foot(i, n)}</div>`,
+    (i, n) => `<div class="pad">${head(PAL.hera, 'Hera')}<h2>Empieza hoy</h2><p class="lead">Pregunta tu duda o apúntate a los correos de tu etapa en hera-gine.com.</p><div class="cta">Enlace en la bio</div><div class="foot"><img src="${LOGO}" style="height:60px"><span class="pg">${i}/${n}</span></div></div>`,
+  ], caption: `Esto es Hera: tu ginecólogo, tu matrona y tu pediatra, por escrito.
+
+Gonzalo es ginecólogo, Marina es matrona y Lucía es pediatra de 0 a 14 años. Con Hera:
+
+1. Pregunta tu duda en hera-gine.com y te respondemos al momento, gratis y sin registro.
+2. Si lo necesitas, tu profesional ve tu caso y te contesta por escrito en menos de 24 h. Enviarla es gratis; si hace falta una respuesta más completa, 5 €.
+3. Apúntate gratis a un correo a la semana con lo que toca en tu etapa: embarazo, buscando embarazo, tu bebé, niños de 1 a 14 años o menopausia.
+
+Enlace en la bio.
+
+#saludfemenina #ginecologo #matrona #pediatra #embarazo #maternidad #crianza #menopausia` },
   { slug: '01-jamon-embarazo', pal: 'embarazo', label: 'Embarazo', slides: [
     (i, n) => `<div class="pad">${head(PAL.embarazo, 'Embarazo')}<h1>¿Puedo comer jamón estando embarazada?</h1><p class="sub">Depende de una sola cosa.</p>${foot(i, n)}</div>`,
     (i, n) => `<div class="pad">${head(PAL.embarazo, 'Embarazo')}<h2>Depende de si eres inmune a la toxoplasmosis</h2><p class="lead">Te lo dice la primera analítica del embarazo.</p><div class="card"><div class="row"><b>Si eres inmune</b><span>Sin problema: puedes tomarlo.</span></div><div class="row"><b>Si no lo eres</b><span>Evita los curados crudos: jamón, chorizo, salchichón, lomo.</span></div></div>${foot(i, n)}</div>`,

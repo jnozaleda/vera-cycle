@@ -22,6 +22,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-12-13
+- **Instagram: primer lote de 6 publicaciones preparado** (Noza). Carruseles 4:5 con el logo nuevo, colores de cada etapa y fotos del equipo: jamón en el embarazo, fiebre en el bebé, sofocos, gases y cólicos (nota de Lucía), quiénes somos y «pregunta al momento»; cada uno con su texto. Contenido sacado de guías y correos ya validados. Generador: `tools/instagram/lote-1.cjs` (se ejecuta fuera del repo). Entregado a Noza en un zip para subir a Drive (sin conector de Drive en la sesión). Sin publicar: falta conectar Instagram (Windsor.ai) o subirlo a mano o desde una sesión de escritorio. Estado: pendiente de Noza.
+
 ### 2026-12-05
 - **Rebotes: solo cuentan los correos de Hera** (Noza). La cuenta de Resend la comparte otro proyecto de Noza (Contesta), y el aviso de rebotes de Hera (`bounces.js`) recogía también los suyos: llegó una alerta «correo rebotado» de un correo que no era de Hera, apareció en «Correos que no han llegado» y sumó en la estadística. Ahora se ignora todo evento cuyo remitente no sea `@hera-gine.com` (prueba en `worker.test.mjs`). Quitado ese rebote del panel (`fail:`) y del contador `correo_rebotado` del 5 dic. Ojo: los 5 `correo_retrasado` del 5 dic probablemente también eran de ese proyecto (no se han tocado). Desplegado. Estado: hecho.
 

@@ -1052,6 +1052,12 @@ ${fuera ? '<p style="font-size:14px;color:#6E6C67;margin:6px 0 0">Lo pagas con t
       if (!env.DASH_KEY || url.searchParams.get('k') !== env.DASH_KEY) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
       return new Response(chatRulesPage(env), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
     }
+    // Imágenes para Instagram (13 dic, Noza): públicas para que Instagram (o quien las suba) las pueda leer; guardadas en KV «ig:<lote>/<pub>/<nn>.jpg»
+    if (request.method === 'GET' && /^\/ig\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,60}\/\d{2}\.jpg$/.test(url.pathname)) {
+      const img = await env.KV.get(`ig:${url.pathname.slice(4)}`, 'arrayBuffer');
+      if (!img) return new Response('Not found', { status: 404 });
+      return new Response(img, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', 'x-robots-tag': 'noindex' } });
+    }
     if (request.method === 'GET' && url.pathname === '/panel/mapa') {
       if (!env.DASH_KEY || url.searchParams.get('k') !== env.DASH_KEY) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
       return withSpinner(() => heatmap(env, url), { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' });

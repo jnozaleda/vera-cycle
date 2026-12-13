@@ -23,6 +23,7 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 ## Registro
 
 ### 2026-12-13
+- **Instagram: imágenes del lote 1 en línea y carpeta de Drive** (Noza, sin ordenador). Las 26 imágenes se sirven desde el servicio en `https://hera-consultas.tempcheck-app.workers.dev/ig/lote-1/<publicación>/<nn>.jpg` (KV `ig:…`, ruta `/ig/` en `worker.js`, sin indexar); valen para publicar en Instagram con Windsor.ai (`image_urls`). Carpeta de Drive «Hera · Instagram · Lote 1» con LEEME, textos (sin emojis) y enlaces a las imágenes (las subcarpetas quedan vacías: el conector de Drive no deja subir imágenes). Desplegado. Estado: listo para publicar.
 - **Instagram: primer lote de 6 publicaciones preparado** (Noza). Carruseles 4:5 con el logo nuevo, colores de cada etapa y fotos del equipo: jamón en el embarazo, fiebre en el bebé, sofocos, gases y cólicos (nota de Lucía), quiénes somos y «pregunta al momento»; cada uno con su texto. Contenido sacado de guías y correos ya validados. Generador: `tools/instagram/lote-1.cjs` (se ejecuta fuera del repo). Entregado a Noza en un zip para subir a Drive (sin conector de Drive en la sesión). Sin publicar: falta conectar Instagram (Windsor.ai) o subirlo a mano o desde una sesión de escritorio. Estado: pendiente de Noza.
 
 ### 2026-12-05

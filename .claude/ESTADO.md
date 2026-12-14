@@ -22,6 +22,9 @@ registro de cambios publicados, el más reciente primero. Sin datos personales n
 
 ## Registro
 
+### 2026-12-14
+- **Instagram: texto del Reel «Dentro de ti 01» y plan de publicación** (Noza). Texto en `tools/instagram/reels/dentro-de-ti-01.txt` (lleva a la serie gratuita de buscando embarazo). Plan en `tools/instagram/plan.md`: lunes, miércoles y viernes; el Reel va el miércoles de la semana 1, fijado con «Esto es Hera»; el Reel 02 (anunciado al final del 01) en la semana 3, después uno cada dos semanas. Vista previa y Drive actualizados. Estado: falta revisión de Gonzalo y conectar Instagram (vera-backlog#109); Reel 02 por hacer (vera-backlog#110).
+
 ### 2026-12-13
 - **Instagram: primera publicación «Esto es Hera»** (Noza). Carrusel de 6 con el logo grande y qué hace Hera en 3 pasos (pregunta al momento, tu profesional ve tu caso, correo semanal gratis); va primera y fijada. Imágenes en `/ig/lote-1/00-presentacion/`. Vista previa de todo el lote en un artifact privado de Noza. Estado: falta que Noza y las profesionales lo revisen; sin publicar.
 - **Instagram: imágenes del lote 1 en línea y carpeta de Drive** (Noza, sin ordenador). Las 26 imágenes se sirven desde el servicio en `https://hera-consultas.tempcheck-app.workers.dev/ig/lote-1/<publicación>/<nn>.jpg` (KV `ig:…`, ruta `/ig/` en `worker.js`, sin indexar); valen para publicar en Instagram con Windsor.ai (`image_urls`). Carpeta de Drive «Hera · Instagram · Lote 1» con LEEME, textos (sin emojis) y enlaces a las imágenes (las subcarpetas quedan vacías: el conector de Drive no deja subir imágenes). Desplegado. Estado: listo para publicar.

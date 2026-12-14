@@ -1,5 +1,7 @@
 # Plan de Instagram de Hera
 
+Sigue la estrategia de [`estrategia.md`](estrategia.md): Instagram sirve para que la gente se apunte gratis al correo de su etapa.
+
 Tres publicaciones a la semana: lunes, miércoles y viernes. Los Reels de «Dentro de ti» sirven para llegar a gente que
 aún no nos sigue; los carruseles resuelven dudas y llevan a la web (enlace de la bio: `hera-gine.com/?via=ig_hera`).
 Nada se publica sin que Noza diga «publica» y sin que la profesional de cada tema lo haya revisado.
@@ -21,6 +23,22 @@ Nada se publica sin que Noza diga «publica» y sin que la profesional de cada t
 Después, un Reel de «Dentro de ti» cada dos semanas, con la música y el estilo de
 [`reels/identidad-sonora.md`](reels/identidad-sonora.md). El Reel 01 anuncia el 02 al final: tiene que estar listo para
 la semana 3.
+
+## Encaje con la estrategia (revisión del 14 dic, pendiente de Noza)
+
+| Publicación | ¿Encaja? | Cambio propuesto |
+|---|---|---|
+| 00 · Esto es Hera | Sí | — |
+| Reel 01 | Sí: lleva a la serie de buscando embarazo | — |
+| 01 · Jamón | A medias: termina en el chat | Terminar con el correo gratis de embarazo; en colaboración con Marina |
+| 02 · Fiebre | A medias: termina en el chat | Terminar con el correo gratis de bebé (Lucía) |
+| 05 · Quiénes somos | Sí (presentación) | — |
+| 03 · Sofocos | Sí: ya ofrece la serie de menopausia | — |
+| 04 · Gases | A medias: termina en el chat | Terminar con el correo gratis de bebé (Lucía) |
+| 06 · Pregunta al momento | No: vende la duda suelta | Cambiarla por una de bebé que invite a apuntarse («Tu bebé, semana a semana») |
+| Reel 02 | Sí, si lleva a buscando embarazo | — |
+
+Con esos cambios, bebé (la etapa que más convierte) pasa a 3 publicaciones de 9.
 
 ## Dónde está cada cosa
 

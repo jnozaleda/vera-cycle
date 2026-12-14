@@ -2,6 +2,8 @@
 
 **Pausa.** La presentación ya se publicó, según Noza. La siguiente pieza es [El viaje de un óvulo](reels/Hera-Documental-Acustico.mp4) con [su pie](reels/dentro-de-ti-01.txt). Después va [¿Cómo sé si estoy ovulando?](03-ovulacion/), con las siete láminas en orden 01–07 y [este texto](03-ovulacion/Texto-Instagram.txt). Ninguna tiene autorización de envío registrada.
 
+El Reel 01 original se retiró por recorte. Para la nueva versión usar el MP4 actualizado y la [portada vertical v2](reels/dentro-de-ti-01-portada.jpg). Aplicar la [guía de encuadre y revisión](reels/guia-reels.md) antes de aprobar cualquier Reel.
+
 ## Qué consultar
 
 [cola.json](cola.json) es la única fuente de orden, fechas, estado, autorizaciones y archivos. Las rutas se resuelven desde esta carpeta. El orden de la cuadrícula, las chinchetas, los números de los episodios, las carpetas de Drive y los números de lote no determinan el turno. Si la tabla y la cola difieren, detenerse y reconciliarlas.

@@ -11,6 +11,7 @@ Descarga [Hera-Instagram.html](./Hera-Instagram.html) con el botón **Download r
 - [Guía visual de las seis series](./Identidad.png)
 - [Perfil con publicaciones fijadas](./Perfil-Hera.png) · [Orden por fecha](./Por-fecha.png) · [Vista móvil](./movil.png)
 - [12 portadas de 1080 × 1350 en ZIP](./Hera-Portadas.zip) · [Archivos individuales](./Portadas/)
+- [Guía de encuadre de Reels](../reels/guia-reels.md) y [portada vertical del documental](../reels/dentro-de-ti-01-portada.jpg) para publicación.
 - [Primer documental y guía sonora](../reels/)
 
 La primera portada reconstruye la presentación publicada. La segunda utiliza un fotograma del documental. Las publicaciones 04 a 12 son propuestas de portada. Las imágenes de las publicaciones 06, 08 y 10 son ilustraciones o escenas generadas para la simulación.

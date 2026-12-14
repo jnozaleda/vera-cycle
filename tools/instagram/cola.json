@@ -1,0 +1,251 @@
+{
+  "cuenta": "@heragine",
+  "zona": "Europe/Madrid",
+  "activo": false,
+  "publicaciones": [
+    {
+      "orden": 1,
+      "id": "presentacion",
+      "titulo": "Esto es Hera",
+      "formato": "carrusel",
+      "etapa": "marca",
+      "turno": "Ya publicada",
+      "fecha": null,
+      "estado": "publicada",
+      "revisa": "Equipo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null,
+      "origen": "Publicación confirmada por Noza. Fecha y enlace por documentar."
+    },
+    {
+      "orden": 2,
+      "id": "viaje-ovulo",
+      "titulo": "El viaje de un óvulo",
+      "formato": "reel",
+      "etapa": "fertilidad",
+      "turno": "S1 · miércoles",
+      "fecha": null,
+      "estado": "revision",
+      "revisa": "Gonzalo",
+      "medios": [
+        "reels/Hera-Documental-Acustico.mp4"
+      ],
+      "texto": "reels/dentro-de-ti-01.txt",
+      "pendientes": [
+        "Validar la promesa de respuesta inmediata y el cierre de captación."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null,
+      "portada_reel": "perfil/Portadas/02.png",
+      "requiere_producido": [
+        "encuentro"
+      ]
+    },
+    {
+      "orden": 3,
+      "id": "ovulacion",
+      "titulo": "¿Cómo sé si estoy ovulando?",
+      "formato": "carrusel",
+      "etapa": "fertilidad",
+      "turno": "S1 · viernes",
+      "fecha": null,
+      "estado": "revision",
+      "revisa": "Gonzalo",
+      "medios": [
+        "03-ovulacion/Carrusel/01.png",
+        "03-ovulacion/Carrusel/02.png",
+        "03-ovulacion/Carrusel/03.png",
+        "03-ovulacion/Carrusel/04.png",
+        "03-ovulacion/Carrusel/05.png",
+        "03-ovulacion/Carrusel/06.png",
+        "03-ovulacion/Carrusel/07.png"
+      ],
+      "texto": "03-ovulacion/Texto-Instagram.txt",
+      "pendientes": [
+        "Revisar el pie aprobado frente a la estrategia: emoji, aviso clínico y correo gratuito."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 4,
+      "id": "ciclos-28",
+      "titulo": "¿Todos los ciclos duran 28 días?",
+      "formato": "reel",
+      "etapa": "ciclo",
+      "turno": "S1 · domingo",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 5,
+      "id": "equipo",
+      "titulo": "Las personas detrás de Hera",
+      "formato": "carrusel",
+      "etapa": "marca",
+      "turno": "S2 · lunes",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Equipo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Conciliar con 05-quienes-somos del lote anterior.",
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 6,
+      "id": "encuentro",
+      "titulo": "Cuando el espermatozoide encuentra al óvulo",
+      "formato": "reel",
+      "etapa": "fertilidad",
+      "turno": "S2 · miércoles",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Producir Dentro de ti 02, anunciado en el primer Reel.",
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 7,
+      "id": "test-embarazo",
+      "titulo": "¿Cuándo hacerme un test de embarazo?",
+      "formato": "carrusel",
+      "etapa": "fertilidad",
+      "turno": "S2 · viernes",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 8,
+      "id": "test-negativo",
+      "titulo": "Otra vez un test negativo",
+      "formato": "foto",
+      "etapa": "fertilidad",
+      "turno": "S2 · domingo",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Equipo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "No presentar la escena generada como testimonio.",
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 9,
+      "id": "embarazo-regla",
+      "titulo": "¿Puedo quedarme embarazada con la regla?",
+      "formato": "reel",
+      "etapa": "ciclo",
+      "turno": "S3 · lunes",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 10,
+      "id": "implantacion",
+      "titulo": "La implantación",
+      "formato": "reel",
+      "etapa": "embarazo",
+      "turno": "S3 · miércoles",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 11,
+      "id": "sangrado",
+      "titulo": "¿Es normal sangrar al inicio del embarazo?",
+      "formato": "carrusel",
+      "etapa": "embarazo",
+      "turno": "S3 · viernes",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Gonzalo",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    },
+    {
+      "orden": 12,
+      "id": "matrona",
+      "titulo": "Cinco preguntas para tu primera visita a la matrona",
+      "formato": "reel",
+      "etapa": "embarazo",
+      "turno": "S3 · domingo",
+      "fecha": null,
+      "estado": "pendiente",
+      "revisa": "Marina",
+      "medios": [],
+      "texto": null,
+      "pendientes": [
+        "Faltan medios finales y pie de publicación en el repositorio."
+      ],
+      "revision_sha256": null,
+      "publica_sha256": null,
+      "instagram_id": null
+    }
+  ]
+}

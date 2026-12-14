@@ -2,6 +2,8 @@
 
 Propuesta visual de las primeras 12 publicaciones de [@heragine](https://www.instagram.com/heragine/). La biografía, los destacados y el orden de las publicaciones son una simulación.
 
+Para publicar, consultar el [plan operativo](../plan.md). La cuadrícula simula el perfil, incluidas las publicaciones fijadas. Las portadas no son los originales de los carruseles. La publicación 03 ya tiene [siete láminas y texto](../03-ovulacion/).
+
 ## Explorar el perfil
 
 Descarga [Hera-Instagram.html](./Hera-Instagram.html) con el botón **Download raw file** de GitHub y ábrelo en el navegador. Funciona sin conexión. Puedes comparar el perfil con tres publicaciones fijadas y el orden por fecha, filtrar los Reels y abrir cada portada.
@@ -11,7 +13,7 @@ Descarga [Hera-Instagram.html](./Hera-Instagram.html) con el botón **Download r
 - [12 portadas de 1080 × 1350 en ZIP](./Hera-Portadas.zip) · [Archivos individuales](./Portadas/)
 - [Primer documental y guía sonora](../reels/)
 
-La primera portada reconstruye la presentación publicada. La segunda utiliza un fotograma del documental. Las demás son propuestas pendientes de producción y revisión. Las imágenes de las publicaciones 06, 08 y 10 son ilustraciones o escenas generadas para la simulación.
+La primera portada reconstruye la presentación publicada. La segunda utiliza un fotograma del documental. Las publicaciones 04 a 12 son propuestas de portada. Las imágenes de las publicaciones 06, 08 y 10 son ilustraciones o escenas generadas para la simulación.
 
 ## Editar
 

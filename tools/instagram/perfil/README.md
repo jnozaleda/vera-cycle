@@ -14,7 +14,7 @@ Descarga [Hera-Instagram.html](./Hera-Instagram.html) con el botón **Download r
 - [Guía de encuadre de Reels](../reels/guia-reels.md) y [portada vertical del documental](../reels/dentro-de-ti-01-portada.jpg) para publicación.
 - [Primer documental y guía sonora](../reels/)
 
-La primera portada reconstruye la presentación publicada. La segunda utiliza un fotograma del documental. Las publicaciones 04 a 12 son propuestas de portada. Las imágenes de las publicaciones 06, 08 y 10 son ilustraciones o escenas generadas para la simulación.
+La primera portada reconstruye la presentación publicada. La segunda utiliza un fotograma del documental. La [04](../04-ciclos/) tiene una portada vertical propia. Las publicaciones 05 a 12 son propuestas de portada. Las imágenes de las publicaciones 06, 08 y 10 son ilustraciones o escenas generadas para la simulación.
 
 ## Editar
 

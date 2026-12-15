@@ -81,16 +81,19 @@
       "etapa": "ciclo",
       "turno": "S1 · domingo",
       "fecha": null,
-      "estado": "pendiente",
+      "estado": "revision",
       "revisa": "Gonzalo",
-      "medios": [],
-      "texto": null,
+      "medios": [
+        "04-ciclos/Hera-04-Ciclos.mp4"
+      ],
+      "texto": "04-ciclos/Texto-Instagram.txt",
       "pendientes": [
-        "Faltan medios finales y pie de publicación en el repositorio."
+        "Revisar el intervalo orientativo en adultas, el cierre sobre ciclos de más de 38 días y el pie con Gonzalo."
       ],
       "revision_sha256": null,
       "publica_sha256": null,
-      "instagram_id": null
+      "instagram_id": null,
+      "portada_reel": "04-ciclos/Portada-04.png"
     },
     {
       "orden": 5,

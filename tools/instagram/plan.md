@@ -27,7 +27,7 @@ Propuesta de las 12 primeras publicaciones de la simulación. S1 es la semana de
 | 11 | S3 · viernes | ¿Es normal sangrar al inicio del embarazo? | carrusel | Gonzalo |
 | 12 | S3 · domingo | Cinco preguntas para tu primera visita a la matrona | reel | Marina |
 
-El contenido de 04 a 12 tiene [portadas de referencia](perfil/Portadas/) y aún necesita materiales finales en la cola. Las ideas posteriores sobre cómo consultar en Hera, dolor menstrual y cuándo consultar por el dolor quedan en reserva. Las Stories y las colaboraciones quedan fuera de esta cola. Fijar presentación, equipo y primer documental es una propuesta independiente de su publicación.
+La [04](04-ciclos/) tiene vídeo, portada vertical y pie en revisión. El contenido de 05 a 12 tiene [portadas de referencia](perfil/Portadas/) y aún necesita materiales finales en la cola. Las ideas posteriores sobre cómo consultar en Hera, dolor menstrual y cuándo consultar por el dolor quedan en reserva. Las Stories y las colaboraciones quedan fuera de esta cola. Fijar presentación, equipo y primer documental es una propuesta independiente de su publicación.
 
 ## Conflictos detectados el 14 de diciembre de 2026
 
